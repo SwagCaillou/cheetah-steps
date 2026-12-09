@@ -1,0 +1,41 @@
+import SwiftUI
+import SwiftData
+
+@main
+struct CheetahStepsApp: App {
+    @State private var health = HealthKitManager()
+    @State private var motion = MotionManager()
+    @AppStorage(Keys.hasOnboarded) private var hasOnboarded = false
+
+    var body: some Scene {
+        WindowGroup {
+            ZStack {
+                if hasOnboarded {
+                    HomeView()
+                        .transition(.opacity.combined(with: .scale(scale: 1.04)))
+                } else {
+                    OnboardingFlow()
+                        .transition(.opacity)
+                }
+            }
+            .animation(.easeInOut(duration: 0.5), value: hasOnboarded)
+            .environment(health)
+            .environment(motion)
+            .tint(Theme.sprint)
+            .preferredColorScheme(.light)
+        }
+        .modelContainer(for: ActivityEntry.self)
+    }
+}
+
+/// UserDefaults keys shared across the app.
+enum Keys {
+    static let hasOnboarded = "hasOnboarded"
+    static let dailyGoal = "dailyGoal"
+    static let distanceUnit = "distanceUnit"
+    static let healthConnected = "healthConnected"
+    static let remindersOn = "remindersOn"
+    static let ageGroup = "ageGroup"
+    static let activityLevel = "activityLevel"
+    static let mainFocus = "mainFocus"
+}

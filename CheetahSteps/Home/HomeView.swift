@@ -1,0 +1,382 @@
+import SwiftUI
+import SwiftData
+
+struct HomeView: View {
+    @Environment(\.modelContext) private var context
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(HealthKitManager.self) private var health
+    @Environment(MotionManager.self) private var motion
+    @Query(sort: \ActivityEntry.date, order: .reverse) private var entries: [ActivityEntry]
+
+    @AppStorage(Keys.dailyGoal) private var goal = GoalCalculator.commonGoal
+    @AppStorage(Keys.distanceUnit) private var unitRaw = DistanceUnit.miles.rawValue
+
+    @State private var selectedKind: ActivityKind = .walking
+    @State private var showAdd = false
+    @State private var showSettings = false
+    @State private var dashTrigger = 0
+    @State private var pipBounce = false
+    @State private var showConfetti = false
+
+    private let calendar = Calendar.current
+    private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
+
+    // MARK: Totals
+
+    private var todayEntries: [ActivityEntry] { entries.filter { calendar.isDateInToday($0.date) } }
+    private var manualStepsToday: Int { todayEntries.reduce(0) { $0 + $1.steps } }
+    private var totalSteps: Int { health.todaySteps + manualStepsToday }
+    private var progress: Double { min(Double(totalSteps) / Double(max(goal, 1)), 1) }
+    private var percent: Int { Int((Double(totalSteps) / Double(max(goal, 1)) * 100).rounded()) }
+    private var goalReached: Bool { totalSteps >= goal }
+
+    private func total(on day: Date) -> Int {
+        let start = calendar.startOfDay(for: day)
+        let fromHealth = calendar.isDateInToday(day) ? health.todaySteps : (health.dailySteps[start] ?? 0)
+        let manual = entries.filter { calendar.isDate($0.date, inSameDayAs: day) }.reduce(0) { $0 + $1.steps }
+        return fromHealth + manual
+    }
+
+    /// Days in a row the goal was met. Today counts once it's reached; until then the streak runs to yesterday.
+    private var streak: Int {
+        var day = Date()
+        if total(on: day) < goal { day = calendar.date(byAdding: .day, value: -1, to: day) ?? day }
+        var count = 0
+        while count < 365, total(on: day) >= goal {
+            count += 1
+            day = calendar.date(byAdding: .day, value: -1, to: day) ?? day
+        }
+        return count
+    }
+
+    // MARK: Body
+
+    var body: some View {
+        ZStack {
+            Theme.background.ignoresSafeArea()
+
+            if showConfetti {
+                ConfettiView()
+                    .ignoresSafeArea()
+                    .allowsHitTesting(false)
+                    .transition(.opacity)
+            }
+
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 0) {
+                    topBar
+                    header.padding(.top, 6)
+                    hero
+                    addControls.padding(.top, 10)
+                    weekStrip.padding(.top, 34)
+                    todayLog.padding(.top, 18)
+                }
+                .padding(.bottom, 40)
+            }
+
+            PipDashOverlay(trigger: dashTrigger, yFraction: 0.5)
+                .ignoresSafeArea()
+        }
+        .fullScreenCover(isPresented: $showAdd) {
+            AddActivityView(kind: selectedKind, unit: unit) { entry in
+                log(entry)
+            }
+        }
+        .sheet(isPresented: $showSettings) {
+            SettingsView()
+        }
+        .task {
+            await health.refresh()
+            motion.start()
+            showConfetti = goalReached
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await health.refresh() } }
+        }
+        .onChange(of: goalReached) { _, reached in
+            withAnimation(.easeInOut(duration: 0.6)) { showConfetti = reached }
+            if reached { Haptics.success() }
+        }
+        .onChange(of: motion.isRunning) { _, running in
+            if running { Haptics.tap() }
+        }
+    }
+
+    // MARK: Sections
+
+    private var topBar: some View {
+        HStack {
+            HStack(spacing: 5) {
+                Image(systemName: "flame.fill")
+                    .foregroundStyle(streak > 0 ? Theme.sprint : Theme.ink.opacity(0.3))
+                    .symbolEffect(.bounce, value: streak)
+                Text("\(streak)")
+                    .font(.rounded(15, .heavy))
+                    .foregroundStyle(Theme.ink)
+                    .contentTransition(.numericText())
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(Capsule().fill(Theme.sprint.opacity(0.12)))
+
+            Spacer()
+
+            Button { showSettings = true } label: {
+                Image(systemName: "line.3.horizontal")
+                    .font(.system(size: 17, weight: .bold))
+                    .foregroundStyle(Theme.ink)
+                    .frame(width: 38, height: 38)
+                    .background(Circle().fill(Theme.card))
+            }
+            .buttonStyle(SquishStyle())
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+    }
+
+    private var header: some View {
+        VStack(spacing: 4) {
+            if goalReached {
+                Text(Self.cheer(for: .now))
+                    .font(.rounded(34, .heavy))
+                    .foregroundStyle(Theme.sprint)
+                    .transition(.scale.combined(with: .opacity))
+                Text("\(totalSteps.formatted()) steps · \(percent)% of your goal")
+                    .font(.rounded(14, .semibold))
+                    .foregroundStyle(.secondary)
+            } else {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(totalSteps.formatted())
+                        .font(.rounded(40, .heavy))
+                        .contentTransition(.numericText(value: Double(totalSteps)))
+                    Text("steps")
+                        .font(.rounded(20, .bold))
+                }
+                .foregroundStyle(Theme.sprint)
+                Text("Activity · \(percent)% of your \(goal.formatted()) goal")
+                    .font(.rounded(14, .semibold))
+                    .foregroundStyle(.secondary)
+                    .contentTransition(.numericText())
+            }
+        }
+        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: totalSteps)
+        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: goalReached)
+    }
+
+    private var hero: some View {
+        ZStack(alignment: .bottom) {
+            if motion.isRunning { SpeedLines().frame(height: 60).offset(y: -40) }
+            PipFillView(progress: progress, isRunning: motion.isRunning)
+                .frame(height: 330)
+                .scaleEffect(pipBounce ? 1.07 : 1, anchor: .bottom)
+                .onTapGesture {
+                    Haptics.soft()
+                    bounce()
+                }
+        }
+        .padding(.horizontal, 30)
+        .padding(.top, 14)
+        .overlay(alignment: .top) {
+            if motion.isRunning {
+                Label("Pip is running with you!", systemImage: "bolt.fill")
+                    .font(.rounded(13, .bold))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(Capsule().fill(Theme.runGreen))
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: motion.isRunning)
+    }
+
+    private var addControls: some View {
+        HStack(spacing: 18) {
+            kindChip(.walking)
+            Button {
+                Haptics.tap()
+                showAdd = true
+            } label: {
+                Label(selectedKind.verb, systemImage: "plus")
+                    .contentTransition(.interpolate)
+            }
+            .buttonStyle(PillButtonStyle(color: selectedKind.color))
+            kindChip(.running)
+        }
+        .animation(.spring(response: 0.35, dampingFraction: 0.7), value: selectedKind)
+    }
+
+    private func kindChip(_ kind: ActivityKind) -> some View {
+        let selected = selectedKind == kind
+        return Button {
+            Haptics.soft()
+            selectedKind = kind
+        } label: {
+            VStack(spacing: 4) {
+                Image(systemName: kind.symbol)
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundStyle(selected ? .white : kind.color)
+                    .frame(width: 46, height: 46)
+                    .background(Circle().fill(selected ? kind.color : kind.color.opacity(0.14)))
+                Text(kind.title.uppercased())
+                    .font(.rounded(9, .heavy))
+                    .foregroundStyle(selected ? kind.color : .secondary)
+            }
+            .scaleEffect(selected ? 1.08 : 0.94)
+        }
+        .buttonStyle(SquishStyle())
+    }
+
+    private var weekStrip: some View {
+        let days: [Date] = (0..<7).reversed().compactMap { calendar.date(byAdding: .day, value: -$0, to: .now) }
+        return HStack(spacing: 0) {
+            ForEach(days, id: \.self) { day in
+                let value = Double(total(on: day)) / Double(max(goal, 1))
+                let isToday = calendar.isDateInToday(day)
+                VStack(spacing: 6) {
+                    Text(day.formatted(.dateTime.weekday(.narrow)))
+                        .font(.rounded(12, .bold))
+                        .foregroundStyle(isToday ? Theme.ink : .secondary)
+                    ZStack {
+                        Circle().stroke(Theme.silhouette, lineWidth: 5)
+                        Circle()
+                            .trim(from: 0, to: min(value, 1))
+                            .stroke(Theme.sprint, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                            .rotationEffect(.degrees(-90))
+                        if value >= 1 {
+                            Image(systemName: "pawprint.fill")
+                                .font(.system(size: 12, weight: .bold))
+                                .foregroundStyle(Theme.sprint)
+                        }
+                    }
+                    .frame(width: 34, height: 34)
+                    .animation(.spring(response: 0.8, dampingFraction: 0.8), value: value)
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
+        .padding(.vertical, 16)
+        .padding(.horizontal, 10)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Theme.card))
+        .padding(.horizontal, 20)
+    }
+
+    private var todayLog: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Today")
+                .font(.rounded(20, .heavy))
+                .foregroundStyle(Theme.ink)
+                .padding(.horizontal, 4)
+
+            if health.isConnected {
+                logRow(symbol: "heart.fill", color: .pink, title: "Apple Health",
+                       detail: "\(health.todaySteps.formatted()) steps", trailing: "Auto")
+            } else {
+                Button {
+                    Task { await health.requestAuthorization() }
+                } label: {
+                    logRow(symbol: "heart.fill", color: .pink, title: "Connect Apple Health",
+                           detail: "Count your steps automatically", trailing: "›")
+                }
+                .buttonStyle(SquishStyle())
+            }
+
+            ForEach(todayEntries) { entry in
+                logRow(symbol: entry.kind.symbol, color: entry.kind.color, title: entry.kind.title,
+                       detail: entry.kind == .walking ? entry.amountText
+                           : "\(entry.amountText) · ≈\(entry.steps.formatted()) steps",
+                       trailing: entry.date.formatted(date: .omitted, time: .shortened))
+                    .contextMenu {
+                        Button(role: .destructive) {
+                            withAnimation { context.delete(entry) }
+                        } label: {
+                            Label("Delete", systemImage: "trash")
+                        }
+                    }
+                    .transition(.move(edge: .leading).combined(with: .opacity))
+            }
+
+            if todayEntries.isEmpty {
+                Text("Walks and runs you add by hand show up here. Long-press one to delete it.")
+                    .font(.rounded(13, .medium))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
+            }
+        }
+        .padding(.horizontal, 20)
+        .animation(.spring(response: 0.45, dampingFraction: 0.8), value: todayEntries.count)
+    }
+
+    private func logRow(symbol: String, color: Color, title: String, detail: String, trailing: String) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: symbol)
+                .font(.system(size: 16, weight: .bold))
+                .foregroundStyle(color)
+                .frame(width: 38, height: 38)
+                .background(Circle().fill(color.opacity(0.14)))
+            VStack(alignment: .leading, spacing: 2) {
+                Text(title).font(.rounded(15, .bold)).foregroundStyle(Theme.ink)
+                Text(detail).font(.rounded(13, .medium)).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(trailing).font(.rounded(13, .semibold)).foregroundStyle(.secondary)
+        }
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.card))
+    }
+
+    // MARK: Actions
+
+    private func log(_ entry: ActivityEntry) {
+        context.insert(entry)
+        // Let the sheet close, then Pip sprints across and the fill rises behind her.
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
+            dashTrigger += 1
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+            bounce()
+        }
+    }
+
+    private func bounce() {
+        withAnimation(.spring(response: 0.25, dampingFraction: 0.4)) { pipBounce = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.22) {
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.5)) { pipBounce = false }
+        }
+    }
+
+    static func cheer(for date: Date) -> String {
+        switch Calendar.current.component(.weekday, from: date) {
+        case 1: "Sprinty Sunday!"
+        case 2: "Marvelous Monday!"
+        case 3: "Turbo Tuesday!"
+        case 4: "Wild Wednesday!"
+        case 5: "Thunder Thursday!"
+        case 6: "Fast Friday!"
+        default: "Speedy Saturday!"
+        }
+    }
+}
+
+/// Horizontal streaks that whoosh past while Pip runs.
+struct SpeedLines: View {
+    var body: some View {
+        TimelineView(.animation) { timeline in
+            let t = timeline.date.timeIntervalSinceReferenceDate
+            Canvas { ctx, size in
+                for i in 0..<7 {
+                    let seed = Double(i) * 0.83
+                    let len = 30 + (seed * 37).truncatingRemainder(dividingBy: 40)
+                    let span = Double(size.width) + len
+                    let x = span - (t * 420 + seed * 300).truncatingRemainder(dividingBy: span)
+                    let y = Double(size.height) * (0.15 + (seed * 0.61).truncatingRemainder(dividingBy: 0.8))
+                    var line = Path()
+                    line.move(to: CGPoint(x: x, y: y))
+                    line.addLine(to: CGPoint(x: x + len, y: y))
+                    ctx.stroke(line, with: .color(Theme.spot.opacity(0.25)),
+                               style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                }
+            }
+        }
+    }
+}
