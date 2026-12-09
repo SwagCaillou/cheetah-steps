@@ -1,0 +1,72 @@
+# Builds a Simulator copy of the app and uploads it to Appetize.io so you can try it in a browser.
+# Needs the repository secret APPETIZE_API_TOKEN. After the first upload, add the secret
+# APPETIZE_PUBLIC_KEY (printed in the run summary) so later uploads replace the same app
+# and keep the same link.
+name: Appetize preview
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  appetize:
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      APPETIZE_API_TOKEN: ${{ secrets.APPETIZE_API_TOKEN }}
+      APPETIZE_PUBLIC_KEY: ${{ secrets.APPETIZE_PUBLIC_KEY }}
+    steps:
+      - name: Check for Appetize token
+        id: check
+        run: |
+          if [ -z "$APPETIZE_API_TOKEN" ]; then
+            echo "::notice::APPETIZE_API_TOKEN secret not set, skipping upload."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != 'true'
+
+      - name: Build for Simulator (arm64)
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project CheetahSteps.xcodeproj \
+            -scheme CheetahSteps \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGNING_ALLOWED=NO | tee build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" build.log
+          cd build/Build/Products/Debug-iphonesimulator
+          ditto -c -k --sequesterRsrc --keepParent CheetahSteps.app "$GITHUB_WORKSPACE/CheetahSteps.zip"
+          ls -lh "$GITHUB_WORKSPACE/CheetahSteps.zip"
+
+      - name: Upload to Appetize
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          if [ -n "$APPETIZE_PUBLIC_KEY" ]; then
+            URL="https://api.appetize.io/v1/apps/$APPETIZE_PUBLIC_KEY"
+          else
+            URL="https://api.appetize.io/v1/apps"
+          fi
+          RESPONSE=$(curl -sS --fail-with-body -X POST "$URL" \
+            -H "X-API-KEY: $APPETIZE_API_TOKEN" \
+            -F "file=@CheetahSteps.zip" \
+            -F "platform=ios" \
+            -F "note=${GITHUB_SHA::7}")
+          KEY=$(echo "$RESPONSE" | python3 -c 'import sys,json; print(json.load(sys.stdin).get("publicKey",""))')
+          echo "Appetize publicKey: $KEY"
+          {
+            echo "### Pip is ready to try 🐆"
+            echo ""
+            echo "Open: https://appetize.io/app/$KEY"
+            if [ -z "$APPETIZE_PUBLIC_KEY" ]; then
+              echo ""
+              echo "To keep this same link for future builds, add a repository secret **APPETIZE_PUBLIC_KEY** = \`$KEY\`"
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
