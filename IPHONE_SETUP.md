@@ -23,7 +23,7 @@ Go to <https://developer.apple.com/account>, open **Membership details**, and co
 3. For the Bundle ID, Apple may ask you to register one first. If so, open <https://developer.apple.com/account/resources/identifiers/add/bundleId> and fill it in like this:
    - Choose **App IDs › App**.
    - Description: Cheetah Steps
-   - Bundle ID (Explicit): `com.swagcaillou.cheetahsteps`
+   - Bundle ID (Explicit): `com.shahpour.cheetahsteps`
    - Under Capabilities, tick **HealthKit**.
    - Save, then go back to App Store Connect and pick that Bundle ID.
 
