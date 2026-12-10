@@ -50,8 +50,7 @@ struct PipRunnerView: View {
     }
 }
 
-/// The home-screen hero: a grey Pip that fills with color from the bottom, with a
-/// gently sloshing wave on top. Switches to the running pose while the user runs.
+/// The home-screen hero: a grey Pip that fills with color from the bottom like a bar. Switches to the running pose while the user runs.
 struct PipFillView: View {
     var progress: Double
     var isRunning: Bool = false
@@ -68,10 +67,9 @@ struct PipFillView: View {
             art(.silhouette(Theme.silhouette))
             art(.color)
                 .mask {
-                    TimelineView(.animation) { timeline in
-                        WaveShape(level: level, phase: timeline.date.timeIntervalSinceReferenceDate * 2.4)
-                            .animation(.spring(response: 1.1, dampingFraction: 0.8), value: level)
-                    }
+                    // Fills like a progress bar: a flat edge that glides up smoothly.
+                    WaveShape(level: level, phase: 0, amplitude: 0)
+                        .animation(.easeInOut(duration: 0.9), value: level)
                 }
         }
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isRunning)
