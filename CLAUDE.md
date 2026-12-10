@@ -12,7 +12,7 @@ Replace the example lines with your own, or delete them.
 
 ## Tech
 - SwiftUI, iOS 17+, SwiftData for manual logs, `@Observable` services.
-- Pip and every animation are drawn in code (`CheetahSteps/Pip/PipArt.swift`). Don't add image assets for Pip.
+- Try to make some animations in code except when it looks bad/unprofessional
 - Bundle ID: `com.shahpour.cheetahsteps` (HealthKit capability on).
 - Folders: `App/` (entry, theme), `Models/`, `Services/` (HealthKit, Motion, reminders), `Pip/`, `Components/`, `Onboarding/`, `Home/`.
 
@@ -25,20 +25,20 @@ Replace the example lines with your own, or delete them.
 - Setup steps for people are in `IPHONE_SETUP.md`.
 
 ## ✏️ Design and feel
-<!-- Example: "Playful and warm. Rounded fonts. Orange and gold. Lots of little bounces." -->
+- Playful and wholesome, similar to waterllama app in the feel<!-- Example: "Playful and warm. Rounded fonts. Orange and gold. Lots of little bounces." -->
 
 ## ✏️ Features to build next
-<!-- Example:
+- Unlocking new characters. First one in mind is a turtle. After the user hits their first daily goal successfully. 
 - Challenges (like a 10-day walking challenge)
 - History chart (week / month)
-- Unlockable friends for Pip
+- New habitats/biomes to be unlocked. Possibly after certain milestones or challenges are achieved. 
 -->
 
 ## ✏️ Things I don't want
-<!-- Example: "No ads. No dark mode for now." -->
+- I don't want terrible animations, like the weird looking Pip with stick-like movement
+- I don't want Pip to fill up with a fluid-like wavy motion, it should fill up like a bar<!-- Example: "No ads. No dark mode for now." -->
 
 ## ✏️ Rules for Claude
-<!-- Example:
 - Ask me before changing how Pip looks.
 - Explain things simply; I'm new to app development.
 - Always check that the Build workflow passes after pushing.
