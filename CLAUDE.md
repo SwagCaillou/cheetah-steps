@@ -1,0 +1,52 @@
+# Cheetah Steps: notes for Claude
+
+Claude reads this file at the start of every session. Sections marked ✏️ are yours to fill in.
+Replace the example lines with your own, or delete them.
+
+## What the app is
+- An iOS step and run tracker starring **Pip**, a cute cheetah. Pip starts out grey and fills with color as you get closer to your daily step goal.
+- Walks are counted in steps. Runs are counted in miles or km and converted to steps for Pip (about 1,000 steps per km).
+- Steps come in automatically from Apple Health. Walks and runs can also be added by hand.
+- Pip dashes across the screen every time you add something, and runs in place while the phone detects you running (Core Motion).
+- Inspired by Waterllama's flow and feel, but the design, copy and art must stay original to Cheetah Steps.
+
+## Tech
+- SwiftUI, iOS 17+, SwiftData for manual logs, `@Observable` services.
+- Pip and every animation are drawn in code (`CheetahSteps/Pip/PipArt.swift`). Don't add image assets for Pip.
+- Bundle ID: `com.shahpour.cheetahsteps` (HealthKit capability on).
+- Folders: `App/` (entry, theme), `Models/`, `Services/` (HealthKit, Motion, reminders), `Pip/`, `Components/`, `Onboarding/`, `Home/`.
+
+## How it gets built (no Mac)
+- The owner works on **Windows only, in a browser**. There is no Mac and no local Xcode. Keep instructions simple and browser-based.
+- GitHub Actions on `macos-26` with the newest Xcode (Apple requires the iOS 26 SDK, and the iOS 27 SDK from April 2027):
+  - `Build`: Simulator compile check on every push. Must stay green.
+  - `Appetize preview`: uploads a Simulator build to Appetize.io on every push to main.
+  - `TestFlight`: run by hand. It signs automatically with the App Store Connect API key and uploads to TestFlight.
+- Setup steps for people are in `IPHONE_SETUP.md`.
+
+## ✏️ Design and feel
+<!-- Example: "Playful and warm. Rounded fonts. Orange and gold. Lots of little bounces." -->
+
+## ✏️ Features to build next
+<!-- Example:
+- Challenges (like a 10-day walking challenge)
+- History chart (week / month)
+- Unlockable friends for Pip
+-->
+
+## ✏️ Things I don't want
+<!-- Example: "No ads. No dark mode for now." -->
+
+## ✏️ Rules for Claude
+<!-- Example:
+- Ask me before changing how Pip looks.
+- Explain things simply; I'm new to app development.
+- Always check that the Build workflow passes after pushing.
+-->
+
+## Open guesses (please confirm or change)
+- Running: 1,000 steps per km.
+- Manual logs are not written to Apple Health.
+- Goal calculator: starts at 8,000 steps and changes with age, activity and focus.
+- Reminders at 11:00, 15:00 and 19:00.
+- The paywall is a placeholder: no real purchases, and the prices are made up.
