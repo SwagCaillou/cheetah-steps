@@ -11,7 +11,7 @@ struct FirstStepsView: View {
     @State private var progress = 0.0
     @State private var showUnits = false
     @State private var showAdd = false
-    @State private var dashTrigger = 0
+    @State private var runBurst = false
     @State private var logged: ActivityEntry?
     @State private var pulse = false
 
@@ -36,7 +36,7 @@ struct FirstStepsView: View {
                         .transition(.opacity)
                 }
 
-                PipFillView(progress: progress)
+                PipFillView(progress: progress, isRunning: runBurst)
                     .frame(height: 360)
                     .padding(.horizontal, 40)
                     .padding(.top, 24)
@@ -76,8 +76,6 @@ struct FirstStepsView: View {
             }
             .background(Theme.background.ignoresSafeArea())
 
-            PipDashOverlay(trigger: dashTrigger, yFraction: 0.5)
-                .ignoresSafeArea()
         }
         .onAppear {
             withAnimation(.easeOut(duration: 1.3).repeatForever(autoreverses: false)) { pulse = true }
@@ -93,7 +91,8 @@ struct FirstStepsView: View {
             AddActivityView(kind: .walking, unit: DistanceUnit(rawValue: unitRaw) ?? .miles) { entry in
                 context.insert(entry)
                 logged = entry
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { dashTrigger += 1 }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { runBurst = true }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) { runBurst = false }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
                     progress = min(Double(entry.steps) / Double(max(goal, 1)), 1)
                 }

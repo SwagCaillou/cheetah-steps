@@ -1,11 +1,53 @@
 import SwiftUI
 
+/// Pip uses the owner's artwork (Assets: PipSitting, PipFace, PipRun0-7).
+/// Set to false to fall back to the older code-drawn Pip in PipArt.swift.
+enum PipStyle {
+    static let useArtwork = true
+    static let runFrameCount = 8
+    static let sittingAspect: CGFloat = 630.0 / 751.0
+    static let faceAspect: CGFloat = 550.0 / 440.0
+    static let runAspect: CGFloat = 543.0 / 399.0
+}
+
+/// Shows an artwork image in full color, or as a flat one-color silhouette.
+struct PipArtworkImage: View {
+    var name: String
+    var palette: PipPalette
+    var aspect: CGFloat
+
+    var body: some View {
+        Group {
+            if palette.details {
+                Image(name).resizable().interpolation(.high)
+            } else {
+                Image(name).renderingMode(.template).resizable().foregroundStyle(palette.body)
+            }
+        }
+        .aspectRatio(aspect, contentMode: .fit)
+    }
+}
+
 /// Pip sitting, blinking and wagging her tail.
 struct PipSittingView: View {
     var palette: PipPalette = .color
     var animated = true
 
     var body: some View {
+        if PipStyle.useArtwork {
+            TimelineView(.animation(paused: !animated)) { timeline in
+                let t = timeline.date.timeIntervalSinceReferenceDate
+                // Gentle breathing so she never looks frozen.
+                let breathe = 1 + 0.012 * sin(t * 2.2)
+                PipArtworkImage(name: "PipSitting", palette: palette, aspect: PipStyle.sittingAspect)
+                    .scaleEffect(x: 1, y: CGFloat(breathe), anchor: .bottom)
+            }
+        } else {
+            codeDrawn
+        }
+    }
+
+    private var codeDrawn: some View {
         TimelineView(.animation(paused: !animated)) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             Canvas { ctx, size in
@@ -22,6 +64,14 @@ struct PipFaceView: View {
     var palette: PipPalette = .color
 
     var body: some View {
+        if PipStyle.useArtwork {
+            PipArtworkImage(name: "PipFace", palette: palette, aspect: PipStyle.faceAspect)
+        } else {
+            codeDrawn
+        }
+    }
+
+    private var codeDrawn: some View {
         TimelineView(.animation) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             Canvas { ctx, size in
@@ -39,6 +89,20 @@ struct PipRunnerView: View {
     var speed: Double = 2.6
 
     var body: some View {
+        if PipStyle.useArtwork {
+            // Looping frames cut from the owner's running video (about 16 fps at normal speed).
+            TimelineView(.animation) { timeline in
+                let t = timeline.date.timeIntervalSinceReferenceDate
+                let fps = 16 * speed / 2.6
+                let frame = Int(t * fps) % PipStyle.runFrameCount
+                PipArtworkImage(name: "PipRun\(frame)", palette: palette, aspect: PipStyle.runAspect)
+            }
+        } else {
+            codeDrawn
+        }
+    }
+
+    private var codeDrawn: some View {
         TimelineView(.animation) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
             Canvas { ctx, size in
@@ -59,7 +123,7 @@ struct PipFillView: View {
     private var level: Double {
         if progress <= 0 { return 0 }
         if progress >= 1 { return 1 }
-        return 0.06 + progress * 0.86
+        return PipStyle.useArtwork ? 0.03 + progress * 0.94 : 0.06 + progress * 0.86
     }
 
     var body: some View {

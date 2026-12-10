@@ -14,7 +14,8 @@ struct HomeView: View {
     @State private var selectedKind: ActivityKind = .walking
     @State private var showAdd = false
     @State private var showSettings = false
-    @State private var dashTrigger = 0
+    @State private var runBurst = false
+    @State private var runBurstID = 0
     @State private var pipBounce = false
     @State private var showConfetti = false
 
@@ -29,6 +30,8 @@ struct HomeView: View {
     private var progress: Double { min(Double(totalSteps) / Double(max(goal, 1)), 1) }
     private var percent: Int { Int((Double(totalSteps) / Double(max(goal, 1)) * 100).rounded()) }
     private var goalReached: Bool { totalSteps >= goal }
+    /// Pip runs in place while the phone detects running, and for a moment after each add.
+    private var pipRunning: Bool { motion.isRunning || runBurst }
 
     private func total(on day: Date) -> Int {
         let start = calendar.startOfDay(for: day)
@@ -74,8 +77,6 @@ struct HomeView: View {
                 .padding(.bottom, 40)
             }
 
-            PipDashOverlay(trigger: dashTrigger, yFraction: 0.5)
-                .ignoresSafeArea()
         }
         .fullScreenCover(isPresented: $showAdd) {
             AddActivityView(kind: selectedKind, unit: unit) { entry in
@@ -165,8 +166,8 @@ struct HomeView: View {
 
     private var hero: some View {
         ZStack(alignment: .bottom) {
-            if motion.isRunning { SpeedLines().frame(height: 60).offset(y: -40) }
-            PipFillView(progress: progress, isRunning: motion.isRunning)
+            if pipRunning { SpeedLines().frame(height: 60).offset(y: -40) }
+            PipFillView(progress: progress, isRunning: pipRunning)
                 .frame(height: 330)
                 .scaleEffect(pipBounce ? 1.07 : 1, anchor: .bottom)
                 .onTapGesture {
@@ -329,11 +330,15 @@ struct HomeView: View {
 
     private func log(_ entry: ActivityEntry) {
         context.insert(entry)
-        // Let the sheet close, then Pip sprints across and the fill rises behind her.
+        // Let the sheet close, then Pip runs in place for a couple of seconds while the fill rises.
+        runBurstID += 1
+        let id = runBurstID
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) {
-            dashTrigger += 1
+            runBurst = true
         }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) {
+            guard id == runBurstID else { return }   // a newer add keeps her running
+            runBurst = false
             bounce()
         }
     }
