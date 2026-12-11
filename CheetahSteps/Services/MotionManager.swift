@@ -6,7 +6,7 @@ import Observation
 ///
 /// Two sources:
 /// 1. A fast "is the phone moving hard?" check on the motion sensor (running with the phone, or shaking it).
-///    It reacts in about half a second and needs no permission prompt. Only used while the app is open.
+///    It starts Pip in about a quarter second, stops her about half a second after you stop, and needs no permission prompt. Only used while the app is open.
 /// 2. iOS's activity classifier (Motion & Fitness). It is slow (it can take 10–30+ seconds of real
 ///    running to say "running") and ignores shakes, but it is a good confirmation for longer runs.
 @Observable
@@ -32,8 +32,10 @@ final class MotionManager {
     // Tuning, in g (1 g = gravity). Brisk walking with the phone in hand averages about 0.2–0.3 g;
     // running or shaking is well above 0.5 g.
     private let energyThreshold = 0.45
-    private let secondsToStart = 0.4
-    private let secondsToStop = 1.5
+    /// How long the movement must last before Pip runs (filters out single bumps and taps).
+    private let secondsToStart = 0.15
+    /// How long Pip keeps running after the movement drops. Just long enough to bridge the gap between strides.
+    private let secondsToStop = 0.35
 
     /// Starts both detectors. The first call shows the Motion & Fitness permission prompt.
     func start() {
@@ -79,7 +81,9 @@ final class MotionManager {
 
     private func handle(magnitude: Double) {
         // Smooth out single bumps so a tap or a set-down doesn't count.
-        energy = energy * 0.9 + magnitude * 0.1
+        // Rise slowly (same sensitivity as before) but fall fast, so Pip stops soon after you do.
+        let alpha = magnitude > energy ? 0.1 : 0.25
+        energy = energy * (1 - alpha) + magnitude * alpha
         let now = Date()
 
         if energy > energyThreshold {
