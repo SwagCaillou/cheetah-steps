@@ -9,7 +9,7 @@ final class SoundPlayer {
 
     private init() {
         try? AVAudioSession.sharedInstance().setCategory(.ambient, options: [.mixWithOthers])
-        if let url = Bundle.main.url(forResource: "pip-boop", withExtension: "wav") {
+        if let url = Bundle.main.url(forResource: "pip-tada", withExtension: "wav") {
             boop = try? AVAudioPlayer(contentsOf: url)
             boop?.volume = 0.8
             boop?.prepareToPlay()

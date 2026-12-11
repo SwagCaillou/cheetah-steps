@@ -44,7 +44,7 @@ struct SettingsView: View {
                         }))
                 }
                 Section("Sounds") {
-                    Toggle("Paw boop when adding activity", isOn: $soundsOn)
+                    Toggle("Ta-da when adding activity", isOn: $soundsOn)
                 }
                 Section {
                     Button("Replay onboarding") {
