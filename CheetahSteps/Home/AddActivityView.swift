@@ -17,21 +17,52 @@ struct AddActivityView: View {
     // MARK: Amount rules
 
     private var presets: [Double] {
-        switch kind {
-        case .walking: return [500, 1000, 2500, 5000, 10000]
-        case .running: return unit == .miles ? [0.5, 1, 2, 3.1, 5] : [1, 2, 3, 5, 10]
+        switch kind.measure {
+        case .steps: return [500, 1000, 2500, 5000, 10000]
+        case .distance: return unit == .miles ? [0.5, 1, 2, 3.1, 5] : [1, 2, 3, 5, 10]
+        case .minutes: return [10, 20, 30, 45, 60]
         }
     }
     private var maxAmount: Double {
-        kind == .walking ? 15000 : (unit == .miles ? 13.1 : 21.1)
+        switch kind.measure {
+        case .steps: return 15000
+        case .distance: return unit == .miles ? 13.1 : 21.1
+        case .minutes: return 180
+        }
     }
-    private var stepSize: Double { kind == .walking ? 100 : 0.1 }
-    private var defaultAmount: Double { kind == .walking ? 2500 : (unit == .miles ? 1 : 2) }
+    private var stepSize: Double {
+        switch kind.measure {
+        case .steps: return 100
+        case .distance: return 0.1
+        case .minutes: return 1
+        }
+    }
+    private var defaultAmount: Double {
+        switch kind.measure {
+        case .steps: return 2500
+        case .distance: return unit == .miles ? 1 : 2
+        case .minutes: return 30
+        }
+    }
 
     private var amountLabel: String {
-        kind == .walking ? Int(amount).formatted() : String(format: "%.1f", amount)
+        kind.measure == .distance ? String(format: "%.1f", amount) : Int(amount).formatted()
     }
-    private var unitLabel: String { kind == .walking ? "steps" : unit.short }
+    private var unitLabel: String {
+        switch kind.measure {
+        case .steps: return "steps"
+        case .distance: return unit.short
+        case .minutes: return "min"
+        }
+    }
+    /// Whether a drag value deserves a little haptic tick.
+    private func isTick(_ value: Double) -> Bool {
+        switch kind.measure {
+        case .steps: return Int(value) % 1000 == 0
+        case .distance: return Int((value * 10).rounded()) % 10 == 0
+        case .minutes: return Int(value) % 10 == 0
+        }
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -69,8 +100,8 @@ struct AddActivityView: View {
             .padding(.top, 8)
             .animation(.snappy, value: amount)
 
-            if kind == .running {
-                Text("≈ \(StepMath.steps(running: amount, unit: unit).formatted()) steps for Pip")
+            if kind.measure != .steps {
+                Text("≈ \(StepMath.steps(kind: kind, amount: amount, unit: unit).formatted()) steps for Pip")
                     .font(.rounded(13, .semibold))
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
@@ -83,13 +114,14 @@ struct AddActivityView: View {
             Button {
                 guard amount > 0 else { return }
                 Haptics.success()
+                SoundPlayer.shared.playBoop()
                 onAdd(ActivityEntry(kind: kind, amount: amount, unit: unit))
                 dismiss()
             } label: {
                 Label("ADD \(kind.verb)", systemImage: "plus")
                     .labelStyle(.titleAndIcon)
             }
-            .buttonStyle(PillButtonStyle(color: kind.color))
+            .buttonStyle(PillButtonStyle(color: kind.color, textColor: Theme.ink))
             .padding(.bottom, 30)
         }
         .background(Theme.background.ignoresSafeArea())
@@ -105,26 +137,31 @@ struct AddActivityView: View {
     // MARK: Pieces
 
     private var kindSwitcher: some View {
-        HStack(spacing: 4) {
-            ForEach(ActivityKind.allCases) { k in
-                Button {
-                    Haptics.soft()
-                    withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { kind = k }
-                } label: {
-                    Label(k.title, systemImage: k.symbol)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 4) {
+                ForEach(ActivityKind.allCases) { k in
+                    Button {
+                        Haptics.soft()
+                        withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { kind = k }
+                    } label: {
+                        HStack(spacing: 6) {
+                            Image(systemName: k.symbol)
+                            if kind == k { Text(k.title) }
+                        }
                         .font(.rounded(14, .bold))
-                        .foregroundStyle(kind == k ? .white : Theme.ink.opacity(0.6))
-                        .padding(.horizontal, 14)
+                        .foregroundStyle(kind == k ? Theme.ink : Theme.ink.opacity(0.55))
+                        .padding(.horizontal, kind == k ? 14 : 11)
                         .padding(.vertical, 9)
                         .background {
                             if kind == k { Capsule().fill(k.color) }
                         }
+                    }
+                    .buttonStyle(SquishStyle())
                 }
-                .buttonStyle(SquishStyle())
             }
+            .padding(4)
+            .background(Capsule().fill(Theme.card))
         }
-        .padding(4)
-        .background(Capsule().fill(Theme.card))
     }
 
     private var meter: some View {
@@ -169,9 +206,9 @@ struct AddActivityView: View {
                         Haptics.soft()
                         amount = value
                     } label: {
-                        Text(kind == .walking ? Int(value).formatted() : "\(value.formatted()) \(unit.short)")
+                        Text(presetLabel(value))
                             .font(.rounded(15, .bold))
-                            .foregroundStyle(selected ? .white : Theme.ink)
+                            .foregroundStyle(Theme.ink)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 10)
                             .background(Capsule().fill(selected ? kind.color : Theme.card))
@@ -180,6 +217,14 @@ struct AddActivityView: View {
                 }
             }
             .padding(.horizontal, 24)
+        }
+    }
+
+    private func presetLabel(_ value: Double) -> String {
+        switch kind.measure {
+        case .steps: return Int(value).formatted()
+        case .distance: return "\(value.formatted()) \(unit.short)"
+        case .minutes: return "\(Int(value)) min"
         }
     }
 
@@ -196,7 +241,7 @@ struct AddActivityView: View {
                 let clamped = min(max(snapped, stepSize), maxAmount)
                 if clamped != amount {
                     amount = clamped
-                    if kind == .walking ? Int(clamped) % 1000 == 0 : Int((clamped * 10).rounded()) % 10 == 0 {
+                    if isTick(clamped) {
                         Haptics.soft()
                     }
                 }

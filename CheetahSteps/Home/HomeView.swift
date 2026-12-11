@@ -11,7 +11,10 @@ struct HomeView: View {
     @AppStorage(Keys.dailyGoal) private var goal = GoalCalculator.commonGoal
     @AppStorage(Keys.distanceUnit) private var unitRaw = DistanceUnit.miles.rawValue
 
-    @State private var selectedKind: ActivityKind = .walking
+    /// The activity centered in the swipeable row. Walking starts in the middle.
+    @State private var carouselKind: ActivityKind? = .walking
+    @State private var revealColors = false
+    @State private var revealID = 0
     @State private var showAdd = false
     @State private var showSettings = false
     @State private var runBurst = false
@@ -27,7 +30,26 @@ struct HomeView: View {
     private var todayEntries: [ActivityEntry] { entries.filter { calendar.isDateInToday($0.date) } }
     private var manualStepsToday: Int { todayEntries.reduce(0) { $0 + $1.steps } }
     private var totalSteps: Int { health.todaySteps + manualStepsToday }
-    private var progress: Double { min(Double(totalSteps) / Double(max(goal, 1)), 1) }
+    private var selectedKind: ActivityKind { carouselKind ?? .walking }
+
+    /// Colored stripes for Pip: Apple Health steps (as walking) first, then each manual log
+    /// in the order it was added. Back-to-back logs of the same activity share one stripe.
+    private var fillSegments: [FillSegment] {
+        let g = Double(max(goal, 1))
+        var segs: [(kind: ActivityKind, seg: FillSegment)] = []
+        if health.todaySteps > 0 {
+            segs.append((.walking, FillSegment(id: "health", color: ActivityKind.walking.color, amount: Double(health.todaySteps) / g)))
+        }
+        for entry in todayEntries.sorted(by: { $0.date < $1.date }) {
+            let amount = Double(entry.steps) / g
+            if let last = segs.last, last.kind == entry.kind {
+                segs[segs.count - 1].seg.amount += amount
+            } else {
+                segs.append((entry.kind, FillSegment(id: "e\(entry.date.timeIntervalSince1970)", color: entry.kind.color, amount: amount)))
+            }
+        }
+        return segs.map(\.seg)
+    }
     private var percent: Int { Int((Double(totalSteps) / Double(max(goal, 1)) * 100).rounded()) }
     private var goalReached: Bool { totalSteps >= goal }
     /// Pip runs in place while the phone detects running, and for a moment after each add.
@@ -87,6 +109,7 @@ struct HomeView: View {
             SettingsView()
         }
         .task {
+            await ReminderScheduler.refreshIfEnabled()
             await health.refresh()
             motion.start()
             showConfetti = goalReached
@@ -172,12 +195,20 @@ struct HomeView: View {
     private var hero: some View {
         ZStack(alignment: .bottom) {
             if pipRunning { SpeedLines().frame(height: 60).offset(y: -40) }
-            PipFillView(progress: progress, isRunning: pipRunning)
+            PipFillView(segments: fillSegments, isRunning: pipRunning, revealColors: revealColors)
                 .frame(height: 330)
                 .scaleEffect(pipBounce ? 1.07 : 1, anchor: .bottom)
+                .contentShape(Rectangle())
                 .onTapGesture {
+                    // Show Pip's real colors for 1.5 seconds, then back to the stripes.
                     Haptics.soft()
                     bounce()
+                    revealID += 1
+                    let id = revealID
+                    revealColors = true
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                        if id == revealID { revealColors = false }
+                    }
                 }
         }
         .padding(.horizontal, 30)
@@ -196,9 +227,28 @@ struct HomeView: View {
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: motion.isRunning)
     }
 
+    /// Swipeable row of the five activities, with the selected one snapped to the middle,
+    /// and the add button for it underneath.
     private var addControls: some View {
-        HStack(spacing: 18) {
-            kindChip(.walking)
+        VStack(spacing: 14) {
+            GeometryReader { geo in
+                let itemWidth: CGFloat = 80
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 0) {
+                        ForEach(ActivityKind.allCases) { kind in
+                            kindChip(kind)
+                                .frame(width: itemWidth)
+                                .id(kind)
+                        }
+                    }
+                    .scrollTargetLayout()
+                }
+                .contentMargins(.horizontal, max((geo.size.width - itemWidth) / 2, 0), for: .scrollContent)
+                .scrollTargetBehavior(.viewAligned)
+                .scrollPosition(id: $carouselKind, anchor: .center)
+            }
+            .frame(height: 84)
+
             Button {
                 Haptics.tap()
                 showAdd = true
@@ -206,29 +256,30 @@ struct HomeView: View {
                 Label(selectedKind.verb, systemImage: "plus")
                     .contentTransition(.interpolate)
             }
-            .buttonStyle(PillButtonStyle(color: selectedKind.color))
-            kindChip(.running)
+            .buttonStyle(PillButtonStyle(color: selectedKind.color, textColor: Theme.ink))
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.7), value: selectedKind)
+        .onChange(of: carouselKind) { _, _ in Haptics.soft() }
     }
 
     private func kindChip(_ kind: ActivityKind) -> some View {
         let selected = selectedKind == kind
         return Button {
-            Haptics.soft()
-            selectedKind = kind
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) { carouselKind = kind }
         } label: {
-            VStack(spacing: 4) {
+            VStack(spacing: 5) {
                 Image(systemName: kind.symbol)
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(selected ? .white : kind.color)
-                    .frame(width: 46, height: 46)
-                    .background(Circle().fill(selected ? kind.color : kind.color.opacity(0.14)))
+                    .font(.system(size: 21, weight: .bold))
+                    .foregroundStyle(Theme.ink.opacity(selected ? 0.85 : 0.55))
+                    .frame(width: 50, height: 50)
+                    .background(Circle().fill(selected ? kind.color : kind.color.opacity(0.3)))
+                    .overlay(Circle().stroke(Theme.ink.opacity(selected ? 0.12 : 0), lineWidth: 2))
                 Text(kind.title.uppercased())
                     .font(.rounded(9, .heavy))
-                    .foregroundStyle(selected ? kind.color : .secondary)
+                    .foregroundStyle(selected ? Theme.ink : .secondary)
             }
-            .scaleEffect(selected ? 1.08 : 0.94)
+            .scaleEffect(selected ? 1.12 : 0.88)
+            .opacity(selected ? 1 : 0.8)
         }
         .buttonStyle(SquishStyle())
     }
@@ -289,7 +340,7 @@ struct HomeView: View {
 
             ForEach(todayEntries) { entry in
                 logRow(symbol: entry.kind.symbol, color: entry.kind.color, title: entry.kind.title,
-                       detail: entry.kind == .walking ? entry.amountText
+                       detail: entry.kind.measure == .steps ? entry.amountText
                            : "\(entry.amountText) · ≈\(entry.steps.formatted()) steps",
                        trailing: entry.date.formatted(date: .omitted, time: .shortened))
                     .contextMenu {
@@ -317,9 +368,9 @@ struct HomeView: View {
         HStack(spacing: 12) {
             Image(systemName: symbol)
                 .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(color)
+                .foregroundStyle(Theme.ink.opacity(0.75))
                 .frame(width: 38, height: 38)
-                .background(Circle().fill(color.opacity(0.14)))
+                .background(Circle().fill(color.opacity(0.6)))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.rounded(15, .bold)).foregroundStyle(Theme.ink)
                 Text(detail).font(.rounded(13, .medium)).foregroundStyle(.secondary)

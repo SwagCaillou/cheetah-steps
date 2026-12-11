@@ -141,10 +141,10 @@ struct RemindersView: View {
                 // Notification bubble that swaps every few seconds.
                 let msg = messages[messageIndex]
                 HStack(spacing: 10) {
-                    PipFaceView()
-                        .frame(width: 34)
-                        .padding(4)
-                        .background(RoundedRectangle(cornerRadius: 9).fill(Theme.cream))
+                    Image("PipIcon")
+                        .resizable()
+                        .frame(width: 38, height: 38)
+                        .clipShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
                     VStack(alignment: .leading, spacing: 1) {
                         Text(msg.0).font(.rounded(14, .heavy)).foregroundStyle(Theme.ink)
                         Text(msg.1).font(.rounded(12, .medium)).foregroundStyle(.secondary)

@@ -75,30 +75,37 @@ struct SplashView: View {
 /// Pip fills up in stages, sprints in place, then starts over: a preview of what the app does.
 struct WelcomeView: View {
     var onNext: () -> Void
-    @State private var progress = 0.0
+    @State private var stage = 0
     @State private var running = false
-    @State private var iconIndex = 0
 
-    private let icons = ["figure.walk", "figure.run", "shoeprints.fill", "flame.fill"]
+    /// Each activity adds its own colored stripe, ending with a full Pip.
+    private let demo: [(ActivityKind, Double)] = [(.walking, 0.28), (.running, 0.2), (.cycling, 0.2), (.swimming, 0.17), (.dancing, 0.15)]
+
+    private var segments: [FillSegment] {
+        demo.prefix(stage).map { FillSegment(id: $0.0.rawValue, color: $0.0.color, amount: $0.1) }
+    }
+    private var icon: String { stage == 0 ? "figure.walk" : demo[stage - 1].0.symbol }
+    private var iconColor: Color { stage == 0 ? Theme.sprint : demo[stage - 1].0.color }
 
     var body: some View {
         VStack(spacing: 0) {
             Spacer(minLength: 30)
-            Image(systemName: icons[iconIndex])
+            Image(systemName: icon)
                 .font(.system(size: 30, weight: .bold))
-                .foregroundStyle(Theme.sprint)
+                .foregroundStyle(iconColor)
                 .contentTransition(.symbolEffect(.replace))
                 .frame(height: 40)
             Text("Every step counts")
                 .font(.rounded(30, .heavy))
                 .foregroundStyle(Theme.ink)
                 .padding(.top, 10)
-            Text("Walk, run and watch Pip fill up.")
+            Text("Walk, run, cycle, swim or dance,\nand watch Pip fill up.")
                 .font(.rounded(16, .medium))
+                .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .padding(.top, 4)
 
-            PipFillView(progress: progress, isRunning: running)
+            PipFillView(segments: segments, isRunning: running)
                 .frame(height: 340)
                 .padding(.horizontal, 40)
                 .padding(.top, 20)
@@ -115,14 +122,14 @@ struct WelcomeView: View {
 
     private func loop() async {
         while !Task.isCancelled {
-            for (i, level) in [0.3, 0.62, 1.0].enumerated() {
-                try? await Task.sleep(for: .seconds(1.1))
-                withAnimation { progress = level; iconIndex = i + 1 }
+            for i in 1...demo.count {
+                try? await Task.sleep(for: .seconds(1.0))
+                withAnimation { stage = i }
             }
             try? await Task.sleep(for: .seconds(0.8))
             withAnimation { running = true }
             try? await Task.sleep(for: .seconds(2.2))
-            withAnimation { running = false; progress = 0; iconIndex = 0 }
+            withAnimation { running = false; stage = 0 }
         }
     }
 }

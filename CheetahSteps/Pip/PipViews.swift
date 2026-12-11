@@ -114,29 +114,86 @@ struct PipRunnerView: View {
     }
 }
 
-/// The home-screen hero: a grey Pip that fills with color from the bottom like a bar. Switches to the running pose while the user runs.
-struct PipFillView: View {
-    var progress: Double
-    var isRunning: Bool = false
+/// One colored stripe inside Pip: an activity's share of the daily goal (1.0 = the whole goal).
+struct FillSegment: Identifiable, Equatable {
+    var id: String
+    var color: Color
+    var amount: Double
+}
 
-    /// Pip's art doesn't touch the very top/bottom of its box, so map progress onto the visible body.
-    private var level: Double {
-        if progress <= 0 { return 0 }
-        if progress >= 1 { return 1 }
-        return PipStyle.useArtwork ? 0.03 + progress * 0.94 : 0.06 + progress * 0.86
+/// The home-screen hero: a grey Pip that fills from the bottom with flat colored stripes,
+/// one per activity, like a stacked bar. Switches to the running pose while the user runs.
+/// `revealColors` briefly shows Pip's real artwork instead of the stripes.
+struct PipFillView: View {
+    var segments: [FillSegment]
+    var isRunning: Bool = false
+    var revealColors: Bool = false
+
+    /// What is on screen. New stripes start at zero height and then grow, so every add animates.
+    @State private var shown: [FillSegment] = []
+
+    init(segments: [FillSegment], isRunning: Bool = false, revealColors: Bool = false) {
+        self.segments = segments
+        self.isRunning = isRunning
+        self.revealColors = revealColors
+    }
+
+    /// Single-stripe convenience (onboarding).
+    init(progress: Double, isRunning: Bool = false, color: Color = ActivityKind.walking.color) {
+        self.init(segments: [FillSegment(id: "progress", color: color, amount: max(progress, 0))], isRunning: isRunning)
     }
 
     var body: some View {
         ZStack {
             art(.silhouette(Theme.silhouette))
+            stripes
+                .mask { art(.silhouette(.black)) }
+                .opacity(revealColors ? 0 : 1)
             art(.color)
-                .mask {
-                    // Fills like a progress bar: a flat edge that glides up smoothly.
-                    WaveShape(level: level, phase: 0, amplitude: 0)
-                        .animation(.easeInOut(duration: 0.9), value: level)
-                }
+                .opacity(revealColors ? 1 : 0)
         }
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isRunning)
+        .animation(.easeInOut(duration: 0.3), value: revealColors)
+        .onAppear { shown = segments }
+        .onChange(of: segments) { _, new in
+            // Stage new stripes at zero height, then animate everything to the new sizes.
+            let old = shown
+            shown = new.map { seg in
+                if let previous = old.first(where: { $0.id == seg.id }) {
+                    return FillSegment(id: seg.id, color: seg.color, amount: previous.amount)
+                }
+                return FillSegment(id: seg.id, color: seg.color, amount: 0)
+            }
+            DispatchQueue.main.async {
+                withAnimation(.easeInOut(duration: 0.9)) { shown = new }
+            }
+        }
+    }
+
+    /// Stripes drawn top-first; each one fills from the bottom up to its own top edge,
+    /// and the stripes below paint over it, which leaves a clean stack of bands.
+    private var stripes: some View {
+        let total = shown.reduce(0) { $0 + max($1.amount, 0) }
+        let scale = total > 1 ? 1 / total : 1          // past 100%: shrink to fit
+        var tops: [Double] = []
+        var running = 0.0
+        for seg in shown {
+            running += max(seg.amount, 0) * scale
+            tops.append(running)
+        }
+        return ZStack {
+            ForEach(Array(shown.enumerated().reversed()), id: \.element.id) { index, seg in
+                WaveShape(level: Self.mapped(tops[index]), phase: 0, amplitude: 0)
+                    .fill(seg.color)
+            }
+        }
+    }
+
+    /// Pip's art doesn't touch the very top/bottom of its box, so map progress onto the visible body.
+    private static func mapped(_ p: Double) -> Double {
+        if p <= 0.0005 { return 0 }
+        if p >= 0.999 { return 1 }
+        return PipStyle.useArtwork ? 0.03 + p * 0.94 : 0.06 + p * 0.86
     }
 
     @ViewBuilder

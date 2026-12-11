@@ -6,6 +6,7 @@ struct SettingsView: View {
     @AppStorage(Keys.dailyGoal) private var goal = GoalCalculator.commonGoal
     @AppStorage(Keys.distanceUnit) private var unitRaw = DistanceUnit.miles.rawValue
     @AppStorage(Keys.remindersOn) private var remindersOn = false
+    @AppStorage(Keys.soundsOn) private var soundsOn = true
     @AppStorage(Keys.hasOnboarded) private var hasOnboarded = true
 
     var body: some View {
@@ -41,6 +42,9 @@ struct SettingsView: View {
                             if on { Task { remindersOn = await ReminderScheduler.requestAndSchedule() } }
                             else { ReminderScheduler.cancel() }
                         }))
+                }
+                Section("Sounds") {
+                    Toggle("Paw boop when adding activity", isOn: $soundsOn)
                 }
                 Section {
                     Button("Replay onboarding") {

@@ -19,6 +19,7 @@ enum ReminderScheduler {
             content.title = "Pip"
             content.body = slot.body
             content.sound = .default
+            if let attachment = iconAttachment(id: slot.hour) { content.attachments = [attachment] }
             var date = DateComponents()
             date.hour = slot.hour
             let trigger = UNCalendarNotificationTrigger(dateMatching: date, repeats: true)
@@ -26,6 +27,24 @@ enum ReminderScheduler {
         }
         UserDefaults.standard.set(true, forKey: Keys.remindersOn)
         return true
+    }
+
+    /// Re-creates the reminders (with the current icon picture) if the user turned them on.
+    static func refreshIfEnabled() async {
+        guard UserDefaults.standard.bool(forKey: Keys.remindersOn) else { return }
+        let settings = await UNUserNotificationCenter.current().notificationSettings()
+        guard settings.authorizationStatus == .authorized else { return }
+        _ = await requestAndSchedule()
+    }
+
+    /// The app icon as a small picture on the reminder. iOS moves the file it is given,
+    /// so each reminder gets its own copy.
+    private static func iconAttachment(id: Int) -> UNNotificationAttachment? {
+        guard let source = Bundle.main.url(forResource: "pip-notification", withExtension: "png") else { return nil }
+        let copy = FileManager.default.temporaryDirectory.appendingPathComponent("pip-icon-\(id).png")
+        try? FileManager.default.removeItem(at: copy)
+        guard (try? FileManager.default.copyItem(at: source, to: copy)) != nil else { return nil }
+        return try? UNNotificationAttachment(identifier: "pip-icon", url: copy, options: nil)
     }
 
     static func cancel() {
