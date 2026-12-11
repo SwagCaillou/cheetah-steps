@@ -152,7 +152,7 @@ struct PipFillView: View {
             art(.color)
                 .opacity(revealColors ? 1 : 0)
         }
-        .animation(.spring(response: 0.5, dampingFraction: 0.7), value: isRunning)
+        .animation(.easeInOut(duration: 0.18), value: isRunning)
         .animation(.easeInOut(duration: 0.3), value: revealColors)
         .onAppear { shown = segments }
         .onChange(of: segments) { _, new in
@@ -200,10 +200,10 @@ struct PipFillView: View {
     private func art(_ palette: PipPalette) -> some View {
         if isRunning {
             PipRunnerView(palette: palette, speed: 2.8)
-                .transition(.scale(scale: 0.8).combined(with: .opacity))
+                .transition(.opacity)
         } else {
             PipSittingView(palette: palette)
-                .transition(.scale(scale: 0.8).combined(with: .opacity))
+                .transition(.opacity)
         }
     }
 }

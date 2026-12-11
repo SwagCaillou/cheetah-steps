@@ -168,12 +168,23 @@ struct AddActivityView: View {
         let shape = RoundedRectangle(cornerRadius: 54, style: .continuous)
         return ZStack {
             shape.fill(Theme.card)
-            TimelineView(.animation) { timeline in
-                WaveShape(level: amount / maxAmount, phase: timeline.date.timeIntervalSinceReferenceDate * 3,
-                          amplitude: 7)
-                    .fill(LinearGradient(colors: [kind.color.opacity(0.85), kind.color],
-                                         startPoint: .top, endPoint: .bottom))
-                    .animation(.spring(response: 0.45, dampingFraction: 0.7), value: amount)
+            // A plain bar: flat top edge with a handle, raised and lowered by dragging.
+            GeometryReader { geo in
+                let level = CGFloat(min(max(amount / maxAmount, 0), 1))
+                let h = geo.size.height * level
+                VStack(spacing: 0) {
+                    Spacer(minLength: 0)
+                    ZStack(alignment: .top) {
+                        Rectangle().fill(kind.color)
+                        Capsule()
+                            .fill(.white.opacity(0.9))
+                            .frame(width: 70, height: 6)
+                            .padding(.top, 8)
+                            .opacity(h > 24 ? 1 : 0)
+                    }
+                    .frame(height: h)
+                }
+                .animation(.easeOut(duration: 0.12), value: amount)
             }
             .clipShape(shape)
 

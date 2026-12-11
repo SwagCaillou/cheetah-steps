@@ -247,14 +247,14 @@ struct HomeView: View {
                 .scrollTargetBehavior(.viewAligned)
                 .scrollPosition(id: $carouselKind, anchor: .center)
             }
-            .frame(height: 84)
+            .frame(height: 104)
 
             Button {
                 Haptics.tap()
                 showAdd = true
             } label: {
                 Label(selectedKind.verb, systemImage: "plus")
-                    .contentTransition(.interpolate)
+                    .contentTransition(.identity)
             }
             .buttonStyle(PillButtonStyle(color: selectedKind.color, textColor: Theme.ink))
         }
@@ -280,6 +280,7 @@ struct HomeView: View {
             }
             .scaleEffect(selected ? 1.12 : 0.88)
             .opacity(selected ? 1 : 0.8)
+            .padding(.vertical, 8)
         }
         .buttonStyle(SquishStyle())
     }
