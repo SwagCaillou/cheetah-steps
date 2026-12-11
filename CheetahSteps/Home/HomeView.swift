@@ -92,7 +92,12 @@ struct HomeView: View {
             showConfetti = goalReached
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active { Task { await health.refresh() } }
+            if phase == .active {
+                Task { await health.refresh() }
+                motion.start()
+            } else {
+                motion.pauseSensor()
+            }
         }
         .onChange(of: goalReached) { _, reached in
             withAnimation(.easeInOut(duration: 0.6)) { showConfetti = reached }
