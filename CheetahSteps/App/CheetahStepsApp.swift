@@ -40,6 +40,8 @@ enum Keys {
     static let selectedFriend = "selectedFriend"
     static let terryUnlocked = "terryUnlocked"
     static let terrySeen = "terrySeen"
+    static let selectedHabitat = "selectedHabitat"
+    static let unlockedHabitats = "unlockedHabitats"
     static let ageGroup = "ageGroup"
     static let activityLevel = "activityLevel"
     static let mainFocus = "mainFocus"

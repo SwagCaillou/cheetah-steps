@@ -1,12 +1,21 @@
 import SwiftUI
 
-/// "Your friends": pick who shows up on the home screen. Locked friends are grey.
+/// "Your friends": pick who shows up on the home screen, and (on the Habitats tab) where.
 struct FriendsView: View {
+    var stats: MilestoneStats = MilestoneStats()
     var onClose: () -> Void
+
+    enum Tab: String, CaseIterable { case friends = "Friends", habitats = "Habitats" }
 
     @AppStorage(Keys.selectedFriend) private var selectedRaw = Friend.pip.rawValue
     @AppStorage(Keys.terryUnlocked) private var terryUnlocked = false
     @AppStorage(Keys.terrySeen) private var terrySeen = false
+    @AppStorage(Keys.selectedHabitat) private var habitatRaw = ""
+    @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
+
+    @State private var tab: Tab = .friends
+    @State private var confirmFriend: Friend?
+    @Namespace private var tabNS
 
     private let columns = [GridItem(.flexible(), spacing: 14), GridItem(.flexible(), spacing: 14)]
 
@@ -15,6 +24,10 @@ struct FriendsView: View {
         case .pip: true
         case .terry: terryUnlocked
         }
+    }
+
+    private var unlockedHabitats: Set<String> {
+        Set(unlockedHabitatsRaw.split(separator: ",").map(String.init))
     }
 
     var body: some View {
@@ -38,7 +51,8 @@ struct FriendsView: View {
                     Text("Your friends")
                         .font(.rounded(28, .black))
                         .foregroundStyle(Theme.ink)
-                    Text("Pick who runs with you on the home screen")
+                    Text(tab == .friends ? "Pick who runs with you on the home screen"
+                                         : "Pick where you run. Reach milestones to unlock more")
                         .font(.rounded(14, .semibold))
                         .foregroundStyle(Theme.ink.opacity(0.5))
                 }
@@ -46,16 +60,26 @@ struct FriendsView: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 14)
 
+                tabPicker
+                    .padding(.horizontal, 20)
+                    .padding(.top, 14)
+
                 LazyVGrid(columns: columns, spacing: 14) {
-                    ForEach(Friend.allCases) { friend in
-                        card(friend)
-                    }
-                    ForEach(0..<2, id: \.self) { _ in
-                        mysteryCard
+                    if tab == .friends {
+                        ForEach(Friend.allCases) { friend in
+                            card(friend)
+                        }
+                        ForEach(0..<2, id: \.self) { _ in
+                            mysteryCard
+                        }
+                    } else {
+                        ForEach(Habitat.allCases) { habitat in
+                            habitatCard(habitat)
+                        }
                     }
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 18)
+                .padding(.top, 16)
                 .padding(.bottom, 40)
             }
         }
@@ -65,6 +89,17 @@ struct FriendsView: View {
                 if value.translation.width > 80, abs(value.translation.height) < 60 { onClose() }
             }
         )
+        .sheet(item: $confirmFriend) { friend in
+            FriendConfirmView(friend: friend) { yes in
+                if yes {
+                    Haptics.success()
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { selectedRaw = friend.rawValue }
+                }
+                confirmFriend = nil
+            }
+            .presentationDetents([.height(440)])
+            .presentationCornerRadius(34)
+        }
         .task {
             // The "NEW" tag goes away after you have seen the screen for a moment.
             try? await Task.sleep(nanoseconds: 1_600_000_000)
@@ -72,13 +107,43 @@ struct FriendsView: View {
         }
     }
 
+    private var tabPicker: some View {
+        HStack(spacing: 0) {
+            ForEach(Tab.allCases, id: \.self) { t in
+                Button {
+                    Haptics.soft()
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { tab = t }
+                } label: {
+                    Text(t.rawValue)
+                        .font(.rounded(15, .heavy))
+                        .foregroundStyle(tab == t ? Theme.ink : Theme.ink.opacity(0.4))
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 10)
+                        .background {
+                            if tab == t {
+                                Capsule().fill(Color.white)
+                                    .shadow(color: .black.opacity(0.08), radius: 4, y: 1)
+                                    .matchedGeometryEffect(id: "tab", in: tabNS)
+                            }
+                        }
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(4)
+        .background(Capsule().fill(Theme.card))
+    }
+
+    // MARK: Friends
+
     private func card(_ friend: Friend) -> some View {
         let unlocked = isUnlocked(friend)
         let selected = unlocked && selectedRaw == friend.rawValue
         return Button {
             guard unlocked else { Haptics.soft(); return }
+            guard !selected else { Haptics.soft(); return }
             Haptics.tap()
-            withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { selectedRaw = friend.rawValue }
+            confirmFriend = friend    // ask before switching
         } label: {
             VStack(spacing: 6) {
                 ZStack {
@@ -100,9 +165,9 @@ struct FriendsView: View {
                 Text(friend.name)
                     .font(.rounded(19, .black))
                     .foregroundStyle(unlocked ? Theme.ink : Theme.ink.opacity(0.35))
-                Text(unlocked ? friend.fullName : friend.unlockHint)
+                Text(unlocked ? (selected ? "With you now" : friend.fullName) : friend.unlockHint)
                     .font(.rounded(12, .bold))
-                    .foregroundStyle(Theme.ink.opacity(unlocked ? 0.5 : 0.35))
+                    .foregroundStyle(selected ? Theme.sprint : Theme.ink.opacity(unlocked ? 0.5 : 0.35))
                     .multilineTextAlignment(.center)
                     .frame(minHeight: 32, alignment: .top)
             }
@@ -160,6 +225,194 @@ struct FriendsView: View {
                 .font(.system(size: 15, weight: .bold))
                 .foregroundStyle(Theme.ink.opacity(0.3))
                 .padding(14)
+        }
+    }
+
+    // MARK: Habitats
+
+    private func habitatCard(_ habitat: Habitat) -> some View {
+        let unlocked = unlockedHabitats.contains(habitat.rawValue)
+        let selected = unlocked && habitatRaw == habitat.rawValue
+        let progress = min(Double(habitat.current(stats)) / Double(max(habitat.target, 1)), 1)
+        return Button {
+            guard unlocked else { Haptics.soft(); return }
+            Haptics.tap()
+            // Tapping the chosen habitat again goes back to the plain background.
+            withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
+                habitatRaw = selected ? "" : habitat.rawValue
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: 0) {
+                Color.clear
+                    .frame(height: 128)
+                    .overlay {
+                        Image(habitat.asset)
+                            .resizable()
+                            .scaledToFill()
+                            .saturation(unlocked ? 1 : 0)
+                    }
+                    .overlay {
+                        if !unlocked { Color(red: 0.9, green: 0.9, blue: 0.91).opacity(0.85) }
+                    }
+                    .clipped()
+                    .overlay(alignment: .topTrailing) {
+                        if !unlocked {
+                            Image(systemName: "lock.fill")
+                                .font(.system(size: 15, weight: .bold))
+                                .foregroundStyle(Theme.ink.opacity(0.35))
+                                .padding(12)
+                        } else if selected {
+                            Image(systemName: "checkmark.circle.fill")
+                                .font(.system(size: 22, weight: .bold))
+                                .foregroundStyle(.white, Theme.sprint)
+                                .padding(10)
+                        }
+                    }
+
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(habitat.name)
+                        .font(.rounded(17, .black))
+                        .foregroundStyle(unlocked ? Theme.ink : Theme.ink.opacity(0.4))
+                    if unlocked {
+                        Text(selected ? "Tap again to remove" : "Unlocked")
+                            .font(.rounded(12, .bold))
+                            .foregroundStyle(selected ? Theme.sprint : Theme.ink.opacity(0.5))
+                    } else {
+                        Text(habitat.milestone)
+                            .font(.rounded(12, .bold))
+                            .foregroundStyle(Theme.ink.opacity(0.5))
+                            .fixedSize(horizontal: false, vertical: true)
+                        GeometryReader { geo in
+                            ZStack(alignment: .leading) {
+                                Capsule().fill(Theme.ink.opacity(0.08))
+                                Capsule().fill(Theme.sprint)
+                                    .frame(width: max(geo.size.width * progress, progress > 0 ? 6 : 0))
+                            }
+                        }
+                        .frame(height: 6)
+                        .padding(.top, 5)
+                        Text(habitat.progressText(stats))
+                            .font(.rounded(11, .heavy))
+                            .foregroundStyle(Theme.ink.opacity(0.4))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+                .frame(maxWidth: .infinity, minHeight: 92, alignment: .topLeading)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 10)
+            }
+            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Theme.card))
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .stroke(Theme.sprint, lineWidth: selected ? 3 : 0)
+            )
+        }
+        .buttonStyle(SquishStyle())
+    }
+}
+
+/// "Switch to Terry?" Asked before changing friends so a stray tap doesn't swap them.
+struct FriendConfirmView: View {
+    var friend: Friend
+    var onAnswer: (Bool) -> Void
+
+    @State private var hop = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image(friend.sittingAsset)
+                .resizable()
+                .scaledToFit()
+                .frame(height: 150)
+                .offset(y: hop ? -8 : 0)
+                .padding(.top, 28)
+            Text("Choose \(friend.name)?")
+                .font(.rounded(26, .black))
+                .foregroundStyle(Theme.ink)
+            Text("\(friend.fullName) will join you on the home screen and on your share card.")
+                .font(.rounded(15, .semibold))
+                .foregroundStyle(Theme.ink.opacity(0.55))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 30)
+            Spacer(minLength: 0)
+            Button { onAnswer(true) } label: {
+                Text("Choose \(friend.name)").frame(maxWidth: .infinity)
+            }
+            .buttonStyle(PillButtonStyle(color: Theme.sprint))
+            .padding(.horizontal, 28)
+            Button("Not now") { onAnswer(false) }
+                .font(.rounded(16, .bold))
+                .foregroundStyle(Theme.ink.opacity(0.55))
+                .padding(.bottom, 16)
+        }
+        .frame(maxWidth: .infinity)
+        .background(Theme.background.ignoresSafeArea())
+        .onAppear {
+            withAnimation(.easeInOut(duration: 0.6).repeatForever(autoreverses: true)) { hop = true }
+        }
+    }
+}
+
+/// "New habitat!" Shown when a milestone unlocks a habitat.
+struct HabitatUnlockView: View {
+    var habitat: Habitat
+    /// true when the player wants it as their background right away.
+    var onChoose: (Bool) -> Void
+
+    @State private var appeared = false
+
+    var body: some View {
+        ZStack {
+            HabitatBackdrop(habitat: habitat)
+                .scaleEffect(appeared ? 1 : 1.15)
+            ConfettiView().ignoresSafeArea().allowsHitTesting(false)
+
+            VStack(spacing: 10) {
+                VStack(spacing: 6) {
+                    Text("New habitat!")
+                        .font(.rounded(36, .black))
+                        .foregroundStyle(Theme.sprint)
+                    Text(habitat.name)
+                        .font(.rounded(26, .black))
+                        .foregroundStyle(Theme.ink)
+                    Label(habitat.milestone, systemImage: "checkmark.seal.fill")
+                        .font(.rounded(15, .bold))
+                        .foregroundStyle(Theme.ink.opacity(0.6))
+                        .multilineTextAlignment(.center)
+                }
+                .padding(.vertical, 20)
+                .padding(.horizontal, 22)
+                .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(Color.white.opacity(0.9)))
+                .padding(.horizontal, 28)
+                .padding(.top, 40)
+                .scaleEffect(appeared ? 1 : 0.5)
+                .opacity(appeared ? 1 : 0)
+
+                Spacer()
+
+                VStack(spacing: 12) {
+                    Button { onChoose(true) } label: {
+                        Text("Use \(habitat.name)").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(PillButtonStyle(color: Theme.sprint))
+                    Button { onChoose(false) } label: {
+                        Text("Maybe later")
+                            .font(.rounded(16, .bold))
+                            .foregroundStyle(Theme.ink.opacity(0.7))
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 8)
+                            .background(Capsule().fill(Color.white.opacity(0.85)))
+                    }
+                }
+                .padding(.horizontal, 28)
+                .padding(.bottom, 24)
+            }
+        }
+        .onAppear {
+            SoundPlayer.shared.playBoop()
+            Haptics.success()
+            withAnimation(.spring(response: 0.7, dampingFraction: 0.7)) { appeared = true }
         }
     }
 }

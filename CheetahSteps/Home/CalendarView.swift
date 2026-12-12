@@ -80,6 +80,7 @@ struct CalendarView: View {
     @Namespace private var tabs
     @AppStorage(Keys.selectedFriend) private var friendRaw = Friend.pip.rawValue
     private var friend: Friend { Friend(rawValue: friendRaw) ?? .pip }
+    @AppStorage(Keys.selectedHabitat) private var habitatRaw = ""
 
     private let calendar = Calendar.current
 
@@ -172,7 +173,8 @@ struct CalendarView: View {
                 steps: selectedTotal,
                 goal: goal,
                 streak: streak(endingOn: selectedDay),
-                friend: friend))
+                friend: friend,
+                habitat: Habitat(rawValue: habitatRaw)))
                 .presentationDetents([.large])
         }
         .onAppear {

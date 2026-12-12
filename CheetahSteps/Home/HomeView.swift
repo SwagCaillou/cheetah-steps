@@ -26,10 +26,14 @@ struct HomeView: View {
     @State private var cheerOnOpen = false
     @State private var showCalendar = false
     @State private var showFriends = false
-    @State private var showUnlock = false
-    @State private var pendingUnlock = false
+    /// Unlock screens waiting their turn (new friends and habitats), and the one showing now.
+    @State private var revealQueue: [Reveal] = []
+    @State private var currentReveal: Reveal?
+    @State private var stats = MilestoneStats()
     @AppStorage(Keys.selectedFriend) private var friendRaw = Friend.pip.rawValue
     @AppStorage(Keys.terryUnlocked) private var terryUnlocked = false
+    @AppStorage(Keys.selectedHabitat) private var habitatRaw = ""
+    @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -41,6 +45,12 @@ struct HomeView: View {
     private var totalSteps: Int { health.todaySteps + manualStepsToday }
     private var selectedKind: ActivityKind { carouselKind ?? .walking }
     private var friend: Friend { Friend(rawValue: friendRaw) ?? .pip }
+    /// nil until the player unlocks and picks one: then the plain cream background.
+    private var habitat: Habitat? {
+        guard let h = Habitat(rawValue: habitatRaw), unlockedHabitats.contains(h.rawValue) else { return nil }
+        return h
+    }
+    private var unlockedHabitats: Set<String> { Set(unlockedHabitatsRaw.split(separator: ",").map(String.init)) }
 
     /// Colored stripes for Pip: Apple Health steps (as walking) first, then each manual log
     /// in the order it was added. Back-to-back logs of the same activity share one stripe.
@@ -68,7 +78,7 @@ struct HomeView: View {
     }
     private var shareCardData: ShareCardData {
         ShareCardData(date: .now, segments: fillSegments, kinds: kindsToday, steps: totalSteps,
-                      goal: goal, streak: streak, friend: friend)
+                      goal: goal, streak: streak, friend: friend, habitat: habitat)
     }
     private var todayKey: String {
         let d = calendar.dateComponents([.year, .month, .day], from: .now)
@@ -112,6 +122,11 @@ struct HomeView: View {
     var body: some View {
         ZStack {
             Theme.background.ignoresSafeArea()
+            if let habitat {
+                HabitatBackdrop(habitat: habitat)
+                    .transition(.opacity)
+                    .id(habitat)
+            }
 
             if showConfetti {
                 ConfettiView()
@@ -139,7 +154,7 @@ struct HomeView: View {
             }
 
             if showFriends {
-                FriendsView { closeFriends() }
+                FriendsView(stats: stats) { closeFriends() }
                     .transition(.move(edge: .trailing))
                     .zIndex(2)
             }
@@ -153,10 +168,20 @@ struct HomeView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
-        .sheet(isPresented: $showUnlock) {
-            FriendUnlockView(friend: .terry) { switchNow in
-                if switchNow { friendRaw = Friend.terry.rawValue }
-                showUnlock = false
+        .sheet(item: $currentReveal, onDismiss: {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
+        }) { reveal in
+            switch reveal {
+            case .friend(let newFriend):
+                FriendUnlockView(friend: newFriend) { switchNow in
+                    if switchNow { friendRaw = newFriend.rawValue }
+                    currentReveal = nil
+                }
+            case .habitat(let newHabitat):
+                HabitatUnlockView(habitat: newHabitat) { useNow in
+                    if useNow { withAnimation(.easeInOut(duration: 0.5)) { habitatRaw = newHabitat.rawValue } }
+                    currentReveal = nil
+                }
             }
         }
         .sheet(isPresented: $showShareCard) {
@@ -169,9 +194,15 @@ struct HomeView: View {
             await health.refresh()
             motion.start()
             showConfetti = goalReached
+            ProgressLog.recordFriend(friend)
             celebrateIfNeeded()
             checkUnlocks()
         }
+        .onChange(of: friendRaw) { _, _ in
+            ProgressLog.recordFriend(friend)
+            checkUnlocks()
+        }
+        .animation(.easeInOut(duration: 0.5), value: habitatRaw)
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 Task { await health.refresh() }
@@ -219,31 +250,44 @@ struct HomeView: View {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { presentUnlockIfReady() }
     }
 
-    // MARK: Unlocking friends
+    // MARK: Unlocking friends and habitats
 
-    /// True once any day (today or in the history we can read) has reached the daily goal.
-    private func hasEverReachedGoal() -> Bool {
-        if goalReached { return true }
-        let g = max(goal, 1)
+    /// Steps per day (Apple Health and manual logs together) for every day we can read.
+    private func dailyTotals() -> [Date: Int] {
         var days: [Date: Int] = [:]
         for (day, steps) in health.dailySteps { days[calendar.startOfDay(for: day), default: 0] += steps }
+        days[calendar.startOfDay(for: .now)] = health.todaySteps
         for entry in entries { days[calendar.startOfDay(for: entry.date), default: 0] += entry.steps }
-        return days.values.contains { $0 >= g }
+        return days
     }
 
-    /// Terry joins after the very first goal.
+    /// Saves today's progress, then unlocks Terry (first goal ever) and any habitat whose milestone is reached.
     private func checkUnlocks() {
-        guard !terryUnlocked, hasEverReachedGoal() else { return }
-        terryUnlocked = true
-        pendingUnlock = true
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { presentUnlockIfReady() }
+        stats = ProgressLog.update(totals: dailyTotals(), goal: goal)
+        var newOnes: [Reveal] = []
+
+        if !terryUnlocked, stats.goalDays >= 1 || goalReached {
+            terryUnlocked = true
+            newOnes.append(.friend(.terry))
+        }
+
+        var unlocked = unlockedHabitats
+        for h in Habitat.allCases where !unlocked.contains(h.rawValue) && h.isReached(stats) {
+            unlocked.insert(h.rawValue)
+            newOnes.append(.habitat(h))
+        }
+        if !newOnes.isEmpty {
+            unlockedHabitatsRaw = Habitat.allCases.map(\.rawValue).filter(unlocked.contains).joined(separator: ",")
+            revealQueue.append(contentsOf: newOnes)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { presentUnlockIfReady() }
+        }
     }
 
-    /// Waits for the share card, the calendar and the friends screen to be out of the way.
+    /// Shows the next unlock once the share card, calendar, friends screen and settings are out of the way.
     private func presentUnlockIfReady() {
-        guard pendingUnlock, !showShareCard, !showAdd, !showCalendar, !showFriends, !showSettings else { return }
-        pendingUnlock = false
-        showUnlock = true
+        guard currentReveal == nil, !revealQueue.isEmpty,
+              !showShareCard, !showAdd, !showCalendar, !showFriends, !showSettings else { return }
+        currentReveal = revealQueue.removeFirst()
     }
 
     private func openCalendar() {
@@ -271,7 +315,7 @@ struct HomeView: View {
             }
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
-            .background(Capsule().fill(Theme.sprint.opacity(0.12)))
+            .background(Capsule().fill(habitat == nil ? Theme.sprint.opacity(0.12) : Color.white.opacity(0.9)))
             }
             .buttonStyle(SquishStyle())
 
@@ -335,6 +379,14 @@ struct HomeView: View {
                     .font(.rounded(14, .semibold))
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())
+            }
+        }
+        .padding(.horizontal, habitat == nil ? 0 : 20)
+        .padding(.vertical, habitat == nil ? 0 : 10)
+        .background {
+            if habitat != nil {
+                RoundedRectangle(cornerRadius: 24, style: .continuous)
+                    .fill(Color.white.opacity(0.82))
             }
         }
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: totalSteps)
@@ -426,6 +478,9 @@ struct HomeView: View {
                 Text(kind.title.uppercased())
                     .font(.rounded(9, .heavy))
                     .foregroundStyle(selected ? Theme.ink : .secondary)
+                    .padding(.horizontal, habitat == nil ? 0 : 6)
+                    .padding(.vertical, habitat == nil ? 0 : 3)
+                    .background(Capsule().fill(Color.white.opacity(habitat == nil ? 0 : 0.85)))
             }
             .scaleEffect(selected ? 1.12 : 0.88)
             .opacity(selected ? 1 : 0.8)
@@ -509,7 +564,14 @@ struct HomeView: View {
                     .padding(.horizontal, 4)
             }
         }
-        .padding(.horizontal, 20)
+        .padding(habitat == nil ? 0 : 12)
+        .background {
+            if habitat != nil {
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    .fill(Theme.background.opacity(0.9))
+            }
+        }
+        .padding(.horizontal, habitat == nil ? 20 : 12)
         .animation(.spring(response: 0.45, dampingFraction: 0.8), value: todayEntries.count)
     }
 
@@ -587,6 +649,19 @@ struct SpeedLines: View {
                                style: StrokeStyle(lineWidth: 3, lineCap: .round))
                 }
             }
+        }
+    }
+}
+
+/// An unlock screen waiting to be shown.
+enum Reveal: Identifiable, Equatable {
+    case friend(Friend)
+    case habitat(Habitat)
+
+    var id: String {
+        switch self {
+        case .friend(let f): "friend-\(f.rawValue)"
+        case .habitat(let h): "habitat-\(h.rawValue)"
         }
     }
 }
