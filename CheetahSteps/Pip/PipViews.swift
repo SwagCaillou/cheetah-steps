@@ -128,74 +128,24 @@ struct TerryStandingView: View {
     }
 }
 
-/// Terry walking in place. His side-view art is cut into a shell, head, tail and four legs;
-/// the legs swing in opposite pairs while the body bobs and rocks.
+/// Terry walking in place: 22 frames cut from the owner's walking video (TerryWalk0-21),
+/// looped. `speed` 1 plays at the video's own pace of 15 frames a second.
 struct TerryWalkView: View {
     var palette: PipPalette = .color
-    /// 1 is a relaxed walk (one full stride cycle takes about 1.35 s).
-    var speed: Double = 1.4
+    var speed: Double = 1.2
 
-    private static let artWidth: CGFloat = 810
-    private static let artHeight: CGFloat = 474
-    static let aspect: CGFloat = artWidth / artHeight
+    static let frameCount = 22
+    static let aspect: CGFloat = 640.0 / 351.0
 
     var body: some View {
-        Group {
-            if palette.details {
-                TimelineView(.animation) { timeline in
-                    let t = timeline.date.timeIntervalSinceReferenceDate
-                    rig(phase: t * speed / 1.35 * 2 * .pi)
-                }
-            } else {
-                rig(phase: 0).foregroundStyle(palette.body)
+        if palette.details {
+            TimelineView(.animation) { timeline in
+                let t = timeline.date.timeIntervalSinceReferenceDate
+                let frame = Int(t * 15 * speed) % Self.frameCount
+                PipArtworkImage(name: "TerryWalk\(frame)", palette: palette, aspect: Self.aspect)
             }
-        }
-        .aspectRatio(Self.aspect, contentMode: .fit)
-    }
-
-    private func layerImage(_ name: String) -> some View {
-        Group {
-            if palette.details {
-                Image(name).resizable().interpolation(.high)
-            } else {
-                Image(name).renderingMode(.template).resizable()
-            }
-        }
-    }
-
-    /// One piece of Terry, turned around its joint (`pivot`, in art pixels) and optionally lifted.
-    private func part(_ name: String, pivot: CGPoint, angle: Double, lift: Double = 0,
-                      k: CGFloat, size: CGSize) -> some View {
-        layerImage(name)
-            .frame(width: size.width, height: size.height)
-            .rotationEffect(.degrees(-angle),
-                            anchor: UnitPoint(x: pivot.x / Self.artWidth, y: pivot.y / Self.artHeight))
-            .offset(y: -CGFloat(lift) * k)
-    }
-
-    private func rig(phase: Double) -> some View {
-        GeometryReader { geo in
-            let k = geo.size.width / Self.artWidth
-            let s = sin(phase)
-            let c = cos(phase)
-            ZStack {
-                part("TerryWalkBFar", pivot: CGPoint(x: 210, y: 348), angle: 11 * s,
-                     lift: 14 * max(0, c), k: k, size: geo.size)
-                part("TerryWalkFFar", pivot: CGPoint(x: 536, y: 260), angle: -22 * (1 + s),
-                     k: k, size: geo.size)
-                part("TerryWalkBNear", pivot: CGPoint(x: 139, y: 309), angle: -11 * s,
-                     lift: 14 * max(0, -c), k: k, size: geo.size)
-                part("TerryWalkFNear", pivot: CGPoint(x: 484, y: 279), angle: 11 * s,
-                     lift: 14 * max(0, c), k: k, size: geo.size)
-                part("TerryWalkTail", pivot: CGPoint(x: 101, y: 288), angle: 7 * sin(phase + 1),
-                     k: k, size: geo.size)
-                part("TerryWalkHead", pivot: CGPoint(x: 525, y: 253), angle: 2.2 * sin(2 * phase + 0.6),
-                     k: k, size: geo.size)
-                part("TerryWalkBody", pivot: .zero, angle: 0, k: k, size: geo.size)
-            }
-            .rotationEffect(.degrees(-1.0 * s),
-                            anchor: UnitPoint(x: 352.5 / Self.artWidth, y: 436.5 / Self.artHeight))
-            .offset(y: -7 * abs(s) * k)
+        } else {
+            PipArtworkImage(name: "TerryWalk0", palette: palette, aspect: Self.aspect)
         }
     }
 }
