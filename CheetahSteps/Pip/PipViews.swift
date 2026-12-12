@@ -172,6 +172,7 @@ struct PipFillView: View {
 
     /// What is on screen. New stripes start at zero height and then grow, so every add animates.
     @State private var shown: [FillSegment] = []
+    @State private var runningFade = false
 
     init(segments: [FillSegment], isRunning: Bool = false, revealColors: Bool = false, friend: Friend? = nil) {
         self.segments = segments
@@ -188,17 +189,28 @@ struct PipFillView: View {
     var body: some View {
         // While running (or when tapped) Pip shows her real artwork colors, no stripes.
         let showRealColors = revealColors || isRunning
+        // The grey outline and the stripes always use the standing pose, so nothing odd shows while the
+        // pose changes. Only the full-color layer swaps between standing and running.
         return ZStack {
-            art(.silhouette(Theme.silhouette))
+            art(.silhouette(Theme.silhouette), running: false)
                 .opacity(showRealColors ? 0 : 1)
             stripes
-                .mask { art(.silhouette(.black)) }
+                .mask { art(.silhouette(.black), running: false) }
                 .opacity(showRealColors ? 0 : 1)
-            art(.color)
-                .opacity(showRealColors ? 1 : 0)
+            art(.color, running: false)
+                .opacity(showRealColors && !isRunning ? 1 : 0)
+            if isRunning || runningFade {
+                art(.color, running: true)
+                    .opacity(isRunning ? 1 : 0)
+            }
         }
-        .animation(.easeInOut(duration: 0.18), value: isRunning)
+        .animation(.easeInOut(duration: 0.25), value: isRunning)
         .animation(.easeInOut(duration: 0.3), value: revealColors)
+        .onChange(of: isRunning) { _, running in
+            // Keep the running picture around while it fades out, then drop it.
+            guard !running else { runningFade = true; return }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { if !isRunning { runningFade = false } }
+        }
         .onAppear { shown = segments }
         .onChange(of: segments) { _, new in
             // Stage new stripes at zero height, then animate everything to the new sizes.
@@ -243,22 +255,18 @@ struct PipFillView: View {
     }
 
     @ViewBuilder
-    private func art(_ palette: PipPalette) -> some View {
+    private func art(_ palette: PipPalette, running: Bool) -> some View {
         if activeFriend == .terry {
-            if isRunning {
+            if running {
                 TerryWalkView(palette: palette)
                     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
-                    .transition(.opacity)
             } else {
                 TerryStandingView(palette: palette)
-                    .transition(.opacity)
             }
-        } else if isRunning {
+        } else if running {
             PipRunnerView(palette: palette, speed: 2.8)
-                .transition(.opacity)
         } else {
             PipSittingView(palette: palette)
-                .transition(.opacity)
         }
     }
 }

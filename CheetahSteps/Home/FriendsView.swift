@@ -133,6 +133,7 @@ struct FriendsView: View {
         }
         .padding(4)
         .background(Capsule().fill(Theme.card))
+        .zIndex(1)
     }
 
     // MARK: Friends
@@ -247,13 +248,17 @@ struct FriendsView: View {
                 Color.clear
                     .frame(height: 128)
                     .overlay {
+                        // The picture is taller than the card, so it must not take part in touches:
+                        // its overflow used to sit on top of the tab buttons above.
                         HabitatScene(habitat: habitat, animated: false, focusY: 0.62)
                             .saturation(unlocked ? 1 : 0)
+                            .allowsHitTesting(false)
                     }
                     .overlay {
                         if !unlocked { Color(red: 0.9, green: 0.9, blue: 0.91).opacity(0.85) }
                     }
-                    .clipped()
+                    .clipShape(Rectangle())
+                    .contentShape(Rectangle())
                     .overlay(alignment: .topTrailing) {
                         if !unlocked {
                             Image(systemName: "lock.fill")
@@ -306,6 +311,7 @@ struct FriendsView: View {
                 RoundedRectangle(cornerRadius: 24, style: .continuous)
                     .stroke(Theme.sprint, lineWidth: selected ? 3 : 0)
             )
+            .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
         .buttonStyle(SquishStyle())
     }

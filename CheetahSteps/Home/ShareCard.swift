@@ -157,6 +157,7 @@ struct ShareCardView: View {
                     .frame(width: 130, height: 16)
                 CheeringPipView(segments: data.segments, friend: data.friend)
                     .frame(height: 265)
+                    .stickerOutline(.white, width: 5)   // white sticker edge so it stands out on any habitat
                     .padding(.bottom, 6)
             }
             .padding(.bottom, 4)

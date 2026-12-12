@@ -125,10 +125,15 @@ extension View {
     /// A solid outline hugging the shape of the view (like a sticker edge), so a character
     /// stands out against busy habitat backgrounds.
     func stickerOutline(_ color: Color, width: CGFloat = 2) -> some View {
-        compositingGroup()
+        let d = width * 0.7071
+        return compositingGroup()
             .shadow(color: color, radius: 0, x: width, y: 0)
             .shadow(color: color, radius: 0, x: -width, y: 0)
             .shadow(color: color, radius: 0, x: 0, y: width)
             .shadow(color: color, radius: 0, x: 0, y: -width)
+            .shadow(color: color, radius: 0, x: d, y: d)
+            .shadow(color: color, radius: 0, x: -d, y: d)
+            .shadow(color: color, radius: 0, x: d, y: -d)
+            .shadow(color: color, radius: 0, x: -d, y: -d)
     }
 }
