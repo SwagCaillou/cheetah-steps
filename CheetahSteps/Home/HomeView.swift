@@ -25,6 +25,11 @@ struct HomeView: View {
     @State private var showShareCard = false
     @State private var cheerOnOpen = false
     @State private var showCalendar = false
+    @State private var showFriends = false
+    @State private var showUnlock = false
+    @State private var pendingUnlock = false
+    @AppStorage(Keys.selectedFriend) private var friendRaw = Friend.pip.rawValue
+    @AppStorage(Keys.terryUnlocked) private var terryUnlocked = false
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -35,6 +40,7 @@ struct HomeView: View {
     private var manualStepsToday: Int { todayEntries.reduce(0) { $0 + $1.steps } }
     private var totalSteps: Int { health.todaySteps + manualStepsToday }
     private var selectedKind: ActivityKind { carouselKind ?? .walking }
+    private var friend: Friend { Friend(rawValue: friendRaw) ?? .pip }
 
     /// Colored stripes for Pip: Apple Health steps (as walking) first, then each manual log
     /// in the order it was added. Back-to-back logs of the same activity share one stripe.
@@ -61,7 +67,8 @@ struct HomeView: View {
         return ActivityKind.allCases.filter { done.contains($0) }
     }
     private var shareCardData: ShareCardData {
-        ShareCardData(date: .now, segments: fillSegments, kinds: kindsToday, steps: totalSteps, goal: goal, streak: streak)
+        ShareCardData(date: .now, segments: fillSegments, kinds: kindsToday, steps: totalSteps,
+                      goal: goal, streak: streak, friend: friend)
     }
     private var todayKey: String {
         let d = calendar.dateComponents([.year, .month, .day], from: .now)
@@ -115,12 +122,12 @@ struct HomeView: View {
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
-                    topBar.simultaneousGesture(swipeToCalendar())
-                    header.padding(.top, 6).simultaneousGesture(swipeToCalendar())
-                    hero.simultaneousGesture(swipeToCalendar())
+                    topBar.simultaneousGesture(swipeNav())
+                    header.padding(.top, 6).simultaneousGesture(swipeNav())
+                    hero.simultaneousGesture(swipeNav())
                     addControls.padding(.top, 10)
-                    weekStrip.padding(.top, 34).simultaneousGesture(swipeToCalendar())
-                    todayLog.padding(.top, 18).simultaneousGesture(swipeToCalendar())
+                    weekStrip.padding(.top, 34).simultaneousGesture(swipeNav())
+                    todayLog.padding(.top, 18).simultaneousGesture(swipeNav())
                 }
                 .padding(.bottom, 40)
             }
@@ -128,6 +135,12 @@ struct HomeView: View {
             if showCalendar {
                 CalendarView(streak: streak, goal: goal, unit: unit) { closeCalendar() }
                     .transition(.move(edge: .leading))
+                    .zIndex(2)
+            }
+
+            if showFriends {
+                FriendsView { closeFriends() }
+                    .transition(.move(edge: .trailing))
                     .zIndex(2)
             }
 
@@ -140,6 +153,12 @@ struct HomeView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
+        .sheet(isPresented: $showUnlock) {
+            FriendUnlockView(friend: .terry) { switchNow in
+                if switchNow { friendRaw = Friend.terry.rawValue }
+                showUnlock = false
+            }
+        }
         .sheet(isPresented: $showShareCard) {
             GoalCelebrationView(data: shareCardData, playCheer: cheerOnOpen)
                 .onDisappear { cheerOnOpen = false }
@@ -151,6 +170,7 @@ struct HomeView: View {
             motion.start()
             showConfetti = goalReached
             celebrateIfNeeded()
+            checkUnlocks()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
@@ -165,8 +185,13 @@ struct HomeView: View {
             if reached {
                 Haptics.success()
                 celebrateIfNeeded()
+                checkUnlocks()
             }
         }
+        .onChange(of: showShareCard) { _, shown in
+            if !shown { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() } }
+        }
+        .onChange(of: totalSteps) { _, _ in checkUnlocks() }
         .onChange(of: motion.isRunning) { _, running in
             if running { Haptics.tap() }
         }
@@ -174,11 +199,51 @@ struct HomeView: View {
 
     // MARK: Sections
 
-    /// Swipe right anywhere on the home screen (except the activity row) to open the calendar.
-    private func swipeToCalendar() -> some Gesture {
+    /// Swipe right (calendar) or left (friends) anywhere on the home screen except the activity row.
+    private func swipeNav() -> some Gesture {
         DragGesture(minimumDistance: 24).onEnded { value in
-            if value.translation.width > 80, abs(value.translation.height) < 60 { openCalendar() }
+            guard abs(value.translation.height) < 60 else { return }
+            if value.translation.width > 80 { openCalendar() }
+            else if value.translation.width < -80 { openFriends() }
         }
+    }
+
+    private func openFriends() {
+        Haptics.soft()
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.88)) { showFriends = true }
+    }
+
+    private func closeFriends() {
+        Haptics.soft()
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.88)) { showFriends = false }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { presentUnlockIfReady() }
+    }
+
+    // MARK: Unlocking friends
+
+    /// True once any day (today or in the history we can read) has reached the daily goal.
+    private func hasEverReachedGoal() -> Bool {
+        if goalReached { return true }
+        let g = max(goal, 1)
+        var days: [Date: Int] = [:]
+        for (day, steps) in health.dailySteps { days[calendar.startOfDay(for: day), default: 0] += steps }
+        for entry in entries { days[calendar.startOfDay(for: entry.date), default: 0] += entry.steps }
+        return days.values.contains { $0 >= g }
+    }
+
+    /// Terry joins after the very first goal.
+    private func checkUnlocks() {
+        guard !terryUnlocked, hasEverReachedGoal() else { return }
+        terryUnlocked = true
+        pendingUnlock = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { presentUnlockIfReady() }
+    }
+
+    /// Waits for the share card, the calendar and the friends screen to be out of the way.
+    private func presentUnlockIfReady() {
+        guard pendingUnlock, !showShareCard, !showAdd, !showCalendar, !showFriends, !showSettings else { return }
+        pendingUnlock = false
+        showUnlock = true
     }
 
     private func openCalendar() {
@@ -189,6 +254,7 @@ struct HomeView: View {
     private func closeCalendar() {
         Haptics.soft()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.88)) { showCalendar = false }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { presentUnlockIfReady() }
     }
 
     private var topBar: some View {
@@ -211,14 +277,26 @@ struct HomeView: View {
 
             Spacer()
 
-            Button { showSettings = true } label: {
-                Image(systemName: "line.3.horizontal")
-                    .font(.system(size: 17, weight: .bold))
-                    .foregroundStyle(Theme.ink)
-                    .frame(width: 38, height: 38)
-                    .background(Circle().fill(Theme.card))
+            HStack(spacing: 10) {
+                Button { openFriends() } label: {
+                    Image(friend.sittingAsset)
+                        .resizable()
+                        .scaledToFit()
+                        .padding(7)
+                        .frame(width: 38, height: 38)
+                        .background(Circle().fill(Theme.card))
+                }
+                .buttonStyle(SquishStyle())
+
+                Button { showSettings = true } label: {
+                    Image(systemName: "line.3.horizontal")
+                        .font(.system(size: 17, weight: .bold))
+                        .foregroundStyle(Theme.ink)
+                        .frame(width: 38, height: 38)
+                        .background(Circle().fill(Theme.card))
+                }
+                .buttonStyle(SquishStyle())
             }
-            .buttonStyle(SquishStyle())
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
@@ -286,7 +364,7 @@ struct HomeView: View {
         .padding(.top, 14)
         .overlay(alignment: .top) {
             if motion.isRunning {
-                Label("Pip is running with you!", systemImage: "bolt.fill")
+                Label("\(friend.name) is running with you!", systemImage: "bolt.fill")
                     .font(.rounded(13, .bold))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 14)
@@ -412,8 +490,7 @@ struct HomeView: View {
 
             ForEach(todayEntries) { entry in
                 logRow(symbol: entry.kind.symbol, color: entry.kind.color, title: entry.kind.title,
-                       detail: entry.kind.measure == .steps ? entry.amountText
-                           : "\(entry.amountText) · ≈\(entry.steps.formatted()) steps",
+                       detail: entry.detailText,
                        trailing: entry.date.formatted(date: .omitted, time: .shortened))
                     .contextMenu {
                         Button(role: .destructive) {

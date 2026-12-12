@@ -103,7 +103,7 @@ struct AddActivityView: View {
             .animation(.snappy, value: amount)
 
             if kind.measure != .steps {
-                Text("≈ \(StepMath.steps(kind: kind, amount: amount, unit: unit).formatted()) steps for Pip")
+                Text("≈ \(StepMath.steps(kind: kind, amount: amount, unit: unit).formatted()) steps")
                     .font(.rounded(13, .semibold))
                     .foregroundStyle(.secondary)
                     .contentTransition(.numericText())

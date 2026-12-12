@@ -78,6 +78,8 @@ struct CalendarView: View {
     @State private var showAdd = false
     @State private var showShare = false
     @Namespace private var tabs
+    @AppStorage(Keys.selectedFriend) private var friendRaw = Friend.pip.rawValue
+    private var friend: Friend { Friend(rawValue: friendRaw) ?? .pip }
 
     private let calendar = Calendar.current
 
@@ -169,7 +171,8 @@ struct CalendarView: View {
                 kinds: parts(on: selectedDay).map(\.kind),
                 steps: selectedTotal,
                 goal: goal,
-                streak: streak(endingOn: selectedDay)))
+                streak: streak(endingOn: selectedDay),
+                friend: friend))
                 .presentationDetents([.large])
         }
         .onAppear {
@@ -384,8 +387,7 @@ struct CalendarView: View {
                 }
                 ForEach(dayEntries) { entry in
                     logRow(kind: entry.kind, title: entry.kind.title,
-                           detail: entry.kind.measure == .steps ? entry.amountText
-                               : "\(entry.amountText) · ≈\(entry.steps.formatted()) steps",
+                           detail: entry.detailText,
                            trailing: entry.date.formatted(date: .omitted, time: .shortened))
                         .contextMenu {
                             Button(role: .destructive) {

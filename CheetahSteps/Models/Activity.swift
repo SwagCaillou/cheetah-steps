@@ -56,9 +56,8 @@ enum ActivityKind: String, Codable, CaseIterable, Identifiable {
 
     var measure: ActivityMeasure {
         switch self {
-        case .walking: .steps
         case .running: .distance
-        case .cycling, .swimming, .dancing: .minutes
+        case .walking, .cycling, .swimming, .dancing: .minutes
         }
     }
 
@@ -66,8 +65,8 @@ enum ActivityKind: String, Codable, CaseIterable, Identifiable {
     var stepsPerMinute: Double {
         switch self {
         case .cycling, .swimming: 170
-        case .dancing: 100
-        case .walking, .running: 0
+        case .walking, .dancing: 100
+        case .running: 0
         }
     }
 }
@@ -115,19 +114,31 @@ final class ActivityEntry {
         self.date = date
         self.kindRaw = kind.rawValue
         self.amount = amount
-        self.unitRaw = unit.rawValue
+        // Walks are logged in minutes now; "min" also tells them apart from older walks logged in steps.
+        self.unitRaw = kind == .walking ? "min" : unit.rawValue
         self.steps = StepMath.steps(kind: kind, amount: amount, unit: unit)
     }
 
     var kind: ActivityKind { ActivityKind(rawValue: kindRaw) ?? .walking }
     var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
 
+    /// Walks logged before walking switched to minutes hold a step count.
+    var isLegacyWalkSteps: Bool { kind == .walking && unitRaw != "min" }
+
     var amountText: String {
+        if isLegacyWalkSteps { return "\(Int(amount).formatted()) steps" }
         switch kind.measure {
         case .steps: return "\(Int(amount).formatted()) steps"
         case .distance: return String(format: "%.1f %@", amount, unit.short)
         case .minutes: return "\(Int(amount)) min"
         }
+    }
+}
+
+extension ActivityEntry {
+    /// Second line of a log row, like "30 min · ≈3,000 steps".
+    var detailText: String {
+        isLegacyWalkSteps ? amountText : "\(amountText) · ≈\(steps.formatted()) steps"
     }
 }
 

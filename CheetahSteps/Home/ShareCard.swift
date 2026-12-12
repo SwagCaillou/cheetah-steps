@@ -8,6 +8,7 @@ struct ShareCardData {
     var steps: Int
     var goal: Int
     var streak: Int = 0
+    var friend: Friend = .pip
 
     var percent: Int { Int((Double(steps) / Double(max(goal, 1)) * 100).rounded()) }
 
@@ -52,14 +53,14 @@ struct ShareCardView: View {
                 Ellipse()
                     .fill(Theme.ink.opacity(0.08))
                     .frame(width: 150, height: 20)
-                CheeringPipView(segments: data.segments)
+                CheeringPipView(segments: data.segments, friend: data.friend)
                     .frame(height: 300)
                     .padding(.bottom, 8)
             }
             .frame(height: 318)
 
             HStack(spacing: 12) {
-                Image("PipSitting")
+                Image(data.friend.sittingAsset)
                     .resizable()
                     .scaledToFit()
                     .frame(height: 72)
@@ -139,6 +140,7 @@ struct ShareCardView: View {
 /// The cheering Pip filled with today's bar colors, with her outline, face and spots on top.
 struct CheeringPipView: View {
     var segments: [FillSegment]
+    var friend: Friend = .pip
 
     var body: some View {
         let total = segments.reduce(0) { $0 + max($1.amount, 0) }
@@ -155,16 +157,17 @@ struct CheeringPipView: View {
                 .frame(width: geo.size.width, height: geo.size.height, alignment: .bottom)
                 .background(segments.last?.color ?? ActivityKind.walking.color)
             }
-            .mask { Image("PipCheerShape").resizable().scaledToFit() }
-            Image("PipCheerLines").resizable().scaledToFit()
+            .mask { Image(friend.cheerShapeAsset).resizable().scaledToFit() }
+            Image(friend.cheerLinesAsset).resizable().scaledToFit()
         }
-        .aspectRatio(500.0 / 619.0, contentMode: .fit)
+        .aspectRatio(friend.cheerAspect, contentMode: .fit)
     }
 }
 
 /// The cheer moment: Pip hops with joy while confetti falls. Plays once, the first time the goal is hit each day.
 struct GoalCheerView: View {
     var segments: [FillSegment]
+    var friend: Friend = .pip
     @State private var hop = false
     @State private var appeared = false
 
@@ -181,7 +184,7 @@ struct GoalCheerView: View {
                     .fill(Theme.ink.opacity(0.08))
                     .frame(width: 170, height: 24)
                     .scaleEffect(hop ? 0.7 : 1)
-                CheeringPipView(segments: segments)
+                CheeringPipView(segments: segments, friend: friend)
                     .frame(height: 360)
                     .rotationEffect(.degrees(hop ? -5 : 2), anchor: .bottom)
                     .scaleEffect(x: hop ? 0.97 : 1.04, y: hop ? 1.04 : 0.95, anchor: .bottom)
@@ -220,7 +223,7 @@ struct GoalCelebrationView: View {
         ZStack {
             card
             if cheering {
-                GoalCheerView(segments: data.segments)
+                GoalCheerView(segments: data.segments, friend: data.friend)
                     .transition(.opacity)
             }
         }
