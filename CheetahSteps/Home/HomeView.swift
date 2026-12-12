@@ -60,7 +60,7 @@ struct HomeView: View {
         return ActivityKind.allCases.filter { done.contains($0) }
     }
     private var shareCardData: ShareCardData {
-        ShareCardData(date: .now, segments: fillSegments, kinds: kindsToday, steps: totalSteps, goal: goal)
+        ShareCardData(date: .now, segments: fillSegments, kinds: kindsToday, steps: totalSteps, goal: goal, streak: streak)
     }
     private var todayKey: String {
         let d = calendar.dateComponents([.year, .month, .day], from: .now)

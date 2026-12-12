@@ -7,6 +7,7 @@ struct ShareCardData {
     var kinds: [ActivityKind]        // activities done today
     var steps: Int
     var goal: Int
+    var streak: Int = 0
 
     var percent: Int { Int((Double(steps) / Double(max(goal, 1)) * 100).rounded()) }
 
@@ -52,10 +53,10 @@ struct ShareCardView: View {
                     .fill(Theme.ink.opacity(0.08))
                     .frame(width: 150, height: 20)
                 CheeringPipView(segments: data.segments)
-                    .frame(height: 318)
+                    .frame(height: 300)
                     .padding(.bottom, 8)
             }
-            .frame(height: 340)
+            .frame(height: 318)
 
             HStack(spacing: 12) {
                 Image("PipSitting")
@@ -76,6 +77,16 @@ struct ShareCardView: View {
                 }
             }
             .padding(.top, 0)
+
+            if data.streak > 0 {
+                Label("\(data.streak)-day streak", systemImage: "flame.fill")
+                    .font(.rounded(14, .heavy))
+                    .foregroundStyle(Color(hex: 0xC9661B))
+                    .padding(.horizontal, 13)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(Color(hex: 0xFFE7C6)))
+                    .padding(.top, 8)
+            }
 
             Spacer(minLength: 0)
 
@@ -268,5 +279,5 @@ struct GoalCelebrationView: View {
             FillSegment(id: "c", color: ActivityKind.cycling.color, amount: 0.22),
         ],
         kinds: [.walking, .running, .cycling],
-        steps: 10_610, goal: 10_000))
+        steps: 10_610, goal: 10_000, streak: 3))
 }
