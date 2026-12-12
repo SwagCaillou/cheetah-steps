@@ -144,13 +144,16 @@ struct PipFillView: View {
     }
 
     var body: some View {
-        ZStack {
+        // While running (or when tapped) Pip shows her real artwork colors, no stripes.
+        let showRealColors = revealColors || isRunning
+        return ZStack {
             art(.silhouette(Theme.silhouette))
+                .opacity(showRealColors ? 0 : 1)
             stripes
                 .mask { art(.silhouette(.black)) }
-                .opacity(revealColors ? 0 : 1)
+                .opacity(showRealColors ? 0 : 1)
             art(.color)
-                .opacity(revealColors ? 1 : 0)
+                .opacity(showRealColors ? 1 : 0)
         }
         .animation(.easeInOut(duration: 0.18), value: isRunning)
         .animation(.easeInOut(duration: 0.3), value: revealColors)
