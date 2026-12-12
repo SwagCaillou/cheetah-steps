@@ -152,6 +152,12 @@ struct ShareCardView: View {
             heading
             Spacer(minLength: 0)
             ZStack(alignment: .bottom) {
+                // Soft light glow behind the character, so its colors stand out on any habitat.
+                Ellipse()
+                    .fill(RadialGradient(colors: [Color.white.opacity(0.75), Color.white.opacity(0.35), Color.white.opacity(0)],
+                                         center: .center, startRadius: 0, endRadius: 150))
+                    .frame(width: 290, height: 305)
+                    .offset(y: 24)
                 Ellipse()
                     .fill(Color.black.opacity(0.12))
                     .frame(width: 130, height: 16)
