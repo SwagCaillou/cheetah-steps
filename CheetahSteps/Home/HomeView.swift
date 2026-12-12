@@ -61,7 +61,10 @@ struct HomeView: View {
     private var shareCardData: ShareCardData {
         ShareCardData(date: .now, segments: fillSegments, kinds: kindsToday, steps: totalSteps, goal: goal)
     }
-    private var todayKey: String { Date.now.formatted(.iso8601.year().month().day()) }
+    private var todayKey: String {
+        let d = calendar.dateComponents([.year, .month, .day], from: .now)
+        return "\(d.year ?? 0)-\(d.month ?? 0)-\(d.day ?? 0)"
+    }
 
     /// Shows the share card the first time the goal is reached each day.
     private func celebrateIfNeeded() {
