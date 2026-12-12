@@ -23,6 +23,7 @@ struct HomeView: View {
     @State private var pipBounce = false
     @State private var showConfetti = false
     @State private var showShareCard = false
+    @State private var cheerOnOpen = false
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -70,7 +71,8 @@ struct HomeView: View {
     private func celebrateIfNeeded() {
         guard goalReached, lastCelebratedDay != todayKey else { return }
         lastCelebratedDay = todayKey
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) { showShareCard = true }
+        cheerOnOpen = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { showShareCard = true }
     }
 
     private var percent: Int { Int((Double(totalSteps) / Double(max(goal, 1)) * 100).rounded()) }
@@ -132,7 +134,8 @@ struct HomeView: View {
             SettingsView()
         }
         .sheet(isPresented: $showShareCard) {
-            GoalCelebrationView(data: shareCardData)
+            GoalCelebrationView(data: shareCardData, playCheer: cheerOnOpen)
+                .onDisappear { cheerOnOpen = false }
                 .presentationDetents([.large])
         }
         .task {

@@ -36,7 +36,7 @@ struct ShareCardView: View {
                 .font(.rounded(13, .heavy))
                 .kerning(1.5)
                 .foregroundStyle(Theme.goldDeep)
-                .padding(.top, 34)
+                .padding(.top, 28)
 
             Text(ShareCardData.phrase(for: data.date))
                 .font(.rounded(25, .black))
@@ -50,22 +50,22 @@ struct ShareCardView: View {
                 confetti
                 Ellipse()
                     .fill(Theme.ink.opacity(0.08))
-                    .frame(width: 115, height: 18)
-                cheeringPip
-                    .frame(height: 230)
-                    .padding(.bottom, 10)
+                    .frame(width: 150, height: 20)
+                CheeringPipView(segments: data.segments)
+                    .frame(height: 318)
+                    .padding(.bottom, 8)
             }
-            .frame(height: 282)
+            .frame(height: 340)
 
             HStack(spacing: 12) {
                 Image("PipSitting")
                     .resizable()
                     .scaledToFit()
-                    .frame(height: 78)
+                    .frame(height: 72)
                 VStack(alignment: .leading, spacing: 0) {
                     HStack(alignment: .firstTextBaseline, spacing: 1) {
                         Text("\(data.percent)")
-                            .font(.rounded(52, .black))
+                            .font(.rounded(48, .black))
                         Text("%")
                             .font(.rounded(23, .black))
                     }
@@ -75,7 +75,7 @@ struct ShareCardView: View {
                         .foregroundStyle(Theme.ink.opacity(0.55))
                 }
             }
-            .padding(.top, 4)
+            .padding(.top, 0)
 
             Spacer(minLength: 0)
 
@@ -104,35 +104,13 @@ struct ShareCardView: View {
         .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
     }
 
-    /// The cheering Pip filled with today's bar colors, with her outline, face and spots on top.
-    private var cheeringPip: some View {
-        let total = data.segments.reduce(0) { $0 + max($1.amount, 0) }
-        let scale = total > 0 ? 1 / total : 1   // the stripes always fill her completely
-        return ZStack {
-            GeometryReader { geo in
-                VStack(spacing: 0) {
-                    ForEach(data.segments.reversed()) { seg in
-                        Rectangle()
-                            .fill(seg.color)
-                            .frame(height: geo.size.height * max(seg.amount, 0) * scale)
-                    }
-                }
-                .frame(width: geo.size.width, height: geo.size.height, alignment: .bottom)
-                .background(data.segments.last?.color ?? ActivityKind.walking.color)
-            }
-            .mask { Image("PipCheerShape").resizable().scaledToFit() }
-            Image("PipCheerLines").resizable().scaledToFit()
-        }
-        .aspectRatio(500.0 / 619.0, contentMode: .fit)
-    }
-
     /// A few still confetti pieces behind Pip.
     private var confetti: some View {
         let colors = ActivityKind.allCases.map(\.color) + [Theme.sprint]
         let pieces: [(x: CGFloat, y: CGFloat, w: CGFloat, r: Double)] = [
-            (-140, -230, 9, 20), (-95, -190, 7, 70), (-150, -120, 10, 130), (-110, -60, 8, 40),
+            (-150, -280, 9, 20), (-95, -190, 7, 70), (-150, -120, 10, 130), (-110, -60, 8, 40),
             (-135, -10, 6, 160), (-70, -250, 6, 100), (-80, -110, 7, 15), (-125, -165, 5, 60),
-            (140, -225, 9, 150), (100, -250, 7, 30), (145, -140, 10, 60), (115, -80, 8, 110),
+            (150, -275, 9, 150), (100, -250, 7, 30), (145, -140, 10, 60), (115, -80, 8, 110),
             (135, -20, 6, 10), (75, -200, 6, 80), (95, -130, 7, 140), (125, -180, 5, 45),
         ]
         return ZStack {
@@ -147,13 +125,104 @@ struct ShareCardView: View {
     }
 }
 
+/// The cheering Pip filled with today's bar colors, with her outline, face and spots on top.
+struct CheeringPipView: View {
+    var segments: [FillSegment]
+
+    var body: some View {
+        let total = segments.reduce(0) { $0 + max($1.amount, 0) }
+        let scale = total > 0 ? 1 / total : 1   // the stripes always fill her completely
+        ZStack {
+            GeometryReader { geo in
+                VStack(spacing: 0) {
+                    ForEach(segments.reversed()) { seg in
+                        Rectangle()
+                            .fill(seg.color)
+                            .frame(height: geo.size.height * max(seg.amount, 0) * scale)
+                    }
+                }
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .bottom)
+                .background(segments.last?.color ?? ActivityKind.walking.color)
+            }
+            .mask { Image("PipCheerShape").resizable().scaledToFit() }
+            Image("PipCheerLines").resizable().scaledToFit()
+        }
+        .aspectRatio(500.0 / 619.0, contentMode: .fit)
+    }
+}
+
+/// The cheer moment: Pip hops with joy while confetti falls. Plays once, the first time the goal is hit each day.
+struct GoalCheerView: View {
+    var segments: [FillSegment]
+    @State private var hop = false
+    @State private var appeared = false
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            Text("Goal reached!")
+                .font(.rounded(38, .black))
+                .foregroundStyle(Theme.sprint)
+                .scaleEffect(appeared ? 1 : 0.4)
+                .opacity(appeared ? 1 : 0)
+            ZStack(alignment: .bottom) {
+                Ellipse()
+                    .fill(Theme.ink.opacity(0.08))
+                    .frame(width: 170, height: 24)
+                    .scaleEffect(hop ? 0.7 : 1)
+                CheeringPipView(segments: segments)
+                    .frame(height: 360)
+                    .rotationEffect(.degrees(hop ? -5 : 2), anchor: .bottom)
+                    .scaleEffect(x: hop ? 0.97 : 1.04, y: hop ? 1.04 : 0.95, anchor: .bottom)
+                    .offset(y: hop ? -60 : 0)
+                    .padding(.bottom, 12)
+            }
+            .scaleEffect(appeared ? 1 : 0.6)
+            Spacer()
+            Spacer()
+        }
+        .frame(maxWidth: .infinity)
+        .background {
+            ZStack {
+                Theme.background
+                ConfettiView()
+            }
+            .ignoresSafeArea()
+        }
+        .onAppear {
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) { appeared = true }
+            withAnimation(.easeInOut(duration: 0.32).repeatForever(autoreverses: true).delay(0.3)) { hop = true }
+        }
+    }
+}
+
 /// Slides up when the daily goal is reached: the card, a Share button and a Close button.
 struct GoalCelebrationView: View {
     var data: ShareCardData
+    /// true the first time the goal is hit today: the cheer plays before the card.
+    var playCheer: Bool = false
     @Environment(\.dismiss) private var dismiss
     @State private var rendered: Image?
+    @State private var cheering = false
 
     var body: some View {
+        ZStack {
+            card
+            if cheering {
+                GoalCheerView(segments: data.segments)
+                    .transition(.opacity)
+            }
+        }
+        .onAppear {
+            guard playCheer else { return }
+            cheering = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.6) {
+                withAnimation(.easeInOut(duration: 0.45)) { cheering = false }
+            }
+        }
+    }
+
+    private var card: some View {
         VStack(spacing: 18) {
             GeometryReader { geo in
                 let s = min(geo.size.width / ShareCardView.size.width, geo.size.height / ShareCardView.size.height)
