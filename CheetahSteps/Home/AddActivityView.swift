@@ -6,6 +6,8 @@ struct AddActivityView: View {
     @State var kind: ActivityKind
     let unit: DistanceUnit
     var allowKindSwitch = true
+    /// The day the log belongs to (today unless adding a missed one).
+    var date: Date = .now
     var onAdd: (ActivityEntry) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -115,7 +117,7 @@ struct AddActivityView: View {
                 guard amount > 0 else { return }
                 Haptics.success()
                 SoundPlayer.shared.playBoop()
-                onAdd(ActivityEntry(kind: kind, amount: amount, unit: unit))
+                onAdd(ActivityEntry(kind: kind, amount: amount, unit: unit, date: date))
                 dismiss()
             } label: {
                 Label("ADD \(kind.verb)", systemImage: "plus")

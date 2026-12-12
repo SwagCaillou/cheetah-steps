@@ -11,7 +11,7 @@ final class HealthKitManager {
 
     /// Steps Apple Health has recorded today (iPhone + Apple Watch, de-duplicated by HealthKit).
     var todaySteps: Int = 0
-    /// Start-of-day → steps for the last 30 days.
+    /// Start-of-day → steps for the last ~13 months (the calendar reads this).
     var dailySteps: [Date: Int] = [:]
     var isConnected: Bool = UserDefaults.standard.bool(forKey: Keys.healthConnected)
 
@@ -44,7 +44,7 @@ final class HealthKitManager {
     func refresh() async {
         guard isAvailable, isConnected else { return }
         let today = await steps(on: .now)
-        let history = await history(days: 30)
+        let history = await history(days: 400)
         await MainActor.run {
             todaySteps = today
             dailySteps = history

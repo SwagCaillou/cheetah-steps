@@ -24,6 +24,7 @@ struct HomeView: View {
     @State private var showConfetti = false
     @State private var showShareCard = false
     @State private var cheerOnOpen = false
+    @State private var showCalendar = false
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -114,14 +115,20 @@ struct HomeView: View {
 
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
-                    topBar
-                    header.padding(.top, 6)
-                    hero
+                    topBar.simultaneousGesture(swipeToCalendar())
+                    header.padding(.top, 6).simultaneousGesture(swipeToCalendar())
+                    hero.simultaneousGesture(swipeToCalendar())
                     addControls.padding(.top, 10)
-                    weekStrip.padding(.top, 34)
-                    todayLog.padding(.top, 18)
+                    weekStrip.padding(.top, 34).simultaneousGesture(swipeToCalendar())
+                    todayLog.padding(.top, 18).simultaneousGesture(swipeToCalendar())
                 }
                 .padding(.bottom, 40)
+            }
+
+            if showCalendar {
+                CalendarView(streak: streak, goal: goal, unit: unit) { closeCalendar() }
+                    .transition(.move(edge: .leading))
+                    .zIndex(2)
             }
 
         }
@@ -167,8 +174,26 @@ struct HomeView: View {
 
     // MARK: Sections
 
+    /// Swipe right anywhere on the home screen (except the activity row) to open the calendar.
+    private func swipeToCalendar() -> some Gesture {
+        DragGesture(minimumDistance: 24).onEnded { value in
+            if value.translation.width > 80, abs(value.translation.height) < 60 { openCalendar() }
+        }
+    }
+
+    private func openCalendar() {
+        Haptics.soft()
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.88)) { showCalendar = true }
+    }
+
+    private func closeCalendar() {
+        Haptics.soft()
+        withAnimation(.spring(response: 0.45, dampingFraction: 0.88)) { showCalendar = false }
+    }
+
     private var topBar: some View {
         HStack {
+            Button { openCalendar() } label: {
             HStack(spacing: 5) {
                 Image(systemName: "flame.fill")
                     .foregroundStyle(streak > 0 ? Theme.sprint : Theme.ink.opacity(0.3))
@@ -181,6 +206,8 @@ struct HomeView: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 8)
             .background(Capsule().fill(Theme.sprint.opacity(0.12)))
+            }
+            .buttonStyle(SquishStyle())
 
             Spacer()
 
