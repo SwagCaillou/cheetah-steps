@@ -85,6 +85,9 @@ enum StepMath {
     /// Running distance is converted with this so it can fill Pip alongside walking steps.
     static let runningStepsPerKm: Double = 1000
 
+    /// Most steps that can be added by hand in one day (stops cheating).
+    static let dailyManualCap = 80_000
+
     static func steps(running distance: Double, unit: DistanceUnit) -> Int {
         Int((distance * unit.meters / 1000 * runningStepsPerKm).rounded())
     }

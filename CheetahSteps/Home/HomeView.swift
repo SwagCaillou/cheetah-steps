@@ -162,7 +162,7 @@ struct HomeView: View {
 
         }
         .fullScreenCover(isPresented: $showAdd) {
-            AddActivityView(kind: selectedKind, unit: unit) { entry in
+            AddActivityView(kind: selectedKind, unit: unit, alreadyAdded: manualStepsToday) { entry in
                 log(entry)
             }
         }
@@ -268,7 +268,7 @@ struct HomeView: View {
 
     /// Saves today's progress, then unlocks Terry (first goal ever) and any habitat whose milestone is reached.
     private func checkUnlocks() {
-        stats = ProgressLog.update(totals: dailyTotals(), goal: goal)
+        stats = ProgressLog.update(totals: dailyTotals(), goal: goal, earliestLog: entries.last?.date)
         // Testing switch in Settings: pretend you already reached the first N milestones.
         for h in Habitat.allCases.prefix(testStage) {
             stats.goalDays = max(stats.goalDays, h.measure == .goalDays ? h.target : 0)

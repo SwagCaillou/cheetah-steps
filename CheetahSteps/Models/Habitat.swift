@@ -115,6 +115,7 @@ enum ProgressLog {
 
     private static let daysKey = "progressDays"
     private static let friendsKey = "friendChanges"
+    private static let startKey = "progressStartDay"
     private static let defaults = UserDefaults.standard
 
     static func dayKey(_ date: Date, calendar: Calendar = .current) -> String {
@@ -153,7 +154,18 @@ enum ProgressLog {
 
     /// Saves the latest totals and returns the milestone numbers.
     /// `totals` is steps per day (start of day), Apple Health and manual logs together.
-    static func update(totals: [Date: Int], goal: Int, calendar: Calendar = .current) -> MilestoneStats {
+    /// Milestones only count from the day you started using the app: older Apple Health history
+    /// never counts. The start is the first day this version ran, or your first hand-added log if earlier.
+    private static func startDay(earliestLog: Date?, calendar: Calendar) -> String {
+        var start = defaults.string(forKey: startKey) ?? dayKey(.now, calendar: calendar)
+        if let earliestLog { start = min(start, dayKey(earliestLog, calendar: calendar)) }
+        defaults.set(start, forKey: startKey)
+        return start
+    }
+
+    static func update(totals: [Date: Int], goal: Int, earliestLog: Date? = nil,
+                       calendar: Calendar = .current) -> MilestoneStats {
+        let start = startDay(earliestLog: earliestLog, calendar: calendar)
         var days = loadDays()
         let g = max(goal, 1)
         for (day, steps) in totals {
@@ -163,7 +175,7 @@ enum ProgressLog {
             days[key] = DayRecord(steps: steps, goalMet: (old?.goalMet ?? false) || steps >= g)
         }
         if let data = try? JSONEncoder().encode(days) { defaults.set(data, forKey: daysKey) }
-        return stats(days: days, calendar: calendar)
+        return stats(days: days.filter { $0.key >= start }, calendar: calendar)
     }
 
     private static func stats(days: [String: DayRecord], calendar: Calendar) -> MilestoneStats {

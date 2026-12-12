@@ -161,7 +161,8 @@ struct CalendarView: View {
             }
         )
         .fullScreenCover(isPresented: $showAdd) {
-            AddActivityView(kind: .walking, unit: unit) { entry in
+            AddActivityView(kind: .walking, unit: unit,
+                            alreadyAdded: entries.filter { calendar.isDateInToday($0.date) }.reduce(0) { $0 + $1.steps }) { entry in
                 context.insert(entry)
             }
         }

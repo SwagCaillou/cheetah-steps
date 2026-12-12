@@ -8,6 +8,8 @@ struct AddActivityView: View {
     var allowKindSwitch = true
     /// The day the log belongs to (today unless adding a missed one).
     var date: Date = .now
+    /// Steps already added by hand on that day (for the daily limit).
+    var alreadyAdded: Int = 0
     var onAdd: (ActivityEntry) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -46,6 +48,10 @@ struct AddActivityView: View {
         case .minutes: return 30
         }
     }
+
+    private var remainingToday: Int { max(StepMath.dailyManualCap - alreadyAdded, 0) }
+    private var amountSteps: Int { StepMath.steps(kind: kind, amount: amount, unit: unit) }
+    private var overLimit: Bool { amountSteps > remainingToday }
 
     private var amountLabel: String {
         kind.measure == .distance ? String(format: "%.1f", amount) : Int(amount).formatted()
@@ -109,12 +115,23 @@ struct AddActivityView: View {
                     .contentTransition(.numericText())
             }
 
+            if overLimit {
+                Text(remainingToday == 0
+                     ? "You've reached today's limit of \(StepMath.dailyManualCap.formatted()) added steps"
+                     : "You can add up to \(remainingToday.formatted()) more steps today")
+                    .font(.rounded(13, .bold))
+                    .foregroundStyle(Color(red: 0.85, green: 0.3, blue: 0.25))
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 30)
+                    .padding(.top, 6)
+            }
+
             presetRow.padding(.top, 18)
 
             Spacer(minLength: 10)
 
             Button {
-                guard amount > 0 else { return }
+                guard amount > 0, !overLimit else { Haptics.soft(); return }
                 Haptics.success()
                 SoundPlayer.shared.playBoop()
                 onAdd(ActivityEntry(kind: kind, amount: amount, unit: unit, date: date))
@@ -124,6 +141,7 @@ struct AddActivityView: View {
                     .labelStyle(.titleAndIcon)
             }
             .buttonStyle(PillButtonStyle(color: kind.color, textColor: Theme.ink))
+            .opacity(overLimit ? 0.4 : 1)
             .padding(.bottom, 30)
         }
         .background(Theme.background.ignoresSafeArea())
