@@ -98,7 +98,7 @@ struct ShareCardView: View {
         }
         .frame(width: Self.size.width, height: Self.size.height)
         .background(
-            LinearGradient(colors: [Color(hex: "FFF4D9"), Color(hex: "FFFDF8")],
+            LinearGradient(colors: [Color(hex: 0xFFF4D9), Color(hex: 0xFFFDF8)],
                            startPoint: .top, endPoint: .center)
         )
         .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
