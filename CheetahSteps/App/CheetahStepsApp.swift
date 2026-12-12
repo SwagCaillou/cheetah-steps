@@ -36,6 +36,7 @@ enum Keys {
     static let healthConnected = "healthConnected"
     static let remindersOn = "remindersOn"
     static let soundsOn = "soundsOn"
+    static let lastCelebratedDay = "lastCelebratedDay"
     static let ageGroup = "ageGroup"
     static let activityLevel = "activityLevel"
     static let mainFocus = "mainFocus"

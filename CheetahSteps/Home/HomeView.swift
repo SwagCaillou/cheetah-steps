@@ -10,6 +10,7 @@ struct HomeView: View {
 
     @AppStorage(Keys.dailyGoal) private var goal = GoalCalculator.commonGoal
     @AppStorage(Keys.distanceUnit) private var unitRaw = DistanceUnit.miles.rawValue
+    @AppStorage(Keys.lastCelebratedDay) private var lastCelebratedDay = ""
 
     /// The activity centered in the swipeable row. Walking starts in the middle.
     @State private var carouselKind: ActivityKind? = .walking
@@ -21,6 +22,7 @@ struct HomeView: View {
     @State private var runBurstID = 0
     @State private var pipBounce = false
     @State private var showConfetti = false
+    @State private var showShareCard = false
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -50,6 +52,24 @@ struct HomeView: View {
         }
         return segs.map(\.seg)
     }
+    /// Activities done today, in the app's usual order (Apple Health steps count as walking).
+    private var kindsToday: [ActivityKind] {
+        var done = Set(todayEntries.map(\.kind))
+        if health.todaySteps > 0 { done.insert(.walking) }
+        return ActivityKind.allCases.filter { done.contains($0) }
+    }
+    private var shareCardData: ShareCardData {
+        ShareCardData(date: .now, segments: fillSegments, kinds: kindsToday, steps: totalSteps, goal: goal)
+    }
+    private var todayKey: String { Date.now.formatted(.iso8601.year().month().day()) }
+
+    /// Shows the share card the first time the goal is reached each day.
+    private func celebrateIfNeeded() {
+        guard goalReached, lastCelebratedDay != todayKey else { return }
+        lastCelebratedDay = todayKey
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.4) { showShareCard = true }
+    }
+
     private var percent: Int { Int((Double(totalSteps) / Double(max(goal, 1)) * 100).rounded()) }
     private var goalReached: Bool { totalSteps >= goal }
     /// Pip runs in place while the phone detects running, and for a moment after each add.
@@ -108,11 +128,16 @@ struct HomeView: View {
         .sheet(isPresented: $showSettings) {
             SettingsView()
         }
+        .sheet(isPresented: $showShareCard) {
+            GoalCelebrationView(data: shareCardData)
+                .presentationDetents([.large])
+        }
         .task {
             await ReminderScheduler.refreshIfEnabled()
             await health.refresh()
             motion.start()
             showConfetti = goalReached
+            celebrateIfNeeded()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
@@ -124,7 +149,10 @@ struct HomeView: View {
         }
         .onChange(of: goalReached) { _, reached in
             withAnimation(.easeInOut(duration: 0.6)) { showConfetti = reached }
-            if reached { Haptics.success() }
+            if reached {
+                Haptics.success()
+                celebrateIfNeeded()
+            }
         }
         .onChange(of: motion.isRunning) { _, running in
             if running { Haptics.tap() }
@@ -173,6 +201,16 @@ struct HomeView: View {
                 Text("\(totalSteps.formatted()) steps · \(percent)% of your goal")
                     .font(.rounded(14, .semibold))
                     .foregroundStyle(.secondary)
+                Button { showShareCard = true } label: {
+                    Label("Share my day", systemImage: "square.and.arrow.up")
+                        .font(.rounded(14, .heavy))
+                        .foregroundStyle(Theme.sprint)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 7)
+                        .background(Capsule().fill(Theme.sprint.opacity(0.12)))
+                }
+                .buttonStyle(SquishStyle())
+                .padding(.top, 4)
             } else {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(totalSteps.formatted())
