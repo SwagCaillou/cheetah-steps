@@ -4,10 +4,9 @@ Claude reads this file at the start of every session. Sections marked ✏️ are
 Replace the example lines with your own, or delete them.
 
 ## What the app is
-- An iOS step and run tracker starring **Pip**, a cute cheetah. Pip starts out grey and fills with color as you get closer to your daily step goal.
+- An iOS step and run tracker starring **Pip**, a cute cheetah. Pip starts out grey and fills with different colors depending on the activities you do, as you get closer to your daily step goal.
 - Walks are counted in steps. Runs are counted in miles or km and converted to steps for Pip (about 1,000 steps per km).
-- Steps come in automatically from Apple Health. Walks and runs can also be added by hand.
-- Pip dashes across the screen every time you add something, and runs in place while the phone detects you running (Core Motion).
+- Steps come in automatically from Apple Health. Walks, runs, cycling, swimming, and dancing can also be added manually.
 - Inspired by Waterllama's flow and feel, but the design, copy and art must stay original to Cheetah Steps.
 
 ## Tech
@@ -30,8 +29,10 @@ Replace the example lines with your own, or delete them.
 ## ✏️ Features to build next
 - Unlocking new characters. First one in mind is a turtle. After the user hits their first daily goal successfully. 
 - Challenges (like a 10-day walking challenge)
-- History chart (week / month)
-- New habitats/biomes to be unlocked. Possibly after certain milestones or challenges are achieved. 
+- History chart/calendar page (week / month)
+- New habitats/biomes to be unlocked. Possibly after certain milestones or challenges are achieved.
+- Paywall and premium to be added, locking certain features/actions behind premium (potentially final step)
+- Costmetic store? (For example, $0.99 for a headband to add to Pip/characters)
 -->
 
 ## ✏️ Things I don't want
