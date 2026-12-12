@@ -55,6 +55,8 @@ private struct BarItem: Identifiable {
     let id: Int
     let label: String
     let parts: [(color: Color, steps: Int)]
+    /// false for days that haven't happened yet, so they stay out of the average.
+    var counts: Bool = true
     var total: Int { parts.reduce(0) { $0 + $1.steps } }
 }
 
@@ -130,12 +132,6 @@ struct CalendarView: View {
     private var selectedTotal: Int { total(on: selectedDay) }
     private var selectedPercent: Int { Int((Double(selectedTotal) / Double(max(goal, 1)) * 100).rounded()) }
 
-    /// Where a "missed" log lands: right now for today, midday for an earlier day.
-    private var loggedDate: Date {
-        if calendar.isDateInToday(selectedDay) { return .now }
-        return calendar.date(bySettingHour: 12, minute: 0, second: 0, of: selectedDay) ?? selectedDay
-    }
-
     // MARK: Body
 
     var body: some View {
@@ -162,7 +158,7 @@ struct CalendarView: View {
             }
         )
         .fullScreenCover(isPresented: $showAdd) {
-            AddActivityView(kind: .walking, unit: unit, date: loggedDate) { entry in
+            AddActivityView(kind: .walking, unit: unit) { entry in
                 context.insert(entry)
             }
         }
@@ -367,7 +363,9 @@ struct CalendarView: View {
                         .font(.rounded(13, .bold))
                         .foregroundStyle(Theme.ink.opacity(0.5))
                     HStack(spacing: 8) {
-                        chip("Add missed", symbol: "plus") { showAdd = true }
+                        if calendar.isDateInToday(selectedDay) {
+                            chip("Add activity", symbol: "plus") { showAdd = true }
+                        }
                         if selectedTotal >= goal {
                             chip("Share", symbol: "square.and.arrow.up") { showShare = true }
                         }
@@ -459,12 +457,16 @@ struct CalendarView: View {
                 return dayBar(i, daysAgo: daysAgo, label: day.formatted(.dateTime.weekday(.narrow)))
             }
         case .month:
-            return (0..<30).map { i in
-                let daysAgo = 29 - i
-                let day = calendar.date(byAdding: .day, value: -daysAgo, to: today) ?? today
-                let number = calendar.component(.day, from: day)
-                let show = [1, 5, 10, 15, 20, 25, 30].contains(number)
-                return dayBar(i, daysAgo: daysAgo, label: show ? "\(number)" : "")
+            // The month shown in the calendar above, one bar per day, labeled 1, 8, 15, 22, 29.
+            let dayCount = calendar.range(of: .day, in: .month, for: visibleMonth)?.count ?? 30
+            return (0..<dayCount).map { i in
+                let day = calendar.date(byAdding: .day, value: i, to: visibleMonth) ?? visibleMonth
+                let future = day > Date.now
+                let number = i + 1
+                return BarItem(id: i,
+                               label: [1, 8, 15, 22, 29].contains(number) ? "\(number)" : "",
+                               parts: future ? [] : parts(on: day).map { ($0.kind.color, $0.steps) },
+                               counts: !future)
             }
         case .year:
             let thisMonth = CalendarView.monthStart(of: .now)
@@ -490,14 +492,15 @@ struct CalendarView: View {
     private var chartTitle: String {
         switch chartRange {
         case .week: "Last 7 days"
-        case .month: "Last 30 days"
+        case .month: visibleMonth.formatted(.dateTime.month(.wide).year())
         case .year: "Last 12 months"
         }
     }
 
     private var chartCard: some View {
         let bars = chartBars
-        let average = bars.isEmpty ? 0 : bars.reduce(0) { $0 + $1.total } / bars.count
+        let counted = bars.filter(\.counts)
+        let average = counted.isEmpty ? 0 : counted.reduce(0) { $0 + $1.total } / counted.count
         let maxValue = max(Double(goal) * 1.15, Double(bars.map(\.total).max() ?? 0) * 1.05)
         let gap: CGFloat = bars.count > 12 ? 3 : 10
         return VStack(spacing: 0) {
