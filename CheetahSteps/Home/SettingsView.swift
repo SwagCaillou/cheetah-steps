@@ -8,6 +8,9 @@ struct SettingsView: View {
     @AppStorage(Keys.remindersOn) private var remindersOn = false
     @AppStorage(Keys.soundsOn) private var soundsOn = true
     @AppStorage(Keys.hasOnboarded) private var hasOnboarded = true
+    @AppStorage(Keys.testStage) private var testStage = 0
+    @AppStorage(Keys.unlockedHabitats) private var unlockedHabitats = ""
+    @AppStorage(Keys.selectedHabitat) private var selectedHabitat = ""
 
     var body: some View {
         NavigationStack {
@@ -45,6 +48,21 @@ struct SettingsView: View {
                 }
                 Section("Sounds") {
                     Toggle("Ta-da when adding activity", isOn: $soundsOn)
+                }
+                Section {
+                    Stepper(value: $testStage, in: 0...Habitat.allCases.count) {
+                        Text("Pretend habitats earned: \(testStage) of \(Habitat.allCases.count)")
+                            .font(.rounded(15, .bold))
+                    }
+                    Button("Lock all habitats again") {
+                        testStage = 0
+                        unlockedHabitats = ""
+                        selectedHabitat = ""
+                    }
+                } header: {
+                    Text("Testing (beta only)")
+                } footer: {
+                    Text("Raise the number to unlock habitats one by one. Close Settings to see each \"New habitat!\" screen.")
                 }
                 Section {
                     Button("Replay onboarding") {

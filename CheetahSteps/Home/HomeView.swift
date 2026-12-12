@@ -34,6 +34,7 @@ struct HomeView: View {
     @AppStorage(Keys.terryUnlocked) private var terryUnlocked = false
     @AppStorage(Keys.selectedHabitat) private var habitatRaw = ""
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
+    @AppStorage(Keys.testStage) private var testStage = 0
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -198,6 +199,10 @@ struct HomeView: View {
             celebrateIfNeeded()
             checkUnlocks()
         }
+        .onChange(of: testStage) { _, _ in checkUnlocks() }
+        .onChange(of: showSettings) { _, open in
+            if !open { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() } }
+        }
         .onChange(of: friendRaw) { _, _ in
             ProgressLog.recordFriend(friend)
             checkUnlocks()
@@ -264,6 +269,13 @@ struct HomeView: View {
     /// Saves today's progress, then unlocks Terry (first goal ever) and any habitat whose milestone is reached.
     private func checkUnlocks() {
         stats = ProgressLog.update(totals: dailyTotals(), goal: goal)
+        // Testing switch in Settings: pretend you already reached the first N milestones.
+        for h in Habitat.allCases.prefix(testStage) {
+            stats.goalDays = max(stats.goalDays, h.measure == .goalDays ? h.target : 0)
+            stats.totalSteps = max(stats.totalSteps, h.measure == .totalSteps ? h.target : 0)
+            stats.pipStreak = max(stats.pipStreak, h.measure == .pipStreak ? h.target : 0)
+            stats.bestPipStreak = max(stats.bestPipStreak, stats.pipStreak)
+        }
         var newOnes: [Reveal] = []
 
         if !terryUnlocked, stats.goalDays >= 1 || goalReached {
