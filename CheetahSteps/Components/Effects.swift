@@ -120,3 +120,15 @@ struct PopIn: ViewModifier {
 extension View {
     func popIn(delay: Double = 0) -> some View { modifier(PopIn(delay: delay)) }
 }
+
+extension View {
+    /// A solid outline hugging the shape of the view (like a sticker edge), so a character
+    /// stands out against busy habitat backgrounds.
+    func stickerOutline(_ color: Color, width: CGFloat = 2) -> some View {
+        compositingGroup()
+            .shadow(color: color, radius: 0, x: width, y: 0)
+            .shadow(color: color, radius: 0, x: -width, y: 0)
+            .shadow(color: color, radius: 0, x: 0, y: width)
+            .shadow(color: color, radius: 0, x: 0, y: -width)
+    }
+}

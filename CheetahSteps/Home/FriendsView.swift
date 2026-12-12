@@ -119,6 +119,7 @@ struct FriendsView: View {
                         .foregroundStyle(tab == t ? Theme.ink : Theme.ink.opacity(0.4))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 10)
+                        .contentShape(Capsule())
                         .background {
                             if tab == t {
                                 Capsule().fill(Color.white)
@@ -246,9 +247,7 @@ struct FriendsView: View {
                 Color.clear
                     .frame(height: 128)
                     .overlay {
-                        Image(habitat.asset)
-                            .resizable()
-                            .scaledToFill()
+                        HabitatScene(habitat: habitat, animated: false, focusY: 0.62)
                             .saturation(unlocked ? 1 : 0)
                     }
                     .overlay {

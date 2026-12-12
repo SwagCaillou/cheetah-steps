@@ -209,18 +209,3 @@ enum ProgressLog {
     }
 }
 
-/// A habitat filling the whole screen behind everything else.
-struct HabitatBackdrop: View {
-    var habitat: Habitat
-
-    var body: some View {
-        GeometryReader { geo in
-            Image(habitat.asset)
-                .resizable()
-                .scaledToFill()
-                .frame(width: geo.size.width, height: geo.size.height)
-                .clipped()
-        }
-        .ignoresSafeArea()
-    }
-}

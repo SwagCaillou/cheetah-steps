@@ -410,6 +410,8 @@ struct HomeView: View {
             if pipRunning { SpeedLines().frame(height: 60).offset(y: -40) }
             PipFillView(segments: fillSegments, isRunning: pipRunning, revealColors: revealColors)
                 .frame(height: 330)
+                .stickerOutline(Theme.outline.opacity(0.9), width: 2.2)
+                .shadow(color: .black.opacity(habitat == nil ? 0.06 : 0.22), radius: 10, y: 6)
                 .scaleEffect(pipBounce ? 1.07 : 1, anchor: .bottom)
                 .contentShape(Rectangle())
                 .onTapGesture {

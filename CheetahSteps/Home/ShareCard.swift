@@ -37,21 +37,67 @@ struct ShareCardView: View {
     private var habitat: Habitat? { data.habitat }
     private var dark: Bool { data.habitat?.isDark ?? false }
 
+    private struct TightLabelStyle: LabelStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            HStack(spacing: 3) { configuration.icon; configuration.title }
+        }
+    }
+
     var body: some View {
-        VStack(spacing: 0) {
+        ZStack {
+            if let habitat {
+                HabitatScene(habitat: habitat, animated: false, focusY: 0.64)
+                habitatLayout
+            } else {
+                LinearGradient(colors: [Color(hex: 0xFFF4D9), Color(hex: 0xFFFDF8)],
+                               startPoint: .top, endPoint: .center)
+                plainLayout
+            }
+        }
+        .frame(width: Self.size.width, height: Self.size.height)
+        .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
+    }
+
+    private var heading: some View {
+        VStack(spacing: 6) {
             Text(data.date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()).uppercased())
                 .font(.rounded(13, .heavy))
                 .kerning(1.5)
                 .foregroundStyle(dark ? Color.white.opacity(0.85) : Theme.goldDeep)
-                .padding(.top, 28)
-
             Text(ShareCardData.phrase(for: data.date))
                 .font(.rounded(25, .black))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(dark ? .white : Theme.ink)
                 .lineSpacing(1)
-                .padding(.top, 6)
                 .padding(.horizontal, 24)
+        }
+        .padding(.top, 28)
+    }
+
+    private var footer: some View {
+        Text("CHEETAH STEPS")
+            .font(.rounded(11, .heavy))
+            .kerning(1)
+            .foregroundStyle(dark ? Color.white.opacity(0.9) : Theme.ink.opacity(0.35))
+            .padding(.bottom, 18)
+    }
+
+    private var activityIcons: some View {
+        HStack(spacing: 12) {
+            ForEach(data.kinds) { kind in
+                Image(systemName: kind.symbol)
+                    .font(.system(size: 20, weight: .bold))
+                    .foregroundStyle(Theme.ink.opacity(0.8))
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(kind.color))
+            }
+        }
+    }
+
+    /// The original cream card: big cheering friend, stats, streak, then the activity icons.
+    private var plainLayout: some View {
+        VStack(spacing: 0) {
+            heading
 
             ZStack(alignment: .bottom) {
                 confetti
@@ -64,82 +110,100 @@ struct ShareCardView: View {
             }
             .frame(height: 318)
 
-            Spacer(minLength: 0)
+            HStack(spacing: 12) {
+                Image(data.friend.sittingAsset)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 72)
+                VStack(alignment: .leading, spacing: 0) {
+                    HStack(alignment: .firstTextBaseline, spacing: 1) {
+                        Text("\(data.percent)")
+                            .font(.rounded(48, .black))
+                        Text("%")
+                            .font(.rounded(23, .black))
+                    }
+                    .foregroundStyle(Theme.ink)
+                    Text("\(data.steps.formatted()) of \(data.goal.formatted()) steps")
+                        .font(.rounded(14, .bold))
+                        .foregroundStyle(Theme.ink.opacity(0.55))
+                }
+            }
 
-            VStack(spacing: 0) {
-                HStack(spacing: 12) {
-                    Image(data.friend.sittingAsset)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: 72)
-                    VStack(alignment: .leading, spacing: 0) {
-                        HStack(alignment: .firstTextBaseline, spacing: 1) {
-                            Text("\(data.percent)")
-                                .font(.rounded(48, .black))
-                            Text("%")
-                                .font(.rounded(23, .black))
-                        }
-                        .foregroundStyle(Theme.ink)
-                        Text("\(data.steps.formatted()) of \(data.goal.formatted()) steps")
-                            .font(.rounded(14, .bold))
-                            .foregroundStyle(Theme.ink.opacity(0.55))
+            if data.streak > 0 {
+                Label("\(data.streak)-day streak", systemImage: "flame.fill")
+                    .font(.rounded(14, .heavy))
+                    .foregroundStyle(Color(hex: 0xC9661B))
+                    .padding(.horizontal, 13)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(Color(hex: 0xFFE7C6)))
+                    .padding(.top, 8)
+            }
+
+            Spacer(minLength: 0)
+            activityIcons
+            footer.padding(.top, 14)
+        }
+    }
+
+    /// With a habitat: the friend stands on the habitat's ground, and the stats sit in one slim row,
+    /// so the scenery (mountains, moon, trees) shows around them.
+    private var habitatLayout: some View {
+        VStack(spacing: 0) {
+            heading
+            Spacer(minLength: 0)
+            ZStack(alignment: .bottom) {
+                Ellipse()
+                    .fill(Color.black.opacity(0.12))
+                    .frame(width: 130, height: 16)
+                CheeringPipView(segments: data.segments, friend: data.friend)
+                    .frame(height: 265)
+                    .padding(.bottom, 6)
+            }
+            .padding(.bottom, 4)
+
+            HStack(spacing: 10) {
+                Image(data.friend.sittingAsset)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(height: 50)
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(alignment: .firstTextBaseline, spacing: 1) {
+                        Text("\(data.percent)")
+                            .font(.rounded(32, .black))
+                        Text("%")
+                            .font(.rounded(16, .black))
+                    }
+                    .foregroundStyle(Theme.ink)
+                    Text("\(data.steps.formatted()) steps")
+                        .font(.rounded(12, .bold))
+                        .foregroundStyle(Theme.ink.opacity(0.55))
+                    if data.streak > 0 {
+                        Label("\(data.streak)-day streak", systemImage: "flame.fill")
+                            .font(.rounded(12, .heavy))
+                            .foregroundStyle(Color(hex: 0xC9661B))
+                            .labelStyle(TightLabelStyle())
                     }
                 }
-                .padding(.top, 0)
-
-                if data.streak > 0 {
-                    Label("\(data.streak)-day streak", systemImage: "flame.fill")
-                        .font(.rounded(14, .heavy))
-                        .foregroundStyle(Color(hex: 0xC9661B))
-                        .padding(.horizontal, 13)
-                        .padding(.vertical, 6)
-                        .background(Capsule().fill(Color(hex: 0xFFE7C6)))
-                        .padding(.top, 8)
-                }
-
-                HStack(spacing: 12) {
+                .lineLimit(1)
+                .fixedSize()
+                Spacer(minLength: 4)
+                HStack(spacing: 6) {
                     ForEach(data.kinds) { kind in
                         Image(systemName: kind.symbol)
-                            .font(.system(size: 20, weight: .bold))
+                            .font(.system(size: 16, weight: .bold))
                             .foregroundStyle(Theme.ink.opacity(0.8))
-                            .frame(width: 44, height: 44)
+                            .frame(width: 34, height: 34)
                             .background(Circle().fill(kind.color))
                     }
                 }
-                .padding(.top, 10)
             }
-            .padding(.vertical, habitat == nil ? 0 : 14)
-            .padding(.horizontal, habitat == nil ? 0 : 18)
-            .background {
-                if habitat != nil {
-                    RoundedRectangle(cornerRadius: 26, style: .continuous)
-                        .fill(Color.white.opacity(0.88))
-                }
-            }
-            .padding(.horizontal, 22)
+            .padding(.vertical, 10)
+            .padding(.horizontal, 14)
+            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color.white.opacity(0.9)))
+            .padding(.horizontal, 16)
 
-            Text("CHEETAH STEPS")
-                .font(.rounded(11, .heavy))
-                .kerning(1)
-                .foregroundStyle(habitat == nil ? Theme.ink.opacity(0.3) : Color.white.opacity(0.9))
-                .shadow(color: .black.opacity(habitat == nil ? 0 : 0.3), radius: 2, y: 1)
-                .padding(.top, 14)
-                .padding(.bottom, 18)
+            footer.padding(.top, 12)
         }
-        .frame(width: Self.size.width, height: Self.size.height)
-        .background {
-            if let habitat {
-                Image(habitat.asset)
-                    .resizable()
-                    .scaledToFill()
-                    .frame(width: Self.size.width, height: Self.size.height)
-                    .clipped()
-            } else {
-                LinearGradient(colors: [Color(hex: 0xFFF4D9), Color(hex: 0xFFFDF8)],
-                               startPoint: .top, endPoint: .center)
-            }
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
     }
 
     /// A few still confetti pieces behind Pip.
