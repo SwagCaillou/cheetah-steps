@@ -43,6 +43,9 @@ enum Keys {
     static let testStage = "testStage"
     static let selectedHabitat = "selectedHabitat"
     static let unlockedHabitats = "unlockedHabitats"
+    static let readTips = "readTips"
+    /// Placeholder until real purchases exist. Free users will see 1 daily tip and no "View all".
+    static let isPremium = "isPremium"
     static let ageGroup = "ageGroup"
     static let activityLevel = "activityLevel"
     static let mainFocus = "mainFocus"

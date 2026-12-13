@@ -144,6 +144,7 @@ struct HomeView: View {
                     addControls.padding(.top, 10)
                     weekStrip.padding(.top, 34).simultaneousGesture(swipeNav())
                     todayLog.padding(.top, 18).simultaneousGesture(swipeNav())
+                    DailyTipsSection(onPanel: habitat != nil).padding(.top, 28)
                 }
                 .padding(.bottom, 40)
             }
