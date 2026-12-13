@@ -11,7 +11,6 @@ Replace the example lines with your own, or delete them.
 
 ## Tech
 - SwiftUI, iOS 17+, SwiftData for manual logs, `@Observable` services.
-- Try to make some animations in code except when it looks bad/unprofessional
 - Bundle ID: `com.shahpour.cheetahsteps` (HealthKit capability on).
 - Folders: `App/` (entry, theme), `Models/`, `Services/` (HealthKit, Motion, reminders), `Pip/`, `Components/`, `Onboarding/`, `Home/`.
 
