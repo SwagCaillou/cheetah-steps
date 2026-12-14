@@ -1,0 +1,93 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ steps" : {
+
+    },
+    "%@ steps · %lld%%" : {
+
+    },
+    "%lld" : {
+
+    },
+    "%lld day streak" : {
+
+    },
+    "%lld%% of %@" : {
+
+    },
+    "≈ %@ steps" : {
+
+    },
+    "Add" : {
+
+    },
+    "Add activity" : {
+
+    },
+    "Adding activities from your wrist, the watch face badge and the goal cheer are part of Premium. Unlock it in Cheetah Steps on your iPhone." : {
+
+    },
+    "Cheetah Steps" : {
+
+    },
+    "CYCLE" : {
+
+    },
+    "Cycling" : {
+
+    },
+    "Daily limit reached" : {
+
+    },
+    "DANCE" : {
+
+    },
+    "Dancing" : {
+
+    },
+    "Goal reached!" : {
+
+    },
+    "Kilometers (km)" : {
+
+    },
+    "Less" : {
+
+    },
+    "Miles (mi)" : {
+
+    },
+    "min" : {
+
+    },
+    "More" : {
+
+    },
+    "of %@ steps · %lld%%" : {
+
+    },
+    "Premium" : {
+
+    },
+    "RUN" : {
+
+    },
+    "Running" : {
+
+    },
+    "SWIM" : {
+
+    },
+    "Swimming" : {
+
+    },
+    "WALK" : {
+
+    },
+    "Walking" : {
+
+    }
+  },
+  "version" : "1.0"
+}

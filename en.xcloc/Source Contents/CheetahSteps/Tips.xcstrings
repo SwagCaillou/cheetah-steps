@@ -1,0 +1,1238 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "fuel_after.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sports nutrition research suggests about 20 to 40 grams of protein per meal, spaced every 3 to 4 hours. Your total for the day matters more than eating it right after a workout."
+          }
+        }
+      }
+    },
+    "fuel_after.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spread out your protein"
+          }
+        }
+      }
+    },
+    "fuel_before_walk.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have a glass of water before a long walk or run, and bring some if you'll be out for more than an hour or it's hot."
+          }
+        }
+      }
+    },
+    "fuel_before_walk.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drink before you go"
+          }
+        }
+      }
+    },
+    "fuel_colors.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The USDA's MyPlate guide suggests filling half your plate with fruits and vegetables, then splitting the rest between grains and protein."
+          }
+        }
+      }
+    },
+    "fuel_colors.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill half your plate with plants"
+          }
+        }
+      }
+    },
+    "fuel_fruit_water.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add slices of lemon, cucumber, berries or mint to your water. A little flavor can make it easier to drink more."
+          }
+        }
+      }
+    },
+    "fuel_fruit_water.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make water tasty"
+          }
+        }
+      }
+    },
+    "fuel_pee.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When you pee, pale yellow usually means you're drinking enough. Dark yellow is a cue to drink a bit more through the day."
+          }
+        }
+      }
+    },
+    "fuel_pee.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your color"
+          }
+        }
+      }
+    },
+    "fuel_sip.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The National Academies say most people get enough water by letting thirst guide them. Total water from drinks and food averages about 2.7 liters a day for women and 3.7 liters for men, and about 20% of it comes from food."
+          }
+        }
+      }
+    },
+    "fuel_sip.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Let thirst guide you"
+          }
+        }
+      }
+    },
+    "fuel_snack.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For a walk or run longer than an hour, a small carb snack about an hour before, like a banana or a slice of toast, gives you steady energy."
+          }
+        }
+      }
+    },
+    "fuel_snack.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snack with a purpose"
+          }
+        }
+      }
+    },
+    "gear_aware.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the volume low or wear one earbud so you can hear cars, bikes and people. After dark, choose well-lit routes you know."
+          }
+        }
+      }
+    },
+    "gear_aware.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep one ear free"
+          }
+        }
+      }
+    },
+    "gear_be_seen.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reflective strips on your ankles and wrists let drivers recognize you from about 50 meters at night, versus about 15 meters with a single reflective patch on your chest. Moving joints catch the eye."
+          }
+        }
+      }
+    },
+    "gear_be_seen.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light up your ankles"
+          }
+        }
+      }
+    },
+    "gear_layers.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dress as if it's 10 to 20°F (5 to 10°C) warmer than it is: about 10° warmer for a walk, closer to 20° for a run. You'll heat up within minutes. Pick layers you can unzip or tie around your waist."
+          }
+        }
+      }
+    },
+    "gear_layers.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dress for warmer weather"
+          }
+        }
+      }
+    },
+    "gear_shoes.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Many experts suggest replacing running shoes every 300 to 500 miles (500 to 800 km), or about every 3 to 12 months. Flat cushioning, smooth tread or new aches are signs it's time."
+          }
+        }
+      }
+    },
+    "gear_shoes.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Know when to swap shoes"
+          }
+        }
+      }
+    },
+    "gear_socks.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose synthetic or merino wool socks that pull sweat away from your skin. Cotton holds moisture, and damp skin blisters more easily."
+          }
+        }
+      }
+    },
+    "gear_socks.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip cotton socks"
+          }
+        }
+      }
+    },
+    "gear_sun.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use broad-spectrum SPF 30 or higher and reapply every 2 hours or after sweating. The sun is strongest from 10 a.m. to 2 p.m., so walk earlier or later when you can."
+          }
+        }
+      }
+    },
+    "gear_sun.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Be sun smart"
+          }
+        }
+      }
+    },
+    "gear_weather.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On hot days, move your walk to the early morning or evening. On icy days, take short, flat-footed steps, or swap in an indoor activity."
+          }
+        }
+      }
+    },
+    "gear_weather.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan for the weather"
+          }
+        }
+      }
+    },
+    "hab_celebrate.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hit your goal? Take a moment to enjoy it. Little celebrations make you want to do it again tomorrow."
+          }
+        }
+      }
+    },
+    "hab_celebrate.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Celebrate wins"
+          }
+        }
+      }
+    },
+    "hab_miss_once.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A UCL study found new habits took 66 days on average to become automatic, and missing a single day didn't set people back. Just don't let one miss turn into a long break."
+          }
+        }
+      }
+    },
+    "hab_miss_once.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Missing one day is okay"
+          }
+        }
+      }
+    },
+    "hab_schedule.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Block a set time and place for your walk, like a meeting. Deciding when and where ahead of time is the heart of an if-then plan, one of the best-tested habit tricks."
+          }
+        }
+      }
+    },
+    "hab_schedule.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name the time and place"
+          }
+        }
+      }
+    },
+    "hab_shoes_ready.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave your shoes by the door and your gear in one spot. Every small step you remove between you and the door makes going more likely."
+          }
+        }
+      }
+    },
+    "hab_shoes_ready.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make starting easy"
+          }
+        }
+      }
+    },
+    "hab_small_goal.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People who used a step counter walked about 2,000 to 2,500 more steps a day in a Stanford review, and having a step goal was a key reason why. That's exactly what Pip is for."
+          }
+        }
+      }
+    },
+    "hab_small_goal.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set a step goal"
+          }
+        }
+      }
+    },
+    "hab_stack.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write it as \"If it's after my morning coffee, then I'll walk for 10 minutes.\" Across 94 studies, if-then plans like this had a medium-to-large effect on reaching goals."
+          }
+        }
+      }
+    },
+    "hab_stack.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make an if-then plan"
+          }
+        }
+      }
+    },
+    "hab_track.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CDC goal is 150 minutes of moderate activity a week. That's 30 minutes on 5 days, or about 22 minutes a day. Check your weekly chart to see how close you are."
+          }
+        }
+      }
+    },
+    "hab_track.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Think in weeks"
+          }
+        }
+      }
+    },
+    "mix_bike_seat.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With the pedal at its lowest point, your knee should bend about 25 to 35 degrees. Quick check: with your heel on the pedal at the bottom, your leg should be almost straight without your hips rocking."
+          }
+        }
+      }
+    },
+    "mix_bike_seat.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set your saddle height"
+          }
+        }
+      }
+    },
+    "mix_cross_train.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CDC recommends 150 minutes of moderate activity a week plus muscle strengthening on at least 2 days. Squats, lunges, push-ups against a wall or carrying groceries upstairs all count."
+          }
+        }
+      }
+    },
+    "mix_cross_train.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add 2 strength days"
+          }
+        }
+      }
+    },
+    "mix_dance_break.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two or three upbeat songs make about 10 minutes of movement. If you can talk but not sing while you dance, it counts as moderate activity toward your 150 minutes a week."
+          }
+        }
+      }
+    },
+    "mix_dance_break.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Have a dance break"
+          }
+        }
+      }
+    },
+    "mix_low_impact.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recreational swimming and cycling under 10 mph count as moderate activity and are gentle on your joints. They're a smart swap on days your legs feel heavy."
+          }
+        }
+      }
+    },
+    "mix_low_impact.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Low impact days"
+          }
+        }
+      }
+    },
+    "mix_swim_breathe.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blow bubbles out slowly through your nose or mouth while your face is in the water. When you turn to breathe, your lungs are already empty, so a quick breath in is all you need."
+          }
+        }
+      }
+    },
+    "mix_swim_breathe.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breathe out underwater"
+          }
+        }
+      }
+    },
+    "mix_try_new.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Swimming laps, cycling faster than 10 mph and jumping rope are vigorous. The CDC counts 75 vigorous minutes a week the same as 150 moderate ones, so each minute counts about double."
+          }
+        }
+      }
+    },
+    "mix_try_new.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Go vigorous to save time"
+          }
+        }
+      }
+    },
+    "mix_weekend.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put one active outing on the calendar each weekend, like a bike ride to a cafe or a hike. Two hours outside also covers the 120 minutes of nature a week linked to better wellbeing."
+          }
+        }
+      }
+    },
+    "mix_weekend.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan a weekend outing"
+          }
+        }
+      }
+    },
+    "rec_calf_stretch.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Put your hands on a wall, step one foot back, keep that heel down and lean in until you feel mild tightness. Hold for 10 to 30 seconds on each side."
+          }
+        }
+      }
+    },
+    "rec_calf_stretch.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stretch your calves"
+          }
+        }
+      }
+    },
+    "rec_cool_down.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A research review found cool-downs don't prevent soreness or injury. But a few minutes of easy walking helps your heart rate and breathing settle faster, and most people say it feels better."
+          }
+        }
+      }
+    },
+    "rec_cool_down.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cool down to catch your breath"
+          }
+        }
+      }
+    },
+    "rec_foot_care.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check your feet after long walks and cover any hot spots before they turn into blisters. Moisture-wicking socks and a thumb's width of room at the toes help prevent rubbing."
+          }
+        }
+      }
+    },
+    "rec_foot_care.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop blisters early"
+          }
+        }
+      }
+    },
+    "rec_mobility.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After sitting for a while, do 10 slow circles with each ankle, your hips and your shoulders. It takes about 2 minutes and makes a great start to any walk."
+          }
+        }
+      }
+    },
+    "rec_mobility.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loosen up in 2 minutes"
+          }
+        }
+      }
+    },
+    "rec_rest_days.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couch to 5K has you run 3 days a week with a rest day between runs. It's a good pattern for any hard workout. On rest days, an easy walk still keeps your streak going."
+          }
+        }
+      }
+    },
+    "rec_rest_days.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plan your rest days"
+          }
+        }
+      }
+    },
+    "rec_roll.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 2019 analysis of 21 studies found foam rolling after exercise slightly eased muscle soreness, and rolling before exercise gave a small boost in flexibility. Think of it as a nice extra, not a must."
+          }
+        }
+      }
+    },
+    "rec_roll.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foam roll for soreness"
+          }
+        }
+      }
+    },
+    "rec_warm_up.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The NHS Couch to 5K plan starts every session with a 5-minute brisk walk. Easing in raises your heart rate gradually, so the first minutes of running feel easier."
+          }
+        }
+      }
+    },
+    "rec_warm_up.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warm up for 5 minutes"
+          }
+        }
+      }
+    },
+    "run_listen_body.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normal soreness feels dull and fades within a day or two. Sharp pain, pain that changes how you move, or pain that gets worse as you go is your signal to stop and get it checked."
+          }
+        }
+      }
+    },
+    "run_listen_body.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Know good pain from bad"
+          }
+        }
+      }
+    },
+    "run_relax_shoulders.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tension creeps up as you tire. Every 10 minutes, drop your shoulders, loosen your hands as if you're holding a chip without breaking it, and swing your arms forward and back, not across your body."
+          }
+        }
+      }
+    },
+    "run_relax_shoulders.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Relax your shoulders"
+          }
+        }
+      }
+    },
+    "run_short_steps.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Running at the same speed with a 5 to 10% higher step rate cut the load on the knees by about 20 to 34% in a University of Wisconsin study. Count your steps for 1 minute, then try adding a few more."
+          }
+        }
+      }
+    },
+    "run_short_steps.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take quicker, shorter steps"
+          }
+        }
+      }
+    },
+    "run_stretch.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After walking or running, hold each stretch for 10 to 30 seconds at the point of mild tightness, never pain. The American College of Sports Medicine says stretching 2 to 3 days a week helps, and daily is best."
+          }
+        }
+      }
+    },
+    "run_stretch.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stretch and flex"
+          }
+        }
+      }
+    },
+    "run_talk_test.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you can talk but not sing, you're at a moderate pace. If you can only say a few words before taking a breath, that's vigorous. Most of your runs should feel like the talking kind."
+          }
+        }
+      }
+    },
+    "run_talk_test.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the talk test"
+          }
+        }
+      }
+    },
+    "run_ten_percent.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Research doesn't back the popular 10% rule. But injured runners had often run far more than usual in the week before they got hurt. Build your distance up gradually and avoid sudden one-week leaps."
+          }
+        }
+      }
+    },
+    "run_ten_percent.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skip the big jumps"
+          }
+        }
+      }
+    },
+    "run_walk_intervals.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The NHS Couch to 5K plan begins with 1 minute of running and 90 seconds of walking, repeated 8 times, 3 days a week. Over 9 weeks the running parts grow until you can run for 30 minutes."
+          }
+        }
+      }
+    },
+    "run_walk_intervals.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with run-walk"
+          }
+        }
+      }
+    },
+    "sleep_caffeine.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In a sleep study, 400 mg of caffeine (about 2 to 3 cups of coffee) taken 6 hours before bed cut sleep by more than an hour, and people didn't notice."
+          }
+        }
+      }
+    },
+    "sleep_caffeine.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop caffeine 6 hours before bed"
+          }
+        }
+      }
+    },
+    "sleep_cool_room.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Sleep Foundation suggests a bedroom between 65 and 68°F (about 18 to 20°C), with about 65°F (18°C) as the sweet spot. Keep it dark and quiet too."
+          }
+        }
+      }
+    },
+    "sleep_cool_room.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep your room around 65°F"
+          }
+        }
+      }
+    },
+    "sleep_morning_light.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In a study of 1,762 adults, each extra 30 minutes of sunlight before 10 a.m. was linked to a sleep schedule about 23 minutes earlier and better sleep quality. A morning walk does both jobs."
+          }
+        }
+      }
+    },
+    "sleep_morning_light.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Catch morning sun"
+          }
+        }
+      }
+    },
+    "sleep_nap.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 20-minute nap gives a boost without the grogginess. Finish naps at least 8 hours before bedtime, which for most people means before 3 p.m."
+          }
+        }
+      }
+    },
+    "sleep_nap.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nap 20 minutes, before 3 p.m."
+          }
+        }
+      }
+    },
+    "sleep_schedule.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sleep experts recommend that adults regularly sleep 7 or more hours a night. Pick your wake-up time, then count back about 7.5 hours to set your bedtime."
+          }
+        }
+      }
+    },
+    "sleep_schedule.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get 7 or more hours"
+          }
+        }
+      }
+    },
+    "sleep_screens.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In a study of 45,000 students, each extra hour of screen time after getting into bed was linked to 59% higher odds of insomnia symptoms and 24 minutes less sleep. Charge your phone across the room."
+          }
+        }
+      }
+    },
+    "sleep_screens.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep screens out of bed"
+          }
+        }
+      }
+    },
+    "sleep_wind_down.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A slow 10-minute evening walk or a few stretches can help you relax. If hard workouts keep you up, move them earlier in the day."
+          }
+        }
+      }
+    },
+    "sleep_wind_down.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wind down gently"
+          }
+        }
+      }
+    },
+    "walk_after_meals.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 2022 review found that even 2 to 5 minutes of light walking after a meal helped blood sugar rise and fall more gently than sitting. Blood sugar tends to peak 60 to 90 minutes after eating, so move before then."
+          }
+        }
+      }
+    },
+    "walk_after_meals.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walk within an hour of eating"
+          }
+        }
+      }
+    },
+    "walk_and_talk.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Phone calls are free steps. A brisk walk is about 100 steps a minute, so a 20-minute call on your feet can add up to roughly 2,000 steps."
+          }
+        }
+      }
+    },
+    "walk_and_talk.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Walk while you talk"
+          }
+        }
+      }
+    },
+    "walk_buddy.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dog owners walk about 22 minutes more per day than people without dogs, a 2017 study found. A standing walk with a friend works the same way: someone is counting on you to show up."
+          }
+        }
+      }
+    },
+    "walk_buddy.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bring a buddy"
+          }
+        }
+      }
+    },
+    "walk_explore.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "People who spent at least 120 minutes a week in nature were more likely to report good health and wellbeing. One long walk or several short ones both count."
+          }
+        }
+      }
+    },
+    "walk_explore.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Get 2 hours of nature a week"
+          }
+        }
+      }
+    },
+    "walk_long_way.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A 2022 analysis of 15 studies found the benefits of daily steps leveled off at about 8,000 to 10,000 steps for adults under 60, and 6,000 to 8,000 for adults 60 and up. Parking farther away or getting off one stop early helps close the gap."
+          }
+        }
+      }
+    },
+    "walk_long_way.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Find your step sweet spot"
+          }
+        }
+      }
+    },
+    "walk_stairs.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In a McMaster University study, people who briskly climbed 3 flights of stairs, 3 times a day, 3 days a week, were fitter after 6 weeks. Short bursts spread through your day really count."
+          }
+        }
+      }
+    },
+    "walk_stairs.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snack on stairs"
+          }
+        }
+      }
+    },
+    "walk_stand_hourly.body" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In a Columbia University study, 5 minutes of walking for every 30 minutes of sitting cut blood sugar spikes after big meals by 58% and improved mood. Breaks only once an hour didn't give the same results."
+          }
+        }
+      }
+    },
+    "walk_stand_hourly.title" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move every 30 minutes"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
