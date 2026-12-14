@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import StoreKit
 
 struct HomeView: View {
     @Environment(\.modelContext) private var context
@@ -7,6 +8,7 @@ struct HomeView: View {
     @Environment(HealthKitManager.self) private var health
     @Environment(MotionManager.self) private var motion
     @Environment(WatchSync.self) private var watchSync
+    @Environment(\.requestReview) private var requestReview
     @Query(sort: \ActivityEntry.date, order: .reverse) private var entries: [ActivityEntry]
 
     @AppStorage(Keys.dailyGoal) private var goal = GoalCalculator.commonGoal
@@ -38,6 +40,10 @@ struct HomeView: View {
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
     @AppStorage(Keys.testStage) private var testStage = 0
     @AppStorage(Keys.isPremium) private var isPremium = false
+    @AppStorage(Keys.onboardedAt) private var onboardedAt = 0.0
+    @AppStorage(Keys.welcomeGiftDone) private var welcomeGiftDone = false
+    @AppStorage(Keys.askedForReview) private var askedForReview = false
+    @AppStorage(Keys.sharedApp) private var sharedApp = false
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -216,6 +222,7 @@ struct HomeView: View {
                 HabitatUnlockView(habitat: newHabitat) { useNow in
                     if useNow { withAnimation(.easeInOut(duration: 0.5)) { habitatRaw = newHabitat.rawValue } }
                     currentReveal = nil
+                    if newHabitat == .pond { askForReviewOnce() }
                 }
             }
         }
@@ -239,7 +246,9 @@ struct HomeView: View {
             checkUnlocks()
             saveWatchEntries()
             watchSync.send(watchSnapshot)
+            await giveWelcomeGiftWhenDue()
         }
+        .onChange(of: sharedApp) { _, _ in checkUnlocks() }
         .onChange(of: testStage) { _, _ in checkUnlocks() }
         .onChange(of: isPremium) { _, _ in dropPremiumPicksIfFree() }
         .onChange(of: showSettings) { _, open in
@@ -328,12 +337,16 @@ struct HomeView: View {
     /// Saves today's progress, then unlocks Terry (first goal ever) and any habitat whose milestone is reached.
     private func checkUnlocks() {
         stats = ProgressLog.update(totals: dailyTotals(), goal: goal, earliestLog: entries.last { !$0.isBackfilled }?.date)
+        stats.gotWelcomeGift = welcomeGiftDone
+        stats.sharedApp = sharedApp
         // Testing switch in Settings: pretend you already reached the first N milestones.
         for h in Habitat.allCases.prefix(testStage) {
             stats.goalDays = max(stats.goalDays, h.measure == .goalDays ? h.target : 0)
             stats.totalSteps = max(stats.totalSteps, h.measure == .totalSteps ? h.target : 0)
             stats.pipStreak = max(stats.pipStreak, h.measure == .pipStreak ? h.target : 0)
             stats.bestPipStreak = max(stats.bestPipStreak, stats.pipStreak)
+            if h.measure == .welcomeGift { stats.gotWelcomeGift = true }
+            if h.measure == .shareApp { stats.sharedApp = true }
         }
         var newOnes: [Reveal] = []
 
@@ -352,6 +365,26 @@ struct HomeView: View {
             revealQueue.append(contentsOf: newOnes)
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { presentUnlockIfReady() }
         }
+    }
+
+    /// The Pond arrives as a gift about 30 seconds after onboarding (or right away on the next
+    /// open, if the app was closed before then). It is never tied to rating the app.
+    private func giveWelcomeGiftWhenDue() async {
+        guard !welcomeGiftDone else { return }
+        if onboardedAt == 0 { onboardedAt = Date().timeIntervalSince1970 }
+        let wait = onboardedAt + 30 - Date().timeIntervalSince1970
+        if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
+        guard !Task.isCancelled else { return }
+        welcomeGiftDone = true
+        if unlockedHabitats.contains(Habitat.pond.rawValue) { askForReviewOnce() } else { checkUnlocks() }
+    }
+
+    /// Apple's own "Enjoying Cheetah Steps?" box, once, after the welcome gift. Apple decides whether
+    /// it actually shows (at most 3 times a year, never in TestFlight) and never tells the app the answer.
+    private func askForReviewOnce() {
+        guard !askedForReview, !Demo.isOn else { return }
+        askedForReview = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { requestReview() }
     }
 
     /// Shows the next unlock once the share card, calendar, friends screen and settings are out of the way.

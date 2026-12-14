@@ -1288,6 +1288,46 @@
         }
       }
     },
+    "A welcome gift from Pip": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Willkommensgeschenk von Pip"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un regalo de bienvenida de Pip"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un cadeau de bienvenue de Pip"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ピップからのウェルカムギフト"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um presente de boas-vindas do Pip"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pip 送你的见面礼"
+          }
+        }
+      }
+    },
     "ADD %@": {
       "localizations": {
         "de": {
@@ -1964,6 +2004,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple 无法确认这笔购买。请重试。"
+          }
+        }
+      }
+    },
+    "Arrives soon after you join": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommt kurz nach deinem Start"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llega poco después de unirte"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrive peu après ton inscription"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "はじめてすぐに届きます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chega logo depois que você entra"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入后很快就会送到"
           }
         }
       }
@@ -2964,6 +3044,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭并免费继续"
+          }
+        }
+      }
+    },
+    "Come walk with me and Pip the cheetah in Cheetah Steps!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komm mit mir und Pip dem Geparden in Cheetah Steps gehen!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Ven a caminar conmigo y con Pip el guepardo en Cheetah Steps!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viens marcher avec moi et Pip le guépard dans Cheetah Steps !"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Stepsでチーターのピップといっしょに歩こう！"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venha caminhar comigo e com o Pip, o guepardo, no Cheetah Steps!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来 Cheetah Steps 和我还有猎豹 Pip 一起走路吧！"
           }
         }
       }
@@ -8728,6 +8848,46 @@
         }
       }
     },
+    "Share Cheetah Steps with a friend": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teile Cheetah Steps mit einem Freund"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte Cheetah Steps con un amigo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partage Cheetah Steps avec un ami"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Stepsを友だちにシェア"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartilhe o Cheetah Steps com um amigo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把 Cheetah Steps 分享给朋友"
+          }
+        }
+      }
+    },
     "Share my day": {
       "localizations": {
         "de": {
@@ -9688,6 +9848,86 @@
         }
       }
     },
+    "Tap to share the app": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe, um die App zu teilen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para compartir la app"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche pour partager l'app"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップしてアプリをシェア"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque para compartilhar o app"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点分享这个 App"
+          }
+        }
+      }
+    },
+    "Tell a friend": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erzähl es einem Freund"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuéntaselo a un amigo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parle-en à un ami"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちに教える"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conte para um amigo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "告诉朋友"
+          }
+        }
+      }
+    },
     "Terms": {
       "localizations": {
         "de": {
@@ -10524,6 +10764,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "已解锁"
+          }
+        }
+      }
+    },
+    "Unlocks the Snowy Mountain": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaltet den Schneeberg frei"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea la Montaña nevada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloque la Montagne enneigée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "雪山がひらきます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloqueia a Montanha nevada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁雪山"
           }
         }
       }

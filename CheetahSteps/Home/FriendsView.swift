@@ -19,6 +19,7 @@ struct FriendsView: View {
 
     @State private var tab: Tab = .friends
     @State private var showPaywall = false
+    @State private var showShare = false
     @State private var confirmFriend: Friend?
     @Namespace private var tabNS
 
@@ -95,6 +96,7 @@ struct FriendsView: View {
             }
         )
         .paywallCover(isPresented: $showPaywall)
+        .shareAppSheet(isPresented: $showShare)
         .sheet(item: $confirmFriend) { friend in
             FriendConfirmView(friend: friend) { yes in
                 if yes {
@@ -253,6 +255,8 @@ struct FriendsView: View {
         let progress = min(Double(habitat.current(stats)) / Double(max(habitat.target, 1)), 1)
         return Button {
             if needsPremium { Haptics.soft(); showPaywall = true; return }
+            // The Snowy Mountain unlocks by sharing, so its locked card opens the share sheet.
+            if !earned, habitat.measure == .shareApp { Haptics.tap(); showShare = true; return }
             guard unlocked else { Haptics.soft(); return }
             Haptics.tap()
             // Tapping the chosen habitat again goes back to the plain background.

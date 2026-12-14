@@ -33,23 +33,27 @@ enum Habitat: String, CaseIterable, Identifiable {
 
     // MARK: Milestones (change the numbers here)
 
-    enum Measure { case goalDays, pipStreak, totalSteps }
+    /// welcomeGift: Pond, given about 30 seconds after onboarding.
+    /// shareApp: Snowy Mountain, for sharing the app's link with a friend.
+    enum Measure { case goalDays, pipStreak, totalSteps, welcomeGift, shareApp }
 
     var measure: Measure {
         switch self {
+        case .pond: .welcomeGift
         case .savanna: .pipStreak
         case .jungle: .totalSteps
+        case .snow: .shareApp
         default: .goalDays
         }
     }
 
     var target: Int {
         switch self {
-        case .pond: 2
+        case .pond: 1
         case .savanna: 7
         case .beach: 30
         case .jungle: 500_000
-        case .snow: 100
+        case .snow: 1
         case .night: 365
         }
     }
@@ -60,6 +64,8 @@ enum Habitat: String, CaseIterable, Identifiable {
         case .goalDays: String(localized: "Reach your goal on \(target.formatted()) days")
         case .pipStreak: String(localized: "\(target)-day streak with Pip")
         case .totalSteps: String(localized: "Walk \(target.formatted()) steps in total")
+        case .welcomeGift: String(localized: "A welcome gift from Pip")
+        case .shareApp: String(localized: "Share Cheetah Steps with a friend")
         }
     }
 
@@ -69,6 +75,8 @@ enum Habitat: String, CaseIterable, Identifiable {
         case .goalDays: stats.goalDays
         case .pipStreak: stats.pipStreak
         case .totalSteps: stats.totalSteps
+        case .welcomeGift: stats.gotWelcomeGift ? 1 : 0
+        case .shareApp: stats.sharedApp ? 1 : 0
         }
     }
 
@@ -77,6 +85,8 @@ enum Habitat: String, CaseIterable, Identifiable {
         case .goalDays: stats.goalDays >= target
         case .pipStreak: stats.bestPipStreak >= target
         case .totalSteps: stats.totalSteps >= target
+        case .welcomeGift: stats.gotWelcomeGift
+        case .shareApp: stats.sharedApp
         }
     }
 
@@ -86,6 +96,8 @@ enum Habitat: String, CaseIterable, Identifiable {
         case .goalDays: return String(localized: "\(now.formatted()) of \(target.formatted()) goal days")
         case .pipStreak: return String(localized: "\(now) of \(target) days in a row with Pip")
         case .totalSteps: return String(localized: "\(now.formatted()) of \(target.formatted()) steps")
+        case .welcomeGift: return String(localized: "Arrives soon after you join")
+        case .shareApp: return String(localized: "Tap to share the app")
         }
     }
 }
@@ -98,6 +110,10 @@ struct MilestoneStats: Equatable {
     var pipStreak = 0
     /// The longest such run ever.
     var bestPipStreak = 0
+    /// Pond: the welcome gift has arrived.
+    var gotWelcomeGift = false
+    /// Snowy Mountain: the app's link was shared at least once.
+    var sharedApp = false
 }
 
 /// Remembers every day's steps and whether the goal was met, so milestones keep counting

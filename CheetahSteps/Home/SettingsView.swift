@@ -17,6 +17,8 @@ struct SettingsView: View {
     @AppStorage(Keys.testStage) private var testStage = 0
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitats = ""
     @AppStorage(Keys.selectedHabitat) private var selectedHabitat = ""
+    @AppStorage(Keys.welcomeGiftDone) private var welcomeGiftDone = false
+    @AppStorage(Keys.sharedApp) private var sharedApp = false
 
     @State private var showPaywall = false
     @State private var showGoal = false
@@ -24,6 +26,7 @@ struct SettingsView: View {
     @State private var showPrivacy = false
     @State private var showManage = false
     @State private var showLanguage = false
+    @State private var showShare = false
     @State private var restoreNote: String?
 
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -132,6 +135,14 @@ struct SettingsView: View {
                     }
 
                     group {
+                        Button { showShare = true } label: {
+                            menuRow(icon: "heart.circle.fill", tint: Theme.sprint, title: String(localized: "Tell a friend"),
+                                    subtitle: sharedApp ? nil : String(localized: "Unlocks the Snowy Mountain")) {
+                                trailingText("", chevron: true)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        divider
                         Button {
                             dismiss()
                             hasOnboarded = false
@@ -168,6 +179,7 @@ struct SettingsView: View {
                 .presentationCornerRadius(34)
         }
         .sheet(isPresented: $showPrivacy) { PrivacyNoteView() }
+        .shareAppSheet(isPresented: $showShare)
         .fullScreenCover(isPresented: $showLanguage) { LanguageView() }
         .manageSubscriptionsSheet(isPresented: $showManage)
     }
@@ -354,6 +366,9 @@ struct SettingsView: View {
                     testStage = 0
                     unlockedHabitats = ""
                     selectedHabitat = ""
+                    // The Pond gift comes back on the next open; sharing unlocks the Snowy Mountain again.
+                    welcomeGiftDone = false
+                    sharedApp = false
                 }
                 .font(.rounded(14, .bold))
                 .foregroundStyle(Theme.sprint)
