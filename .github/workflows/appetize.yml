@@ -44,7 +44,6 @@ jobs:
             -project CheetahSteps.xcodeproj \
             -scheme CheetahSteps \
             -configuration Debug \
-            -sdk iphonesimulator \
             -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath build \
             ARCHS=arm64 ONLY_ACTIVE_ARCH=NO \
