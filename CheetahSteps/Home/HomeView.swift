@@ -623,7 +623,7 @@ struct HomeView: View {
                 .padding(.horizontal, 4)
 
             if health.isConnected {
-                logRow(symbol: "heart.fill", color: .pink, title: "Apple Health",
+                logRow(symbol: "heart.fill", color: .pink, title: String(localized: "Apple Health"),
                        detail: String(localized: "\(health.todaySteps.formatted()) steps"), trailing: String(localized: "Auto"))
             } else {
                 Button {

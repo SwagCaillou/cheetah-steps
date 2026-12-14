@@ -76,7 +76,7 @@ struct SettingsView: View {
                         Button {
                             if !health.isConnected { Task { await health.requestAuthorization() } }
                         } label: {
-                            menuRow(icon: "heart.fill", tint: Color(red: 0.98, green: 0.62, blue: 0.66), title: "Apple Health",
+                            menuRow(icon: "heart.fill", tint: Color(red: 0.98, green: 0.62, blue: 0.66), title: String(localized: "Apple Health"),
                                     subtitle: health.isConnected ? String(localized: "Steps sync automatically") : nil) {
                                 trailingText(health.isConnected ? String(localized: "Connected") : String(localized: "Connect"), chevron: !health.isConnected)
                             }
