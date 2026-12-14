@@ -40,7 +40,11 @@ struct CheetahStepsApp: App {
     }
 
     private static let container: ModelContainer = {
-        do { return try ModelContainer(for: ActivityEntry.self) }
+        // Keep the activity log on this iPhone, in the same place as always. Without this, SwiftData
+        // sees the app's iCloud and App Group settings and tries to sync to iCloud (which crashes on
+        // launch) or moves the log into the App Group (which would hide earlier activities).
+        let config = ModelConfiguration(groupContainer: .none, cloudKitDatabase: .none)
+        do { return try ModelContainer(for: ActivityEntry.self, configurations: config) }
         catch { fatalError("Could not open saved activities: \(error)") }
     }()
 }
@@ -75,7 +79,7 @@ enum Demo {
 
     /// In-memory data with one walk so Pip isn't empty.
     @MainActor static let container: ModelContainer = {
-        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let config = ModelConfiguration(isStoredInMemoryOnly: true, groupContainer: .none, cloudKitDatabase: .none)
         let container = try! ModelContainer(for: ActivityEntry.self, configurations: config)
         container.mainContext.insert(ActivityEntry(kind: .walking, amount: 32, unit: .miles,
                                                    date: Calendar.current.date(byAdding: .hour, value: -1, to: .now) ?? .now))
