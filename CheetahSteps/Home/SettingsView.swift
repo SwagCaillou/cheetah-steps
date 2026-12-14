@@ -17,8 +17,9 @@ struct SettingsView: View {
     @AppStorage(Keys.testStage) private var testStage = 0
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitats = ""
     @AppStorage(Keys.selectedHabitat) private var selectedHabitat = ""
-    @AppStorage(Keys.welcomeGiftDone) private var welcomeGiftDone = false
-    @AppStorage(Keys.sharedApp) private var sharedApp = false
+    @AppStorage(Keys.friendJoined) private var friendJoined = false
+    @Environment(\.requestReview) private var requestReview
+    @Environment(\.openURL) private var openURL
 
     @State private var showPaywall = false
     @State private var showGoal = false
@@ -27,6 +28,7 @@ struct SettingsView: View {
     @State private var showManage = false
     @State private var showLanguage = false
     @State private var showShare = false
+    @State private var showInviteCode = false
     @State private var restoreNote: String?
 
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -135,9 +137,23 @@ struct SettingsView: View {
                     }
 
                     group {
+                        Button { rateApp() } label: {
+                            menuRow(icon: "star.fill", tint: Theme.gold, title: String(localized: "Rate on the App Store")) {
+                                trailingText("", chevron: true)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        divider
                         Button { showShare = true } label: {
-                            menuRow(icon: "heart.circle.fill", tint: Theme.sprint, title: String(localized: "Tell a friend"),
-                                    subtitle: sharedApp ? nil : String(localized: "Unlocks the Snowy Mountain")) {
+                            menuRow(icon: "heart.circle.fill", tint: Theme.sprint, title: String(localized: "Invite a friend"),
+                                    subtitle: friendJoined ? nil : String(localized: "Unlocks the Jungle when they join")) {
+                                trailingText(Invites.myCode, chevron: true)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        divider
+                        Button { showInviteCode = true } label: {
+                            menuRow(icon: "ticket.fill", tint: ActivityKind.running.color, title: String(localized: "Enter invite code")) {
                                 trailingText("", chevron: true)
                             }
                         }
@@ -180,6 +196,11 @@ struct SettingsView: View {
         }
         .sheet(isPresented: $showPrivacy) { PrivacyNoteView() }
         .shareAppSheet(isPresented: $showShare)
+        .sheet(isPresented: $showInviteCode) {
+            InviteCodeView()
+                .presentationDetents([.height(520)])
+                .presentationCornerRadius(34)
+        }
         .fullScreenCover(isPresented: $showLanguage) { LanguageView() }
         .manageSubscriptionsSheet(isPresented: $showManage)
     }
@@ -366,9 +387,8 @@ struct SettingsView: View {
                     testStage = 0
                     unlockedHabitats = ""
                     selectedHabitat = ""
-                    // The Pond gift comes back on the next open; sharing unlocks the Snowy Mountain again.
-                    welcomeGiftDone = false
-                    sharedApp = false
+                    // Pond comes back with the next activity; the Jungle with the next friend check.
+                    friendJoined = false
                 }
                 .font(.rounded(14, .bold))
                 .foregroundStyle(Theme.sprint)
@@ -377,6 +397,12 @@ struct SettingsView: View {
             }
         }
         .onChange(of: premiumOverride) { _, _ in store.apply() }
+    }
+
+    /// Opens the App Store's review page. Until the app's App Store number is filled in,
+    /// it falls back to Apple's in-app rating box.
+    private func rateApp() {
+        if let link = Invites.reviewLink { openURL(link) } else { requestReview() }
     }
 
     private func restore() async {

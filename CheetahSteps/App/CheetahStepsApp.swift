@@ -63,8 +63,8 @@ enum Demo {
         d.set(Friend.pip.rawValue, forKey: Keys.selectedFriend)
         d.set(shot == "friendsFree" ? "pond,savanna" : "", forKey: Keys.unlockedHabitats)
         d.set("", forKey: Keys.selectedHabitat)
-        d.set(true, forKey: Keys.welcomeGiftDone)
-        d.set(false, forKey: Keys.sharedApp)
+        d.set(true, forKey: Keys.askedForReview)
+        d.set(false, forKey: Keys.friendJoined)
         d.set(DistanceUnit.miles.rawValue, forKey: Keys.distanceUnit)
         // Skip today's share card and unlock screens so they don't cover the picture.
         let c = Calendar.current.dateComponents([.year, .month, .day], from: .now)
@@ -106,11 +106,11 @@ enum Keys {
     static let ageGroup = "ageGroup"
     static let activityLevel = "activityLevel"
     static let mainFocus = "mainFocus"
-    /// When onboarding finished (seconds since 1970). The Pond welcome gift arrives 30 seconds later.
-    static let onboardedAt = "onboardedAt"
-    static let welcomeGiftDone = "welcomeGiftDone"
-    /// Apple's own rating box has been asked for (once, right after the welcome gift).
+    /// Our "Enjoying Cheetah Steps?" popup has been shown (once, after the Pond celebration).
     static let askedForReview = "askedForReview"
-    /// The app's link was shared from the share sheet: unlocks the Snowy Mountain.
-    static let sharedApp = "sharedApp"
+    /// Your own invite code (PIP-XXXX), and whether a friend joined with it (unlocks the Jungle).
+    static let inviteCode = "inviteCode"
+    static let friendJoined = "friendJoined"
+    /// The friend's code you typed in, if any (only one per person).
+    static let redeemedCode = "redeemedCode"
 }

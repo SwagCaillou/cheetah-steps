@@ -1,0 +1,256 @@
+import SwiftUI
+import UIKit
+import CloudKit
+import StoreKit
+
+/// App Store links, sharing, and invite codes.
+///
+/// How a friend invite works (it unlocks the Jungle):
+/// 1. You share the app. The message has the App Store link and your invite code (like PIP-4K7Q).
+/// 2. Your friend installs the app and types your code in Settings › Enter invite code.
+/// 3. Their app saves a tiny note "someone joined with PIP-4K7Q" in Apple's free iCloud storage
+///    for Cheetah Steps (the public CloudKit database). No names or personal details are saved.
+/// 4. Your app looks for that note when it opens, and unlocks the Jungle once it is there.
+enum Invites {
+    /// The app's number on the App Store: App Store Connect › your app › App Information › "Apple ID".
+    /// Until it is filled in, links search the App Store for the app instead.
+    static let appStoreID = ""
+    static let containerID = "iCloud.com.shahpour.cheetahsteps"
+    private static let recordType = "Invite"
+
+    static var appLink: URL {
+        if appStoreID.isEmpty { return URL(string: "https://apps.apple.com/search?term=Cheetah%20Steps")! }
+        return URL(string: "https://apps.apple.com/app/id\(appStoreID)")!
+    }
+
+    /// Opens the App Store's "Write a Review" page (used by Settings › Rate on the App Store).
+    static var reviewLink: URL? {
+        appStoreID.isEmpty ? nil : URL(string: "https://apps.apple.com/app/id\(appStoreID)?action=write-review")
+    }
+
+    // MARK: Your own code
+
+    /// Your invite code, made once and kept. Letters and numbers that are easy to read (no 0/O, 1/I).
+    static var myCode: String {
+        let d = UserDefaults.standard
+        if let code = d.string(forKey: Keys.inviteCode), !code.isEmpty { return code }
+        let letters = Array("ABCDEFGHJKLMNPQRSTUVWXYZ23456789")
+        let code = "PIP-" + String((0..<4).map { _ in letters.randomElement()! })
+        d.set(code, forKey: Keys.inviteCode)
+        return code
+    }
+
+    static var shareMessage: String {
+        String(localized: "Come walk with me and Pip the cheetah in Cheetah Steps! After you install it, open Settings › Enter invite code and type \(myCode).")
+    }
+
+    /// Cleans up what someone typed: capitals, no spaces, and the "PIP-" part added if left out.
+    static func normalized(_ typed: String) -> String {
+        var code = typed.uppercased().filter { $0.isLetter || $0.isNumber }
+        if code.hasPrefix("PIP") { code.removeFirst(3) }
+        return "PIP-" + code
+    }
+
+    // MARK: iCloud
+
+    /// iCloud only works in builds signed for the real app (TestFlight and the App Store).
+    /// The Simulator builds used for previews have no iCloud, and touching it there would crash.
+    static var cloudAvailable: Bool {
+        #if targetEnvironment(simulator)
+        return false
+        #else
+        return !Demo.isOn
+        #endif
+    }
+
+    private static var database: CKDatabase { CKContainer(identifier: containerID).publicCloudDatabase }
+
+    private static func recordID(for code: String) -> CKRecord.ID {
+        CKRecord.ID(recordName: "invite-" + code)
+    }
+
+    /// Has a friend joined with my code? Checked when the app opens.
+    static func friendHasJoined() async -> Bool {
+        guard cloudAvailable, UserDefaults.standard.string(forKey: Keys.inviteCode) != nil else { return false }
+        do {
+            _ = try await database.record(for: recordID(for: myCode))
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    enum RedeemResult { case done, ownCode, alreadyUsed, noICloud, failed }
+
+    /// Your friend's side: records that you joined with their code.
+    static func redeem(_ typed: String) async -> RedeemResult {
+        let code = normalized(typed)
+        let d = UserDefaults.standard
+        if code == d.string(forKey: Keys.inviteCode) { return .ownCode }
+        if d.string(forKey: Keys.redeemedCode) != nil { return .alreadyUsed }
+        guard cloudAvailable else { return .failed }
+        do {
+            let status = try await CKContainer(identifier: containerID).accountStatus()
+            guard status == .available else { return .noICloud }
+            let record = CKRecord(recordType: recordType, recordID: recordID(for: code))
+            record["code"] = code
+            _ = try await database.save(record)
+        } catch let error as CKError where error.code == .serverRecordChanged {
+            // Someone already joined with this code: that still counts.
+        } catch {
+            return .failed
+        }
+        d.set(code, forKey: Keys.redeemedCode)
+        return .done
+    }
+}
+
+/// Apple's share sheet (Messages, WhatsApp, Instagram, Copy and so on) with the invite message and link.
+struct ShareAppSheet: UIViewControllerRepresentable {
+    var onFinish: (Bool) -> Void = { _ in }
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let sheet = UIActivityViewController(activityItems: [Invites.shareMessage, Invites.appLink],
+                                             applicationActivities: nil)
+        sheet.completionWithItemsHandler = { _, completed, _, _ in onFinish(completed) }
+        return sheet
+    }
+
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+extension View {
+    /// Shows the share sheet with your invite.
+    func shareAppSheet(isPresented: Binding<Bool>) -> some View {
+        sheet(isPresented: isPresented) {
+            ShareAppSheet { _ in isPresented.wrappedValue = false }
+                .presentationDetents([.medium, .large])
+                .ignoresSafeArea()
+        }
+    }
+}
+
+/// Settings › Enter invite code: a friend types the code they were sent.
+struct InviteCodeView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var typed = ""
+    @State private var working = false
+    @State private var note: String?
+    @State private var done = UserDefaults.standard.string(forKey: Keys.redeemedCode) != nil
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Image("PipFace")
+                .resizable().scaledToFit()
+                .frame(height: 90)
+                .padding(.top, 26)
+            Text(done ? String(localized: "Thanks for joining!") : String(localized: "Got an invite code?"))
+                .font(.rounded(26, .black))
+                .foregroundStyle(Theme.ink)
+            Text(done ? String(localized: "Your friend's Jungle habitat is on its way.")
+                      : String(localized: "Type the code your friend sent you. It unlocks the Jungle habitat for them."))
+                .font(.rounded(15, .bold))
+                .foregroundStyle(Theme.ink.opacity(0.6))
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
+            if !done {
+                TextField(String("PIP-4K7Q"), text: $typed)
+                    .font(.rounded(24, .black))
+                    .multilineTextAlignment(.center)
+                    .textInputAutocapitalization(.characters)
+                    .autocorrectionDisabled()
+                    .padding(.vertical, 14)
+                    .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Theme.card))
+                    .padding(.horizontal, 28)
+            }
+            if let note {
+                Text(note)
+                    .font(.rounded(14, .bold))
+                    .foregroundStyle(Theme.sprint)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
+            }
+            Spacer()
+            Button {
+                if done { dismiss(); return }
+                Task { await submit() }
+            } label: {
+                Text(done ? String(localized: "Done") : working ? String(localized: "Checking...") : String(localized: "Use code"))
+            }
+            .buttonStyle(PillButtonStyle(color: Theme.sprint))
+            .disabled(working || (!done && typed.filter { $0.isLetter || $0.isNumber }.count < 4))
+            .padding(.horizontal, 28)
+            .padding(.bottom, 24)
+        }
+        .frame(maxWidth: .infinity)
+        .background(Theme.background.ignoresSafeArea())
+    }
+
+    private func submit() async {
+        working = true
+        defer { working = false }
+        switch await Invites.redeem(typed) {
+        case .done:
+            Haptics.success()
+            withAnimation { done = true; note = nil }
+        case .ownCode: note = String(localized: "That's your own code. Send it to a friend instead!")
+        case .alreadyUsed: note = String(localized: "You've already used an invite code.")
+        case .noICloud: note = String(localized: "Please sign in to iCloud in your iPhone's Settings, then try again.")
+        case .failed: note = String(localized: "Couldn't check the code. Make sure you're online and try again.")
+        }
+    }
+}
+
+/// "Enjoying Cheetah Steps?" Our own friendly popup, shown once, 2 seconds after the Pond celebration.
+/// "Rate" opens Apple's rating box. Nothing is given or taken away for rating (App Store rule 3.2.2).
+struct RatingPromptView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.requestReview) private var requestReview
+
+    var body: some View {
+        VStack(spacing: 12) {
+            Image("PipFace")
+                .resizable().scaledToFit()
+                .frame(height: 100)
+                .stickerOutline(.white, width: 3)
+                .padding(.top, 28)
+            Text("Enjoying Cheetah Steps?")
+                .font(.rounded(26, .black))
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+            Text("Hi! Cheetah Steps is made by one indie developer. If Pip is helping you move more, a quick rating on the App Store helps other people find the app and keeps new friends, habitats and features coming.")
+                .font(.rounded(15, .bold))
+                .foregroundStyle(Theme.ink.opacity(0.62))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 22)
+            HStack(spacing: 8) {
+                ForEach(0..<5, id: \.self) { _ in
+                    Image(systemName: "star.fill")
+                        .font(.system(size: 26, weight: .bold))
+                        .foregroundStyle(Theme.gold)
+                        .shadow(color: Theme.goldDeep, radius: 0, y: 2)
+                }
+            }
+            .padding(.vertical, 6)
+            Spacer(minLength: 0)
+            Button {
+                dismiss()
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { requestReview() }
+            } label: {
+                Text("Rate Cheetah Steps")
+            }
+            .buttonStyle(PillButtonStyle(color: Theme.sprint))
+            .padding(.horizontal, 24)
+            Button { dismiss() } label: {
+                Text("Maybe later")
+                    .font(.rounded(16, .bold))
+                    .foregroundStyle(Theme.ink.opacity(0.55))
+                    .padding(8)
+            }
+            .padding(.bottom, 14)
+        }
+        .frame(maxWidth: .infinity)
+        .background(Theme.background.ignoresSafeArea())
+    }
+}

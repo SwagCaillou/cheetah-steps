@@ -40,7 +40,6 @@ struct OnboardingFlow: View {
         if let following = OnboardingStep(rawValue: step.rawValue + 1) {
             step = following
         } else {
-            UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: Keys.onboardedAt)
             hasOnboarded = true
         }
     }

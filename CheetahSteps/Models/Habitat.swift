@@ -33,27 +33,30 @@ enum Habitat: String, CaseIterable, Identifiable {
 
     // MARK: Milestones (change the numbers here)
 
-    /// welcomeGift: Pond, given about 30 seconds after onboarding.
-    /// shareApp: Snowy Mountain, for sharing the app's link with a friend.
-    enum Measure { case goalDays, pipStreak, totalSteps, welcomeGift, shareApp }
+    /// firstActivity: Pond, for adding your first activity.
+    /// friendJoined: Jungle, when a friend installs the app and enters your invite code.
+    enum Measure { case goalDays, pipStreak, totalSteps, firstActivity, friendJoined }
 
     var measure: Measure {
         switch self {
-        case .pond: .welcomeGift
+        case .pond: .firstActivity
         case .savanna: .pipStreak
-        case .jungle: .totalSteps
-        case .snow: .shareApp
+        case .jungle: .friendJoined
+        case .snow: .totalSteps
         default: .goalDays
         }
     }
+
+    /// Pond and Jungle stay free to use once earned their own way. The rest need Premium.
+    var freeToUse: Bool { self == .pond || self == .jungle }
 
     var target: Int {
         switch self {
         case .pond: 1
         case .savanna: 7
         case .beach: 30
-        case .jungle: 500_000
-        case .snow: 1
+        case .jungle: 1
+        case .snow: 500_000
         case .night: 365
         }
     }
@@ -64,8 +67,8 @@ enum Habitat: String, CaseIterable, Identifiable {
         case .goalDays: String(localized: "Reach your goal on \(target.formatted()) days")
         case .pipStreak: String(localized: "\(target)-day streak with Pip")
         case .totalSteps: String(localized: "Walk \(target.formatted()) steps in total")
-        case .welcomeGift: String(localized: "A welcome gift from Pip")
-        case .shareApp: String(localized: "Share Cheetah Steps with a friend")
+        case .firstActivity: String(localized: "Add your first activity")
+        case .friendJoined: String(localized: "A friend joins with your invite code")
         }
     }
 
@@ -75,8 +78,8 @@ enum Habitat: String, CaseIterable, Identifiable {
         case .goalDays: stats.goalDays
         case .pipStreak: stats.pipStreak
         case .totalSteps: stats.totalSteps
-        case .welcomeGift: stats.gotWelcomeGift ? 1 : 0
-        case .shareApp: stats.sharedApp ? 1 : 0
+        case .firstActivity: stats.addedActivity ? 1 : 0
+        case .friendJoined: stats.friendJoined ? 1 : 0
         }
     }
 
@@ -85,8 +88,8 @@ enum Habitat: String, CaseIterable, Identifiable {
         case .goalDays: stats.goalDays >= target
         case .pipStreak: stats.bestPipStreak >= target
         case .totalSteps: stats.totalSteps >= target
-        case .welcomeGift: stats.gotWelcomeGift
-        case .shareApp: stats.sharedApp
+        case .firstActivity: stats.addedActivity
+        case .friendJoined: stats.friendJoined
         }
     }
 
@@ -96,8 +99,8 @@ enum Habitat: String, CaseIterable, Identifiable {
         case .goalDays: return String(localized: "\(now.formatted()) of \(target.formatted()) goal days")
         case .pipStreak: return String(localized: "\(now) of \(target) days in a row with Pip")
         case .totalSteps: return String(localized: "\(now.formatted()) of \(target.formatted()) steps")
-        case .welcomeGift: return String(localized: "Arrives soon after you join")
-        case .shareApp: return String(localized: "Tap to share the app")
+        case .firstActivity: return String(localized: "Use the add button on the home screen")
+        case .friendJoined: return String(localized: "Tap to invite a friend")
         }
     }
 }
@@ -110,10 +113,10 @@ struct MilestoneStats: Equatable {
     var pipStreak = 0
     /// The longest such run ever.
     var bestPipStreak = 0
-    /// Pond: the welcome gift has arrived.
-    var gotWelcomeGift = false
-    /// Snowy Mountain: the app's link was shared at least once.
-    var sharedApp = false
+    /// Pond: at least one activity was added by hand.
+    var addedActivity = false
+    /// Jungle: a friend entered your invite code in their own app.
+    var friendJoined = false
 }
 
 /// Remembers every day's steps and whether the goal was met, so milestones keep counting
