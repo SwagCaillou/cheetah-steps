@@ -6,9 +6,58 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C5A200000000000000000015 /* CheetahStepsWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C5A200000000000000000001 /* CheetahStepsWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C5A200000000000000000017 /* CheetahStepsWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C5A20000000000000000000A /* CheetahStepsWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C5A200000000000000000019 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C5A10000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C5A200000000000000000003;
+			remoteInfo = CheetahStepsWatch;
+		};
+		C5A20000000000000000001B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C5A10000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C5A20000000000000000000C;
+			remoteInfo = CheetahStepsWatchWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C5A200000000000000000014 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				C5A200000000000000000015 /* CheetahStepsWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5A200000000000000000016 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C5A200000000000000000017 /* CheetahStepsWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		C5A100000000000000000001 /* CheetahSteps.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CheetahSteps.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C5A10000000000000000000C /* CheetahSteps.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CheetahSteps.entitlements; sourceTree = "<group>"; };
+		C5A200000000000000000001 /* CheetahStepsWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CheetahStepsWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C5A20000000000000000000A /* CheetahStepsWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CheetahStepsWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -17,10 +66,39 @@
 			path = CheetahSteps;
 			sourceTree = "<group>";
 		};
+		C5A200000000000000000002 /* CheetahStepsWatch */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CheetahStepsWatch;
+			sourceTree = "<group>";
+		};
+		C5A20000000000000000000B /* CheetahStepsWatchWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CheetahStepsWatchWidget;
+			sourceTree = "<group>";
+		};
+		C5A200000000000000000013 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
 		C5A100000000000000000003 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5A200000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5A20000000000000000000E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -35,6 +113,9 @@
 			children = (
 				C5A10000000000000000000C /* CheetahSteps.entitlements */,
 				C5A100000000000000000002 /* CheetahSteps */,
+				C5A200000000000000000002 /* CheetahStepsWatch */,
+				C5A20000000000000000000B /* CheetahStepsWatchWidget */,
+				C5A200000000000000000013 /* Shared */,
 				C5A100000000000000000005 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -43,6 +124,8 @@
 			isa = PBXGroup;
 			children = (
 				C5A100000000000000000001 /* CheetahSteps.app */,
+				C5A200000000000000000001 /* CheetahStepsWatch.app */,
+				C5A20000000000000000000A /* CheetahStepsWatchWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -57,13 +140,16 @@
 				C5A100000000000000000008 /* Sources */,
 				C5A100000000000000000003 /* Frameworks */,
 				C5A100000000000000000009 /* Resources */,
+				C5A200000000000000000014 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				C5A200000000000000000018 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C5A100000000000000000002 /* CheetahSteps */,
+				C5A200000000000000000013 /* Shared */,
 			);
 			name = CheetahSteps;
 			packageProductDependencies = (
@@ -71,6 +157,54 @@
 			productName = CheetahSteps;
 			productReference = C5A100000000000000000001 /* CheetahSteps.app */;
 			productType = "com.apple.product-type.application";
+		};
+		C5A200000000000000000003 /* CheetahStepsWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5A200000000000000000007 /* Build configuration list for PBXNativeTarget "CheetahStepsWatch" */;
+			buildPhases = (
+				C5A200000000000000000004 /* Sources */,
+				C5A200000000000000000005 /* Frameworks */,
+				C5A200000000000000000006 /* Resources */,
+				C5A200000000000000000016 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C5A20000000000000000001A /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C5A200000000000000000002 /* CheetahStepsWatch */,
+				C5A200000000000000000013 /* Shared */,
+			);
+			name = CheetahStepsWatch;
+			packageProductDependencies = (
+			);
+			productName = CheetahStepsWatch;
+			productReference = C5A200000000000000000001 /* CheetahStepsWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C5A20000000000000000000C /* CheetahStepsWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5A200000000000000000010 /* Build configuration list for PBXNativeTarget "CheetahStepsWatchWidget" */;
+			buildPhases = (
+				C5A20000000000000000000D /* Sources */,
+				C5A20000000000000000000E /* Frameworks */,
+				C5A20000000000000000000F /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C5A20000000000000000000B /* CheetahStepsWatchWidget */,
+				C5A200000000000000000013 /* Shared */,
+			);
+			name = CheetahStepsWatchWidget;
+			packageProductDependencies = (
+			);
+			productName = CheetahStepsWatchWidget;
+			productReference = C5A20000000000000000000A /* CheetahStepsWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -83,6 +217,12 @@
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					C5A100000000000000000006 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					C5A200000000000000000003 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					C5A20000000000000000000C = {
 						CreatedOnToolsVersion = 16.0;
 					};
 				};
@@ -102,12 +242,28 @@
 			projectRoot = "";
 			targets = (
 				C5A100000000000000000006 /* CheetahSteps */,
+				C5A200000000000000000003 /* CheetahStepsWatch */,
+				C5A20000000000000000000C /* CheetahStepsWatchWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		C5A100000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5A200000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5A20000000000000000000F /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -124,7 +280,34 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		C5A200000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5A20000000000000000000D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C5A200000000000000000018 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C5A200000000000000000003 /* CheetahStepsWatch */;
+			targetProxy = C5A200000000000000000019 /* PBXContainerItemProxy */;
+		};
+		C5A20000000000000000001A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C5A20000000000000000000C /* CheetahStepsWatchWidget */;
+			targetProxy = C5A20000000000000000001B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		C5A100000000000000000010 /* Debug */ = {
@@ -244,6 +427,134 @@
 			};
 			name = Release;
 		};
+		C5A200000000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CheetahStepsWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.shahpour.cheetahsteps;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shahpour.cheetahsteps.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		C5A200000000000000000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CheetahStepsWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.shahpour.cheetahsteps;
+				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shahpour.cheetahsteps.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		C5A200000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CheetahStepsWatchWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "CheetahStepsWatchWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shahpour.cheetahsteps.watchkitapp.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		C5A200000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CheetahStepsWatchWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "CheetahStepsWatchWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shahpour.cheetahsteps.watchkitapp.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -261,6 +572,24 @@
 			buildConfigurations = (
 				C5A100000000000000000010 /* Debug */,
 				C5A100000000000000000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C5A200000000000000000007 /* Build configuration list for PBXNativeTarget "CheetahStepsWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5A200000000000000000008 /* Debug */,
+				C5A200000000000000000009 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C5A200000000000000000010 /* Build configuration list for PBXNativeTarget "CheetahStepsWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5A200000000000000000011 /* Debug */,
+				C5A200000000000000000012 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

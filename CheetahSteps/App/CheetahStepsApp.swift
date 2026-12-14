@@ -5,6 +5,7 @@ import SwiftData
 struct CheetahStepsApp: App {
     @State private var health = HealthKitManager()
     @State private var motion = MotionManager()
+    @State private var watchSync = WatchSync()
     @AppStorage(Keys.hasOnboarded) private var hasOnboarded = false
 
     var body: some Scene {
@@ -21,6 +22,7 @@ struct CheetahStepsApp: App {
             .animation(.easeInOut(duration: 0.5), value: hasOnboarded)
             .environment(health)
             .environment(motion)
+            .environment(watchSync)
             .tint(Theme.sprint)
             .preferredColorScheme(.light)
         }

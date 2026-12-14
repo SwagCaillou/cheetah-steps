@@ -1,0 +1,86 @@
+# Builds the Apple Watch app for the watch Simulator and takes pictures of each screen,
+# so the watch screens can be checked without a real watch. Pictures are saved on the run's page.
+name: Watch screenshots
+
+on:
+  push:
+    paths:
+      - "CheetahStepsWatch/**"
+      - "CheetahStepsWatchWidget/**"
+      - "Shared/**"
+      - ".github/workflows/watch-screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sort -V | tail -1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+          xcrun simctl list runtimes
+
+      - name: Build watch app for Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project CheetahSteps.xcodeproj \
+            -scheme CheetahStepsWatch \
+            -destination 'generic/platform=watchOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO | tee watch-build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" watch-build.log
+
+      - name: Start a watch Simulator
+        run: |
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='watchOS' and x['isAvailable']]; print(r[-1]['identifier'])")
+          DEVTYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; t=json.load(sys.stdin)['devicetypes']; w=[x['identifier'] for x in t if 'Apple Watch' in x['name']]; s=[x['identifier'] for x in t if 'Apple Watch Series' in x['name'] and '46mm' in x['name']]; print((s or w)[-1])")
+          echo "Runtime $RUNTIME, device $DEVTYPE"
+          UDID=$(xcrun simctl create "Shot Watch" "$DEVTYPE" "$RUNTIME")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b || sleep 30
+          xcrun simctl status_bar "$UDID" override --time "10:09" || true
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+
+      - name: Take pictures
+        run: |
+          APP=$(find "$RUNNER_TEMP/dd/Build/Products" -name "CheetahStepsWatch.app" -path "*watchsimulator*" | head -1)
+          echo "App: $APP"
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+          for screen in home running add amount cheer badge locked terry; do
+            xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps.watchkitapp 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.shahpour.cheetahsteps.watchkitapp -demo "$screen"
+            sleep 6
+            xcrun simctl io "$UDID" screenshot "shots/$screen.png"
+          done
+          ls -la shots
+
+      - name: Publish pictures to the watch-screenshots branch
+        run: |
+          SRC_SHA=$(git rev-parse --short HEAD)
+          mkdir "$RUNNER_TEMP/pub" && cp shots/*.png "$RUNNER_TEMP/pub/"
+          cd "$RUNNER_TEMP/pub"
+          git init -q -b watch-screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Watch screenshots for $SRC_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" watch-screenshots
+
+      - name: Save pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: watch-screenshots
+          path: |
+            shots/*.png
+            *.log

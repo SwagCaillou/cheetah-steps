@@ -6,6 +6,7 @@ struct HomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(HealthKitManager.self) private var health
     @Environment(MotionManager.self) private var motion
+    @Environment(WatchSync.self) private var watchSync
     @Query(sort: \ActivityEntry.date, order: .reverse) private var entries: [ActivityEntry]
 
     @AppStorage(Keys.dailyGoal) private var goal = GoalCalculator.commonGoal
@@ -35,6 +36,7 @@ struct HomeView: View {
     @AppStorage(Keys.selectedHabitat) private var habitatRaw = ""
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
     @AppStorage(Keys.testStage) private var testStage = 0
+    @AppStorage(Keys.isPremium) private var isPremium = true
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -118,6 +120,35 @@ struct HomeView: View {
         return count
     }
 
+    // MARK: Apple Watch
+
+    /// Today's numbers for the watch app.
+    private var watchSnapshot: WatchSnapshot {
+        var stripes: [WatchStripe] = []
+        for entry in todayEntries.sorted(by: { $0.date < $1.date }) {
+            if let last = stripes.last, last.kindRaw == entry.kindRaw {
+                stripes[stripes.count - 1].steps += entry.steps
+            } else {
+                stripes.append(WatchStripe(kindRaw: entry.kindRaw, steps: entry.steps))
+            }
+        }
+        return WatchSnapshot(day: calendar.startOfDay(for: .now), goal: goal, healthSteps: health.todaySteps,
+                             manual: stripes, appliedWatchIDs: Array(WatchSync.appliedIDs.suffix(50)),
+                             streak: streak, friend: friendRaw, isPremium: isPremium, unitRaw: unitRaw)
+    }
+
+    /// Saves activities added on the watch, then tells the watch they are in.
+    private func saveWatchEntries() {
+        let new = watchSync.incoming
+        guard !new.isEmpty else { return }
+        for item in new {
+            context.insert(ActivityEntry(kind: item.kind, amount: item.amount, unit: item.unit, date: item.date))
+        }
+        try? context.save()
+        watchSync.markSaved(new)
+        watchSync.send(watchSnapshot)
+    }
+
     // MARK: Body
 
     var body: some View {
@@ -199,6 +230,8 @@ struct HomeView: View {
             ProgressLog.recordFriend(friend)
             celebrateIfNeeded()
             checkUnlocks()
+            saveWatchEntries()
+            watchSync.send(watchSnapshot)
         }
         .onChange(of: testStage) { _, _ in checkUnlocks() }
         .onChange(of: showSettings) { _, open in
@@ -229,6 +262,8 @@ struct HomeView: View {
             if !shown { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() } }
         }
         .onChange(of: totalSteps) { _, _ in checkUnlocks() }
+        .onChange(of: watchSnapshot) { _, snapshot in watchSync.send(snapshot) }
+        .onChange(of: watchSync.incoming) { _, _ in saveWatchEntries() }
         .onChange(of: motion.isRunning) { _, running in
             if running { Haptics.tap() }
         }
