@@ -41,6 +41,47 @@
           }
         }
       }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps kann Spaziergänge und Läufe, die du von Hand einträgst, in Apple Health sichern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps puede guardar en Apple Salud los paseos y carreras que registras a mano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps peut enregistrer dans Apple Santé les marches et courses que vous notez à la main."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Stepsは、手動で記録したウォーキングやランニングをAppleヘルスケアに保存できます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cheetah Steps pode salvar no Saúde da Apple as caminhadas e corridas que você registra à mão."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps 可以把你手动记录的散步和跑步保存到 Apple 健康。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
