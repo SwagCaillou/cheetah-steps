@@ -6,16 +6,21 @@ import StoreKit
 /// App Store links, sharing, and invite codes.
 ///
 /// How a friend invite works (it unlocks the Jungle):
-/// 1. You share the app. The message has the App Store link and your invite code (like PIP-4K7Q).
-/// 2. Your friend installs the app and types your code in Settings › Enter invite code.
-/// 3. Their app saves a tiny note "someone joined with PIP-4K7Q" in Apple's free iCloud storage
+/// 1. You share your invite link. It opens a small Pip web page (invite-page/index.html, hosted free
+///    on GitHub Pages) that knows your code, like PIP-4K7Q.
+/// 2. Your friend taps "Get Cheetah Steps": the page copies the code and opens the App Store.
+/// 3. After installing, the welcome screen shows "Invited by a friend?" with a Paste button.
+///    One tap and the code is in (or they can type it in Settings › Enter invite code).
+/// 4. Their app saves a tiny note "someone joined with PIP-4K7Q" in Apple's free iCloud storage
 ///    for Cheetah Steps (the public CloudKit database). No names or personal details are saved.
-/// 4. Your app looks for that note when it opens, and unlocks the Jungle once it is there.
+/// 5. Your app looks for that note when it opens, and unlocks the Jungle once it is there.
 enum Invites {
     /// The app's number on the App Store: App Store Connect › your app › App Information › "Apple ID".
     /// Until it is filled in, links search the App Store for the app instead.
     static let appStoreID = ""
     static let containerID = "iCloud.com.shahpour.cheetahsteps"
+    /// Where the invite web page lives (the public "pip-invite" GitHub repo, with Pages turned on).
+    static let invitePage = "https://swagcaillou.github.io/pip-invite/"
     private static let recordType = "Invite"
 
     static var appLink: URL {
@@ -40,8 +45,19 @@ enum Invites {
         return code
     }
 
+    /// Your personal invite link: the web page with your code on the end.
+    static var inviteLink: URL {
+        URL(string: invitePage + "?c=" + myCode) ?? appLink
+    }
+
     static var shareMessage: String {
-        String(localized: "Come walk with me and Pip the cheetah in Cheetah Steps! After you install it, open Settings › Enter invite code and type \(myCode).")
+        String(localized: "Come walk with me and Pip the cheetah in Cheetah Steps! Here's my invite:")
+    }
+
+    /// Finds an invite code (PIP- and 4 letters or numbers) inside pasted text.
+    static func code(in text: String) -> String? {
+        guard let range = text.uppercased().range(of: "PIP-[A-Z0-9]{4}", options: .regularExpression) else { return nil }
+        return String(text.uppercased()[range])
     }
 
     /// Cleans up what someone typed: capitals, no spaces, and the "PIP-" part added if left out.
@@ -89,6 +105,8 @@ enum Invites {
         if code == d.string(forKey: Keys.inviteCode) { return .ownCode }
         if d.string(forKey: Keys.redeemedCode) != nil { return .alreadyUsed }
         guard cloudAvailable else { return .failed }
+        // If this try fails (offline, no iCloud), the app quietly tries again on later opens.
+        d.set(code, forKey: Keys.pendingInvite)
         do {
             let status = try await CKContainer(identifier: containerID).accountStatus()
             guard status == .available else { return .noICloud }
@@ -101,7 +119,14 @@ enum Invites {
             return .failed
         }
         d.set(code, forKey: Keys.redeemedCode)
+        d.removeObject(forKey: Keys.pendingInvite)
         return .done
+    }
+
+    /// Tries again with a pasted code that couldn't be saved earlier.
+    static func retryPending() async {
+        guard let code = UserDefaults.standard.string(forKey: Keys.pendingInvite) else { return }
+        _ = await redeem(code)
     }
 }
 
@@ -110,7 +135,7 @@ struct ShareAppSheet: UIViewControllerRepresentable {
     var onFinish: (Bool) -> Void = { _ in }
 
     func makeUIViewController(context: Context) -> UIActivityViewController {
-        let sheet = UIActivityViewController(activityItems: [Invites.shareMessage, Invites.appLink],
+        let sheet = UIActivityViewController(activityItems: [Invites.shareMessage, Invites.inviteLink],
                                              applicationActivities: nil)
         sheet.completionWithItemsHandler = { _, completed, _, _ in onFinish(completed) }
         return sheet
@@ -148,12 +173,19 @@ struct InviteCodeView: View {
                 .font(.rounded(26, .black))
                 .foregroundStyle(Theme.ink)
             Text(done ? String(localized: "Your friend's Jungle habitat is on its way.")
-                      : String(localized: "Type the code your friend sent you. It unlocks the Jungle habitat for them."))
+                      : String(localized: "Paste or type the code from your friend's invite. It unlocks the Jungle habitat for them."))
                 .font(.rounded(15, .bold))
                 .foregroundStyle(Theme.ink.opacity(0.6))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 24)
             if !done {
+                PasteButton(payloadType: String.self) { strings in
+                    if let found = strings.lazy.compactMap(Invites.code(in:)).first {
+                        Task { @MainActor in typed = found }
+                    }
+                }
+                .buttonBorderShape(.capsule)
+                .tint(Theme.sprint)
                 TextField(String("PIP-4K7Q"), text: $typed)
                     .font(.rounded(24, .black))
                     .multilineTextAlignment(.center)
@@ -252,5 +284,61 @@ struct RatingPromptView: View {
         }
         .frame(maxWidth: .infinity)
         .background(Theme.background.ignoresSafeArea())
+    }
+}
+
+/// On the welcome screen: "Invited by a friend?" with Apple's Paste button. The invite web page copied
+/// the code, so one tap brings it in. The Paste button never shows the "Allow Paste?" question.
+struct InvitePasteBanner: View {
+    // Only when something is copied (checking doesn't show any question) and no code was used yet.
+    @State private var state: Status =
+        UserDefaults.standard.string(forKey: Keys.redeemedCode) == nil && UIPasteboard.general.hasStrings ? .ask : .hidden
+
+    enum Status { case ask, working, thanks, hidden }
+
+    var body: some View {
+        Group {
+            switch state {
+            case .ask, .working:
+                HStack(spacing: 12) {
+                    Image(systemName: "gift.fill")
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(Theme.sprint)
+                    Text("Invited by a friend?")
+                        .font(.rounded(15, .heavy))
+                        .foregroundStyle(Theme.ink)
+                    Spacer(minLength: 4)
+                    if state == .working {
+                        ProgressView()
+                    } else {
+                        PasteButton(payloadType: String.self) { strings in
+                            guard let code = strings.lazy.compactMap(Invites.code(in:)).first else { return }
+                            Task { @MainActor in await use(code) }
+                        }
+                        .buttonBorderShape(.capsule)
+                        .labelStyle(.titleOnly)
+                        .tint(Theme.sprint)
+                    }
+                }
+            case .thanks:
+                Label("Thanks! Your friend gets the Jungle habitat.", systemImage: "checkmark.seal.fill")
+                    .font(.rounded(14, .heavy))
+                    .foregroundStyle(Theme.ink)
+            case .hidden:
+                EmptyView()
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, state == .hidden ? 0 : 10)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(state == .hidden ? .clear : Theme.card))
+        .padding(.horizontal, 28)
+    }
+
+    @MainActor private func use(_ code: String) async {
+        state = .working
+        _ = await Invites.redeem(code)
+        // Even if iCloud wasn't reachable, the code is kept and sent on a later open.
+        Haptics.success()
+        withAnimation { state = .thanks }
     }
 }

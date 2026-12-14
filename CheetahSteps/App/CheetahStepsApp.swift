@@ -113,4 +113,6 @@ enum Keys {
     static let friendJoined = "friendJoined"
     /// The friend's code you typed in, if any (only one per person).
     static let redeemedCode = "redeemedCode"
+    /// A pasted code that couldn't reach iCloud yet; tried again on later opens.
+    static let pendingInvite = "pendingInvite"
 }

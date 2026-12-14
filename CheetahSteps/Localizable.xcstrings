@@ -3048,42 +3048,42 @@
         }
       }
     },
-    "Come walk with me and Pip the cheetah in Cheetah Steps! After you install it, open Settings › Enter invite code and type %@.": {
+    "Come walk with me and Pip the cheetah in Cheetah Steps! Here's my invite:": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Komm mit mir und Pip dem Geparden in Cheetah Steps gehen! Öffne nach der Installation Einstellungen › Einladungscode eingeben und tippe %@."
+            "value": "Komm mit mir und Pip dem Geparden in Cheetah Steps gehen! Hier ist meine Einladung:"
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "¡Ven a caminar conmigo y con Pip el guepardo en Cheetah Steps! Cuando la instales, abre Ajustes › Introducir código de invitación y escribe %@."
+            "value": "¡Ven a caminar conmigo y con Pip el guepardo en Cheetah Steps! Aquí está mi invitación:"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Viens marcher avec moi et Pip le guépard dans Cheetah Steps ! Une fois installée, ouvre Réglages › Saisir un code d'invitation et tape %@."
+            "value": "Viens marcher avec moi et Pip le guépard dans Cheetah Steps ! Voici mon invitation :"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cheetah Stepsでチーターのピップといっしょに歩こう！インストールしたら、設定 › 招待コードを入力 で %@ と入力してね。"
+            "value": "Cheetah Stepsでチーターのピップといっしょに歩こう！招待リンクはこちら："
           }
         },
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Venha caminhar comigo e com o Pip, o guepardo, no Cheetah Steps! Depois de instalar, abra Ajustes › Inserir código de convite e digite %@."
+            "value": "Venha caminhar comigo e com o Pip, o guepardo, no Cheetah Steps! Aqui está meu convite:"
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "来 Cheetah Steps 和我还有猎豹 Pip 一起走路吧！安装后打开 设置 › 输入邀请码，输入 %@。"
+            "value": "来 Cheetah Steps 和我还有猎豹 Pip 一起走路吧！这是我的邀请："
           }
         }
       }
@@ -5688,6 +5688,46 @@
         }
       }
     },
+    "Invited by a friend?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von einem Freund eingeladen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Te invitó un amigo?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invité par un ami ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちに招待された？"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convidado por um amigo?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "是朋友邀请你的吗？"
+          }
+        }
+      }
+    },
     "Jungle": {
       "localizations": {
         "de": {
@@ -7364,6 +7404,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "高级版"
+          }
+        }
+      }
+    },
+    "Paste or type the code from your friend's invite. It unlocks the Jungle habitat for them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge den Code aus der Einladung deines Freundes ein oder tippe ihn. Er schaltet für ihn den Dschungel frei."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega o escribe el código de la invitación de tu amigo. Desbloquea el hábitat Selva para él."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colle ou tape le code de l'invitation de ton ami. Il débloque l'habitat Jungle pour lui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちの招待コードを貼り付けるか入力してね。友だちのジャングルがひらきます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole ou digite o código do convite do seu amigo. Ele desbloqueia o habitat Selva para ele."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴或输入朋友邀请中的邀请码，可为对方解锁丛林栖息地。"
           }
         }
       }
@@ -10448,6 +10528,46 @@
         }
       }
     },
+    "Thanks! Your friend gets the Jungle habitat.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke! Dein Freund bekommt den Dschungel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gracias! Tu amigo recibe el hábitat Selva."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci ! Ton ami reçoit l'habitat Jungle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ありがとう！友だちにジャングルが届きます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigado! Seu amigo ganha o habitat Selva."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢！你的朋友将获得丛林栖息地。"
+          }
+        }
+      }
+    },
     "That's your own code. Send it to a friend instead!": {
       "localizations": {
         "de": {
@@ -10884,46 +11004,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "涡轮星期二！"
-          }
-        }
-      }
-    },
-    "Type the code your friend sent you. It unlocks the Jungle habitat for them.": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gib den Code ein, den dein Freund dir geschickt hat. Er schaltet für ihn den Dschungel frei."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Escribe el código que te envió tu amigo. Desbloquea el hábitat Selva para él."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tape le code que ton ami t'a envoyé. Il débloque l'habitat Jungle pour lui."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "友だちから届いたコードを入力してね。友だちのジャングルがひらきます。"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Digite o código que seu amigo enviou. Ele desbloqueia o habitat Selva para ele."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "输入朋友发给你的邀请码，可为对方解锁丛林栖息地。"
           }
         }
       }

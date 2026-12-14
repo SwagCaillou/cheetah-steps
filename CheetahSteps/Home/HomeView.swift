@@ -381,6 +381,7 @@ struct HomeView: View {
 
     /// Jungle: looks in iCloud for a friend who joined with your invite code.
     private func checkFriendInvite() async {
+        await Invites.retryPending()
         guard !friendJoined else { return }
         if await Invites.friendHasJoined() { friendJoined = true }
     }
