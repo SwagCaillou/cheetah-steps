@@ -20,7 +20,7 @@ struct TipCard: View {
                     if isLocked { LockBadge(size: 28).padding(9) }
                 }
                 .clipped()
-            Text(tip.title)
+            Text(tip.shownTitle)
                 .font(.rounded(14, .heavy))
                 .foregroundStyle(Theme.ink)
                 .lineLimit(2, reservesSpace: true)
@@ -232,11 +232,11 @@ struct TipDetailView: View {
                     .padding(.vertical, 6)
                     .background(Capsule().fill(tip.category.tint))
 
-                Text(tip.title)
+                Text(tip.shownTitle)
                     .font(.rounded(26, .heavy))
                     .foregroundStyle(Theme.ink)
 
-                Text(tip.body)
+                Text(tip.shownBody)
                     .font(.rounded(17, .medium))
                     .foregroundStyle(Theme.ink.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)

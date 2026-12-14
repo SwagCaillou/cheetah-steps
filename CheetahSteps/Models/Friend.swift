@@ -15,15 +15,15 @@ enum Friend: String, CaseIterable, Identifiable {
 
     var fullName: String {
         switch self {
-        case .pip: "Pip the Cheetah"
-        case .terry: "Terry the Turtle"
+        case .pip: String(localized: "Pip the Cheetah")
+        case .terry: String(localized: "Terry the Turtle")
         }
     }
 
     var unlockHint: String {
         switch self {
         case .pip: ""
-        case .terry: "Reach your daily goal once to unlock"
+        case .terry: String(localized: "Reach your daily goal once to unlock")
         }
     }
 

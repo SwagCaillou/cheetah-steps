@@ -99,6 +99,8 @@ enum Keys {
     static let isPremium = "isPremium"
     /// Beta-only test switch: "" = real purchases, "free" or "premium" = pretend. Remove before release.
     static let premiumOverride = "premiumOverride"
+    /// Language picked in Settings › Language ("" or missing = follow the iPhone).
+    static let appLanguage = "appLanguage"
     static let ageGroup = "ageGroup"
     static let activityLevel = "activityLevel"
     static let mainFocus = "mainFocus"

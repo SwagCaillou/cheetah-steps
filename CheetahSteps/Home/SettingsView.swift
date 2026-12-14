@@ -23,6 +23,7 @@ struct SettingsView: View {
     @State private var showWatch = false
     @State private var showPrivacy = false
     @State private var showManage = false
+    @State private var showLanguage = false
     @State private var restoreNote: String?
 
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -57,7 +58,7 @@ struct SettingsView: View {
                     remindersCard
 
                     group {
-                        menuRow(icon: "ruler.fill", tint: ActivityKind.running.color, title: "Distance units") {
+                        menuRow(icon: "ruler.fill", tint: ActivityKind.running.color, title: String(localized: "Distance units")) {
                             Menu {
                                 Picker("Units", selection: $unitRaw) {
                                     ForEach(DistanceUnit.allCases) { Text($0.title).tag($0.rawValue) }
@@ -67,8 +68,8 @@ struct SettingsView: View {
                             }
                         }
                         divider
-                        menuRow(icon: "speaker.wave.2.fill", tint: ActivityKind.dancing.color, title: "Sounds",
-                                subtitle: "Ta-da when you add an activity") {
+                        menuRow(icon: "speaker.wave.2.fill", tint: ActivityKind.dancing.color, title: String(localized: "Sounds"),
+                                subtitle: String(localized: "Ta-da when you add an activity")) {
                             Toggle("", isOn: $soundsOn).labelsHidden().tint(Theme.sprint)
                         }
                         divider
@@ -76,15 +77,22 @@ struct SettingsView: View {
                             if !health.isConnected { Task { await health.requestAuthorization() } }
                         } label: {
                             menuRow(icon: "heart.fill", tint: Color(red: 0.98, green: 0.62, blue: 0.66), title: "Apple Health",
-                                    subtitle: health.isConnected ? "Steps sync automatically" : nil) {
-                                trailingText(health.isConnected ? "Connected" : "Connect", chevron: !health.isConnected)
+                                    subtitle: health.isConnected ? String(localized: "Steps sync automatically") : nil) {
+                                trailingText(health.isConnected ? String(localized: "Connected") : String(localized: "Connect"), chevron: !health.isConnected)
                             }
                         }
                         .buttonStyle(.plain)
                         divider
                         Button { showWatch = true } label: {
-                            menuRow(icon: "applewatch", tint: Theme.lilac, title: "Apple Watch") {
+                            menuRow(icon: "applewatch", tint: Theme.lilac, title: String(localized: "Apple Watch")) {
                                 trailingText("", chevron: true)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        divider
+                        Button { showLanguage = true } label: {
+                            menuRow(icon: "globe", tint: Color(red: 0.62, green: 0.82, blue: 0.95), title: String(localized: "Language")) {
+                                trailingText(AppLanguage.shownName, chevron: true)
                             }
                         }
                         .buttonStyle(.plain)
@@ -92,7 +100,7 @@ struct SettingsView: View {
 
                     group {
                         Button { Task { await restore() } } label: {
-                            menuRow(icon: "arrow.clockwise", tint: ActivityKind.cycling.color, title: "Restore purchases",
+                            menuRow(icon: "arrow.clockwise", tint: ActivityKind.cycling.color, title: String(localized: "Restore purchases"),
                                     subtitle: restoreNote) {
                                 trailingText("", chevron: true)
                             }
@@ -101,7 +109,7 @@ struct SettingsView: View {
                         if store.hasActiveSubscription {
                             divider
                             Button { showManage = true } label: {
-                                menuRow(icon: "creditcard.fill", tint: ActivityKind.swimming.color, title: "Manage subscription") {
+                                menuRow(icon: "creditcard.fill", tint: ActivityKind.swimming.color, title: String(localized: "Manage subscription")) {
                                     trailingText("", chevron: true)
                                 }
                             }
@@ -109,14 +117,14 @@ struct SettingsView: View {
                         }
                         divider
                         Button { showPrivacy = true } label: {
-                            menuRow(icon: "hand.raised.fill", tint: ActivityKind.swimming.color, title: "Privacy") {
+                            menuRow(icon: "hand.raised.fill", tint: ActivityKind.swimming.color, title: String(localized: "Privacy")) {
                                 trailingText("", chevron: true)
                             }
                         }
                         .buttonStyle(.plain)
                         divider
                         Link(destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!) {
-                            menuRow(icon: "doc.text.fill", tint: Theme.gold, title: "Terms of use") {
+                            menuRow(icon: "doc.text.fill", tint: Theme.gold, title: String(localized: "Terms of use")) {
                                 trailingText("", chevron: true)
                             }
                         }
@@ -128,7 +136,7 @@ struct SettingsView: View {
                             dismiss()
                             hasOnboarded = false
                         } label: {
-                            menuRow(icon: "pawprint.fill", tint: Theme.goldDeep, title: "Replay onboarding") {
+                            menuRow(icon: "pawprint.fill", tint: Theme.goldDeep, title: String(localized: "Replay onboarding")) {
                                 trailingText("", chevron: true)
                             }
                         }
@@ -160,6 +168,7 @@ struct SettingsView: View {
                 .presentationCornerRadius(34)
         }
         .sheet(isPresented: $showPrivacy) { PrivacyNoteView() }
+        .fullScreenCover(isPresented: $showLanguage) { LanguageView() }
         .manageSubscriptionsSheet(isPresented: $showManage)
     }
 
@@ -171,11 +180,11 @@ struct SettingsView: View {
         } label: {
             HStack(alignment: .center, spacing: 10) {
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(isPremium ? "You're Premium!" : "Unlock everything")
+                    Text(isPremium ? String(localized: "You're Premium!") : String(localized: "Unlock everything"))
                         .font(.rounded(22, .heavy))
                         .foregroundStyle(.white)
-                    Text(isPremium ? "Thanks for helping Pip grow. Every friend, habitat and tip is yours."
-                                   : "Every activity, friend, habitat and tip.")
+                    Text(isPremium ? String(localized: "Thanks for helping Pip grow. Every friend, habitat and tip is yours.")
+                                   : String(localized: "Every activity, friend, habitat and tip."))
                         .font(.rounded(13, .bold))
                         .foregroundStyle(.white.opacity(0.9))
                         .fixedSize(horizontal: false, vertical: true)
@@ -356,8 +365,8 @@ struct SettingsView: View {
     }
 
     private func restore() async {
-        restoreNote = "Checking..."
-        restoreNote = await store.restore() ? "Premium restored" : "No purchase found"
+        restoreNote = String(localized: "Checking...")
+        restoreNote = await store.restore() ? String(localized: "Premium restored") : String(localized: "No purchase found")
     }
 }
 

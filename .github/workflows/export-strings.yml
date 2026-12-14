@@ -1,0 +1,42 @@
+# Collects every bit of app text (English) the way Xcode sees it, so translations can be written.
+# Run by hand. The result is pushed to the "l10n-export" branch.
+name: Export strings
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - ".github/workflows/export-strings.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+      - name: Export
+        run: |
+          set -o pipefail
+          xcodebuild -exportLocalizations -project CheetahSteps.xcodeproj \
+            -localizationPath "$RUNNER_TEMP/out" -exportLanguage en \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tail -40
+          find "$RUNNER_TEMP/out" -maxdepth 4 | head -50
+      - name: Publish
+        run: |
+          SRC_SHA=$(git rev-parse --short HEAD)
+          cd "$RUNNER_TEMP/out"
+          git init -q -b l10n-export
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Strings for $SRC_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" l10n-export

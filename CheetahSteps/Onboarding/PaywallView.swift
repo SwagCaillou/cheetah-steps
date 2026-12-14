@@ -142,25 +142,25 @@ struct PaywallView: View {
 
     private var lifetimeCard: some View {
         planCard(.lifetime,
-                 title: "Lifetime, pay once",
+                 title: String(localized: "Lifetime, pay once"),
                  detail: AnyView(
                     HStack(spacing: 5) {
                         Text(store.lifetimeAnchor).strikethrough().foregroundStyle(Theme.ink.opacity(0.35))
                         Text("\(store.lifetimePrice) · no subscription")
                     }),
-                 bullets: ["One payment, yours forever", "Every future friend and habitat"],
-                 sticker: "60% OFF")
+                 bullets: [String(localized: "One payment, yours forever"), String(localized: "Every future friend and habitat")],
+                 sticker: String(localized: "60% OFF"))
     }
 
     private var trialCard: some View {
         planCard(.trial,
-                 title: store.trialEligible ? "$0.00 due now" : "Monthly",
+                 title: store.trialEligible ? String(localized: "$0.00 due now") : String(localized: "Monthly"),
                  detail: AnyView(Text(store.trialEligible
-                                      ? "\(store.trialLength) free, then \(store.monthlyPrice)/month"
-                                      : "\(store.monthlyPrice) a month")),
+                                      ? String(localized: "\(store.trialLength) free, then \(store.monthlyPrice)/month")
+                                      : String(localized: "\(store.monthlyPrice) a month"))),
                  bullets: store.trialEligible
-                    ? ["No payment until your trial ends", "We'll remind you before it ends", "Cancel any time"]
-                    : ["Renews every month", "Cancel any time"],
+                    ? [String(localized: "No payment until your trial ends"), String(localized: "We'll remind you before it ends"), String(localized: "Cancel any time")]
+                    : [String(localized: "Renews every month"), String(localized: "Cancel any time")],
                  sticker: nil)
     }
 
@@ -235,21 +235,21 @@ struct PaywallView: View {
 
     private var buttonTitle: String {
         switch plan {
-        case .lifetime: return "Unlock for \(store.lifetimePrice)"
+        case .lifetime: return String(localized: "Unlock for \(store.lifetimePrice)")
         case .trial:
-            guard store.trialEligible else { return "Subscribe for \(store.monthlyPrice)/month" }
-            return store.trialLength == "7 days" ? "Start my free week" : "Start my free trial"
+            guard store.trialEligible else { return String(localized: "Subscribe for \(store.monthlyPrice)/month") }
+            return store.trialDays == 7 ? String(localized: "Start my free week") : String(localized: "Start my free trial")
         }
     }
 
     private var smallPrint: String {
         switch plan {
         case .lifetime:
-            return "One-time payment. No subscription."
+            return String(localized: "One-time payment. No subscription.")
         case .trial:
             return store.trialEligible
-                ? "Free for \(store.trialLength), then \(store.monthlyPrice)/month. Renews automatically until you cancel in Settings."
-                : "\(store.monthlyPrice)/month. Renews automatically until you cancel in Settings."
+                ? String(localized: "Free for \(store.trialLength), then \(store.monthlyPrice)/month. Renews automatically until you cancel in Settings.")
+                : String(localized: "\(store.monthlyPrice)/month. Renews automatically until you cancel in Settings.")
         }
     }
 
@@ -309,10 +309,10 @@ struct PaywallView: View {
         case .cancelled:
             break
         case .pending:
-            alert = AlertInfo(title: "Waiting for approval",
-                              message: "Your purchase needs approval. Premium unlocks as soon as it's approved.")
+            alert = AlertInfo(title: String(localized: "Waiting for approval"),
+                              message: String(localized: "Your purchase needs approval. Premium unlocks as soon as it's approved."))
         case .failed(let message):
-            alert = AlertInfo(title: "Couldn't complete the purchase", message: message)
+            alert = AlertInfo(title: String(localized: "Couldn't complete the purchase"), message: message)
         }
     }
 
@@ -323,8 +323,8 @@ struct PaywallView: View {
             Haptics.success()
             onUnlocked()
         } else {
-            alert = AlertInfo(title: "Nothing to restore",
-                              message: "We couldn't find a Premium purchase for this Apple Account.")
+            alert = AlertInfo(title: String(localized: "Nothing to restore"),
+                              message: String(localized: "We couldn't find a Premium purchase for this Apple Account."))
         }
     }
 }
@@ -338,11 +338,11 @@ struct PremiumSlide {
     let caption: String
 
     static let all: [PremiumSlide] = [
-        PremiumSlide(art: .activities, caption: "5 activities fill Pip with color"),
-        PremiumSlide(art: .tip, caption: "55+ healthy tips"),
-        PremiumSlide(art: .habitat, caption: "6 habitats to explore"),
-        PremiumSlide(art: .challenges, caption: "Healthy challenges, coming soon"),
-        PremiumSlide(art: .watch, caption: "Pip on your Apple Watch"),
+        PremiumSlide(art: .activities, caption: String(localized: "5 activities fill Pip with color")),
+        PremiumSlide(art: .tip, caption: String(localized: "55+ healthy tips")),
+        PremiumSlide(art: .habitat, caption: String(localized: "6 habitats to explore")),
+        PremiumSlide(art: .challenges, caption: String(localized: "Healthy challenges, coming soon")),
+        PremiumSlide(art: .watch, caption: String(localized: "Pip on your Apple Watch")),
     ]
 }
 
@@ -429,24 +429,24 @@ struct PremiumFeatureList: View {
     }
 
     static let features: [Feature] = [
-        Feature(icon: "🏃", tint: Color(red: 1, green: 0.94, blue: 0.79), title: "5 activities to track",
-                detail: "Walk, run, cycle, swim and dance, each in its own color inside Pip"),
-        Feature(icon: "🐢", tint: Color(red: 0.9, green: 0.96, blue: 0.88), title: "New animal friends",
-                detail: "Terry the turtle joins first, with more friends on the way"),
-        Feature(icon: "🏝️", tint: Color(red: 0.87, green: 0.94, blue: 0.96), title: "6 habitats to explore",
-                detail: "From a quiet pond to a starry night sky"),
-        Feature(icon: "🏆", tint: Color(red: 0.98, green: 0.89, blue: 0.93), title: "Healthy challenges",
-                detail: "Fun multi-day goals, coming soon"),
-        Feature(icon: "💡", tint: Color(red: 1, green: 0.94, blue: 0.79), title: "55+ healthy tips",
-                detail: "Three fresh tips every day, backed by real studies"),
-        Feature(icon: "⌚️", tint: Color(red: 0.91, green: 0.9, blue: 0.98), title: "Apple Watch app",
-                detail: "Add activities from your wrist, plus a Pip face badge"),
-        Feature(icon: "📅", tint: Color(red: 0.99, green: 0.9, blue: 0.84), title: "Edit your history",
-                detail: "Add a walk you forgot or fix an earlier day"),
-        Feature(icon: "🖼️", tint: Color(red: 0.87, green: 0.94, blue: 0.96), title: "Shareable recap card",
-                detail: "Your day as a picture, set in your favorite habitat"),
-        Feature(icon: "✨", tint: Color(red: 0.9, green: 0.96, blue: 0.88), title: "Every new feature",
-                detail: "Everything we add next is included"),
+        Feature(icon: "🏃", tint: Color(red: 1, green: 0.94, blue: 0.79), title: String(localized: "5 activities to track"),
+                detail: String(localized: "Walk, run, cycle, swim and dance, each in its own color inside Pip")),
+        Feature(icon: "🐢", tint: Color(red: 0.9, green: 0.96, blue: 0.88), title: String(localized: "New animal friends"),
+                detail: String(localized: "Terry the turtle joins first, with more friends on the way")),
+        Feature(icon: "🏝️", tint: Color(red: 0.87, green: 0.94, blue: 0.96), title: String(localized: "6 habitats to explore"),
+                detail: String(localized: "From a quiet pond to a starry night sky")),
+        Feature(icon: "🏆", tint: Color(red: 0.98, green: 0.89, blue: 0.93), title: String(localized: "Healthy challenges"),
+                detail: String(localized: "Fun multi-day goals, coming soon")),
+        Feature(icon: "💡", tint: Color(red: 1, green: 0.94, blue: 0.79), title: String(localized: "55+ healthy tips"),
+                detail: String(localized: "Three fresh tips every day, backed by real studies")),
+        Feature(icon: "⌚️", tint: Color(red: 0.91, green: 0.9, blue: 0.98), title: String(localized: "Apple Watch app"),
+                detail: String(localized: "Add activities from your wrist, plus a Pip face badge")),
+        Feature(icon: "📅", tint: Color(red: 0.99, green: 0.9, blue: 0.84), title: String(localized: "Edit your history"),
+                detail: String(localized: "Add a walk you forgot or fix an earlier day")),
+        Feature(icon: "🖼️", tint: Color(red: 0.87, green: 0.94, blue: 0.96), title: String(localized: "Shareable recap card"),
+                detail: String(localized: "Your day as a picture, set in your favorite habitat")),
+        Feature(icon: "✨", tint: Color(red: 0.9, green: 0.96, blue: 0.88), title: String(localized: "Every new feature"),
+                detail: String(localized: "Everything we add next is included")),
     ]
 
     var body: some View {

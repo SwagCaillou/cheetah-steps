@@ -4,9 +4,9 @@ import UserNotifications
 enum ReminderScheduler {
     /// GUESS: three gentle nudges a day. Smart "you've been still" reminders can come later.
     private static let slots: [(hour: Int, body: String)] = [
-        (11, "Pip is stretching. Fancy a quick walk before lunch? 🐾"),
-        (15, "Afternoon slump? A 10 minute stroll gets Pip's tail wagging."),
-        (19, "Pip is almost full! A few more steps before bed?"),
+        (11, String(localized: "Pip is stretching. Fancy a quick walk before lunch? 🐾")),
+        (15, String(localized: "Afternoon slump? A 10 minute stroll gets Pip's tail wagging.")),
+        (19, String(localized: "Pip is almost full! A few more steps before bed?")),
     ]
 
     static func requestAndSchedule() async -> Bool {
@@ -53,8 +53,8 @@ enum ReminderScheduler {
         let granted = (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
         guard granted, trialDays >= 2 else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Your free trial ends tomorrow"
-        content.body = "Pip hopes you're enjoying Premium! If you'd rather not continue, cancel in Settings › Apple Account › Subscriptions."
+        content.title = String(localized: "Your free trial ends tomorrow")
+        content.body = String(localized: "Pip hopes you're enjoying Premium! If you'd rather not continue, cancel in Settings › Apple Account › Subscriptions.")
         content.sound = .default
         let seconds = TimeInterval(trialDays - 1) * 24 * 60 * 60
         let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)

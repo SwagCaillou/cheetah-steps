@@ -65,9 +65,9 @@ struct AddActivityView: View {
     }
     private var unitLabel: String {
         switch kind.measure {
-        case .steps: return "steps"
+        case .steps: return String(localized: "steps")
         case .distance: return unit.short
-        case .minutes: return "min"
+        case .minutes: return String(localized: "min")
         }
     }
     /// Whether a drag value deserves a little haptic tick.
@@ -124,8 +124,8 @@ struct AddActivityView: View {
 
             if overLimit {
                 Text(remainingToday == 0
-                     ? "You've reached today's limit of \(StepMath.dailyManualCap.formatted()) added steps"
-                     : "You can add up to \(remainingToday.formatted()) more steps today")
+                     ? String(localized: "You've reached today's limit of \(StepMath.dailyManualCap.formatted()) added steps")
+                     : String(localized: "You can add up to \(remainingToday.formatted()) more steps today"))
                     .font(.rounded(13, .bold))
                     .foregroundStyle(Color(red: 0.85, green: 0.3, blue: 0.25))
                     .multilineTextAlignment(.center)
@@ -266,8 +266,8 @@ struct AddActivityView: View {
     private func presetLabel(_ value: Double) -> String {
         switch kind.measure {
         case .steps: return Int(value).formatted()
-        case .distance: return "\(value.formatted()) \(unit.short)"
-        case .minutes: return "\(Int(value)) min"
+        case .distance: return String(localized: "\(value.formatted()) \(unit.short)")
+        case .minutes: return String(localized: "\(Int(value)) min")
         }
     }
 
