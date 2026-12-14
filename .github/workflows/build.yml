@@ -1,8 +1,7 @@
-# Compile check on every push: builds for the iOS Simulator, no Apple account needed.
+# Compile check, run by hand from the Actions tab: builds for the iOS Simulator, no Apple account needed.
 name: Build
 
 on:
-  push:
   workflow_dispatch:
 
 jobs:
