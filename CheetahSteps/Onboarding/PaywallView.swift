@@ -367,9 +367,10 @@ struct PremiumSlideCard: View {
             ZStack {
                 Color(red: 1, green: 0.96, blue: 0.86)
                 PipFillView(segments: ActivityKind.allCases.map {
-                    FillSegment(id: $0.rawValue, color: $0.color, amount: 0.19)
+                    FillSegment(id: $0.rawValue, color: $0.color, amount: 0.17)
                 }, friend: .pip)
-                .padding(.vertical, 14)
+                .stickerOutline(Theme.outline.opacity(0.9), width: 2)
+                .frame(height: 164)
             }
         case .tip:
             Image("Tip_walk_after_meals")

@@ -6,10 +6,14 @@ struct CheetahStepsApp: App {
     @State private var health = HealthKitManager()
     @State private var motion = MotionManager()
     @State private var watchSync = WatchSync()
-    @State private var premium = PremiumStore()
+    @State private var premium: PremiumStore
     @AppStorage(Keys.hasOnboarded) private var hasOnboarded = false
 
-    init() { Demo.prepare() }
+    init() {
+        // Screenshot settings must be in place before the store reads them.
+        Demo.prepare()
+        _premium = State(initialValue: PremiumStore())
+    }
 
     var body: some Scene {
         WindowGroup {
