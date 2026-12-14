@@ -24,6 +24,7 @@ struct SettingsView: View {
     @State private var showPrivacy = false
     @State private var showManage = false
     @State private var showLanguage = false
+    @State private var showUnits = false
     @State private var restoreNote: String?
 
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -58,15 +59,12 @@ struct SettingsView: View {
                     remindersCard
 
                     group {
-                        menuRow(icon: "ruler.fill", tint: ActivityKind.running.color, title: String(localized: "Distance units")) {
-                            Menu {
-                                Picker("Units", selection: $unitRaw) {
-                                    ForEach(DistanceUnit.allCases) { Text($0.title).tag($0.rawValue) }
-                                }
-                            } label: {
+                        Button { showUnits = true } label: {
+                            menuRow(icon: "ruler.fill", tint: ActivityKind.running.color, title: String(localized: "Distance units")) {
                                 trailingText(unit.short)
                             }
                         }
+                        .buttonStyle(.plain)
                         divider
                         menuRow(icon: "speaker.wave.2.fill", tint: ActivityKind.dancing.color, title: String(localized: "Sounds"),
                                 subtitle: String(localized: "Ta-da when you add an activity")) {
@@ -168,6 +166,12 @@ struct SettingsView: View {
                 .presentationCornerRadius(34)
         }
         .sheet(isPresented: $showPrivacy) { PrivacyNoteView() }
+        .sheet(isPresented: $showUnits) {
+            UnitSheet(current: unit) { picked in
+                unitRaw = picked.rawValue
+                showUnits = false
+            }
+        }
         .fullScreenCover(isPresented: $showLanguage) { LanguageView() }
         .manageSubscriptionsSheet(isPresented: $showManage)
     }
