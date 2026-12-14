@@ -12,8 +12,10 @@ struct FriendsView: View {
     @AppStorage(Keys.terrySeen) private var terrySeen = false
     @AppStorage(Keys.selectedHabitat) private var habitatRaw = ""
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
+    @AppStorage(Keys.isPremium) private var isPremium = false
 
     @State private var tab: Tab = .friends
+    @State private var showPaywall = false
     @State private var confirmFriend: Friend?
     @Namespace private var tabNS
 
@@ -89,6 +91,7 @@ struct FriendsView: View {
                 if value.translation.width > 80, abs(value.translation.height) < 60 { onClose() }
             }
         )
+        .paywallCover(isPresented: $showPaywall)
         .sheet(item: $confirmFriend) { friend in
             FriendConfirmView(friend: friend) { yes in
                 if yes {
@@ -139,9 +142,13 @@ struct FriendsView: View {
     // MARK: Friends
 
     private func card(_ friend: Friend) -> some View {
-        let unlocked = isUnlocked(friend)
+        let earned = isUnlocked(friend)
+        // Pip is free. Other friends are earned by playing, then need Premium to use.
+        let needsPremium = earned && friend != .pip && !isPremium
+        let unlocked = earned && !needsPremium
         let selected = unlocked && selectedRaw == friend.rawValue
         return Button {
+            if needsPremium { Haptics.soft(); showPaywall = true; return }
             guard unlocked else { Haptics.soft(); return }
             guard !selected else { Haptics.soft(); return }
             Haptics.tap()
@@ -149,7 +156,7 @@ struct FriendsView: View {
         } label: {
             VStack(spacing: 6) {
                 ZStack {
-                    if unlocked {
+                    if earned {
                         Image(friend.sittingAsset)
                             .resizable()
                             .scaledToFit()
@@ -166,8 +173,8 @@ struct FriendsView: View {
 
                 Text(friend.name)
                     .font(.rounded(19, .black))
-                    .foregroundStyle(unlocked ? Theme.ink : Theme.ink.opacity(0.35))
-                Text(unlocked ? (selected ? "With you now" : friend.fullName) : friend.unlockHint)
+                    .foregroundStyle(earned ? Theme.ink : Theme.ink.opacity(0.35))
+                Text(needsPremium ? "Earned · Premium" : unlocked ? (selected ? "With you now" : friend.fullName) : friend.unlockHint)
                     .font(.rounded(12, .bold))
                     .foregroundStyle(selected ? Theme.sprint : Theme.ink.opacity(unlocked ? 0.5 : 0.35))
                     .multilineTextAlignment(.center)
@@ -185,7 +192,9 @@ struct FriendsView: View {
                     .stroke(Theme.sprint, lineWidth: selected ? 3 : 0)
             )
             .overlay(alignment: .topTrailing) {
-                if !unlocked {
+                if needsPremium {
+                    LockBadge(size: 26).padding(10)
+                } else if !unlocked {
                     Image(systemName: "lock.fill")
                         .font(.system(size: 15, weight: .bold))
                         .foregroundStyle(Theme.ink.opacity(0.3))
@@ -233,10 +242,14 @@ struct FriendsView: View {
     // MARK: Habitats
 
     private func habitatCard(_ habitat: Habitat) -> some View {
-        let unlocked = unlockedHabitats.contains(habitat.rawValue)
+        let earned = unlockedHabitats.contains(habitat.rawValue)
+        // Habitats are earned with milestones, then need Premium to use.
+        let needsPremium = earned && !isPremium
+        let unlocked = earned && !needsPremium
         let selected = unlocked && habitatRaw == habitat.rawValue
         let progress = min(Double(habitat.current(stats)) / Double(max(habitat.target, 1)), 1)
         return Button {
+            if needsPremium { Haptics.soft(); showPaywall = true; return }
             guard unlocked else { Haptics.soft(); return }
             Haptics.tap()
             // Tapping the chosen habitat again goes back to the plain background.
@@ -251,16 +264,18 @@ struct FriendsView: View {
                         // The picture is taller than the card, so it must not take part in touches:
                         // its overflow used to sit on top of the tab buttons above.
                         HabitatScene(habitat: habitat, animated: false, focusY: 0.62)
-                            .saturation(unlocked ? 1 : 0)
+                            .saturation(earned ? 1 : 0)
                             .allowsHitTesting(false)
                     }
                     .overlay {
-                        if !unlocked { Color(red: 0.9, green: 0.9, blue: 0.91).opacity(0.85) }
+                        if !earned { Color(red: 0.9, green: 0.9, blue: 0.91).opacity(0.85) }
                     }
                     .clipShape(Rectangle())
                     .contentShape(Rectangle())
                     .overlay(alignment: .topTrailing) {
-                        if !unlocked {
+                        if needsPremium {
+                            LockBadge(size: 26).padding(10)
+                        } else if !unlocked {
                             Image(systemName: "lock.fill")
                                 .font(.system(size: 15, weight: .bold))
                                 .foregroundStyle(Theme.ink.opacity(0.35))
@@ -276,8 +291,12 @@ struct FriendsView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(habitat.name)
                         .font(.rounded(17, .black))
-                        .foregroundStyle(unlocked ? Theme.ink : Theme.ink.opacity(0.4))
-                    if unlocked {
+                        .foregroundStyle(earned ? Theme.ink : Theme.ink.opacity(0.4))
+                    if needsPremium {
+                        Text("Earned · Premium")
+                            .font(.rounded(12, .bold))
+                            .foregroundStyle(Theme.sprint)
+                    } else if unlocked {
                         Text(selected ? "Tap again to remove" : "Unlocked")
                             .font(.rounded(12, .bold))
                             .foregroundStyle(selected ? Theme.sprint : Theme.ink.opacity(0.5))
@@ -366,6 +385,8 @@ struct HabitatUnlockView: View {
     var onChoose: (Bool) -> Void
 
     @State private var appeared = false
+    @State private var showPaywall = false
+    @AppStorage(Keys.isPremium) private var isPremium = false
 
     var body: some View {
         ZStack {
@@ -397,8 +418,11 @@ struct HabitatUnlockView: View {
                 Spacer()
 
                 VStack(spacing: 12) {
-                    Button { onChoose(true) } label: {
-                        Text("Use \(habitat.name)").frame(maxWidth: .infinity)
+                    Button {
+                        // Free members still get the celebration; using the habitat opens the paywall.
+                        if isPremium { onChoose(true) } else { showPaywall = true }
+                    } label: {
+                        PremiumButtonLabel(title: "Use \(habitat.name)", showBadge: !isPremium)
                     }
                     .buttonStyle(PillButtonStyle(color: Theme.sprint))
                     Button { onChoose(false) } label: {
@@ -414,6 +438,7 @@ struct HabitatUnlockView: View {
                 .padding(.bottom, 24)
             }
         }
+        .paywallCover(isPresented: $showPaywall) { onChoose(true) }
         .onAppear {
             SoundPlayer.shared.playBoop()
             Haptics.success()
@@ -430,6 +455,8 @@ struct FriendUnlockView: View {
 
     @State private var appeared = false
     @State private var hop = false
+    @State private var showPaywall = false
+    @AppStorage(Keys.isPremium) private var isPremium = false
 
     var body: some View {
         ZStack {
@@ -465,8 +492,11 @@ struct FriendUnlockView: View {
                 Spacer()
 
                 VStack(spacing: 12) {
-                    Button { onChoose(true) } label: {
-                        Text("Meet \(friend.name)").frame(maxWidth: .infinity)
+                    Button {
+                        // Free members still get the celebration; meeting the friend opens the paywall.
+                        if isPremium { onChoose(true) } else { showPaywall = true }
+                    } label: {
+                        PremiumButtonLabel(title: "Meet \(friend.name)", showBadge: !isPremium)
                     }
                     .buttonStyle(PillButtonStyle(color: Theme.sprint))
                     Button("Maybe later") { onChoose(false) }
@@ -477,11 +507,33 @@ struct FriendUnlockView: View {
                 .padding(.bottom, 24)
             }
         }
+        .paywallCover(isPresented: $showPaywall) { onChoose(true) }
         .onAppear {
             SoundPlayer.shared.playBoop()
             Haptics.success()
             withAnimation(.spring(response: 0.6, dampingFraction: 0.55)) { appeared = true }
             withAnimation(.easeInOut(duration: 0.7).repeatForever(autoreverses: true).delay(0.5)) { hop = true }
         }
+    }
+}
+
+/// Button text with a small orange PREMIUM tag for free members.
+struct PremiumButtonLabel: View {
+    var title: String
+    var showBadge: Bool
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Text(title)
+            if showBadge {
+                Text("PREMIUM")
+                    .font(.rounded(11, .black))
+                    .foregroundStyle(Theme.sprint)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(Capsule().fill(.white))
+            }
+        }
+        .frame(maxWidth: .infinity)
     }
 }

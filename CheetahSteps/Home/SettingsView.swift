@@ -1,81 +1,460 @@
 import SwiftUI
+import StoreKit
 
+/// Settings menu: big cards at the top (Premium, daily goal, reminders), then rows with little
+/// colored icons. Opens full screen from the menu button on the home screen.
 struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(HealthKitManager.self) private var health
+    @Environment(PremiumStore.self) private var store
     @AppStorage(Keys.dailyGoal) private var goal = GoalCalculator.commonGoal
     @AppStorage(Keys.distanceUnit) private var unitRaw = DistanceUnit.miles.rawValue
     @AppStorage(Keys.remindersOn) private var remindersOn = false
     @AppStorage(Keys.soundsOn) private var soundsOn = true
     @AppStorage(Keys.hasOnboarded) private var hasOnboarded = true
+    @AppStorage(Keys.isPremium) private var isPremium = false
+    @AppStorage(Keys.premiumOverride) private var premiumOverride = ""
     @AppStorage(Keys.testStage) private var testStage = 0
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitats = ""
     @AppStorage(Keys.selectedHabitat) private var selectedHabitat = ""
 
+    @State private var showPaywall = false
+    @State private var showGoal = false
+    @State private var showWatch = false
+    @State private var showPrivacy = false
+    @State private var showManage = false
+    @State private var restoreNote: String?
+
+    private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
+
     var body: some View {
-        NavigationStack {
-            Form {
-                Section("Daily goal") {
-                    Stepper(value: $goal, in: 1000...40000, step: 500) {
-                        HStack {
-                            Image(systemName: "target").foregroundStyle(Theme.sprint)
-                            Text("\(goal.formatted()) steps").font(.rounded(16, .bold))
-                        }
-                    }
+        VStack(spacing: 0) {
+            HStack {
+                Button { dismiss() } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Theme.ink)
+                        .frame(width: 38, height: 38)
+                        .background(Circle().fill(Theme.card))
                 }
-                Section("Running distance") {
-                    Picker("Units", selection: $unitRaw) {
-                        ForEach(DistanceUnit.allCases) { Text($0.title).tag($0.rawValue) }
-                    }
-                }
-                Section("Apple Health") {
-                    if health.isConnected {
-                        Label("Connected · steps sync automatically", systemImage: "checkmark.circle.fill")
-                            .foregroundStyle(Theme.runGreen)
-                        Text("To change access, open the Health app › Sharing › Apps › Cheetah Steps.")
-                            .font(.footnote).foregroundStyle(.secondary)
-                    } else {
-                        Button("Connect Apple Health") { Task { await health.requestAuthorization() } }
-                    }
-                }
-                Section("Reminders") {
-                    Toggle("Nudges from Pip", isOn: Binding(
-                        get: { remindersOn },
-                        set: { on in
-                            if on { Task { remindersOn = await ReminderScheduler.requestAndSchedule() } }
-                            else { ReminderScheduler.cancel() }
-                        }))
-                }
-                Section("Sounds") {
-                    Toggle("Ta-da when adding activity", isOn: $soundsOn)
-                }
-                Section {
-                    Stepper(value: $testStage, in: 0...Habitat.allCases.count) {
-                        Text("Pretend habitats earned: \(testStage) of \(Habitat.allCases.count)")
-                            .font(.rounded(15, .bold))
-                    }
-                    Button("Lock all habitats again") {
-                        testStage = 0
-                        unlockedHabitats = ""
-                        selectedHabitat = ""
-                    }
-                } header: {
-                    Text("Testing (beta only)")
-                } footer: {
-                    Text("Raise the number to unlock habitats one by one. Close Settings to see each \"New habitat!\" screen.")
-                }
-                Section {
-                    Button("Replay onboarding") {
-                        dismiss()
-                        hasOnboarded = false
-                    }
-                }
+                .buttonStyle(SquishStyle())
+                .accessibilityLabel("Back")
+                Spacer()
+                Text("Settings")
+                    .font(.rounded(17, .heavy))
+                    .foregroundStyle(Theme.ink)
+                Spacer()
+                Color.clear.frame(width: 38, height: 38)
             }
-            .navigationTitle("Settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            .padding(.horizontal, 20)
+            .padding(.top, 8)
+            .padding(.bottom, 6)
+
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 14) {
+                    premiumCard
+                    goalCard
+                    remindersCard
+
+                    group {
+                        menuRow(icon: "ruler.fill", tint: ActivityKind.running.color, title: "Distance units") {
+                            Menu {
+                                Picker("Units", selection: $unitRaw) {
+                                    ForEach(DistanceUnit.allCases) { Text($0.title).tag($0.rawValue) }
+                                }
+                            } label: {
+                                trailingText(unit.short)
+                            }
+                        }
+                        divider
+                        menuRow(icon: "speaker.wave.2.fill", tint: ActivityKind.dancing.color, title: "Sounds",
+                                subtitle: "Ta-da when you add an activity") {
+                            Toggle("", isOn: $soundsOn).labelsHidden().tint(Theme.sprint)
+                        }
+                        divider
+                        Button {
+                            if !health.isConnected { Task { await health.requestAuthorization() } }
+                        } label: {
+                            menuRow(icon: "heart.fill", tint: Color(red: 0.98, green: 0.62, blue: 0.66), title: "Apple Health",
+                                    subtitle: health.isConnected ? "Steps sync automatically" : nil) {
+                                trailingText(health.isConnected ? "Connected" : "Connect", chevron: !health.isConnected)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        divider
+                        Button { showWatch = true } label: {
+                            menuRow(icon: "applewatch", tint: Theme.lilac, title: "Apple Watch") {
+                                trailingText("", chevron: true)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    group {
+                        Button { Task { await restore() } } label: {
+                            menuRow(icon: "arrow.clockwise", tint: ActivityKind.cycling.color, title: "Restore purchases",
+                                    subtitle: restoreNote) {
+                                trailingText("", chevron: true)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        if store.hasActiveSubscription {
+                            divider
+                            Button { showManage = true } label: {
+                                menuRow(icon: "creditcard.fill", tint: ActivityKind.swimming.color, title: "Manage subscription") {
+                                    trailingText("", chevron: true)
+                                }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                        divider
+                        Button { showPrivacy = true } label: {
+                            menuRow(icon: "hand.raised.fill", tint: ActivityKind.swimming.color, title: "Privacy") {
+                                trailingText("", chevron: true)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                        divider
+                        Link(destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!) {
+                            menuRow(icon: "doc.text.fill", tint: Theme.gold, title: "Terms of use") {
+                                trailingText("", chevron: true)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    group {
+                        Button {
+                            dismiss()
+                            hasOnboarded = false
+                        } label: {
+                            menuRow(icon: "pawprint.fill", tint: Theme.goldDeep, title: "Replay onboarding") {
+                                trailingText("", chevron: true)
+                            }
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    testingGroup
+
+                    Text("Cheetah Steps \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
+                        .font(.rounded(12, .bold))
+                        .foregroundStyle(Theme.ink.opacity(0.3))
+                        .padding(.top, 6)
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                .padding(.bottom, 40)
             }
         }
+        .background(Theme.background.ignoresSafeArea())
+        .paywallCover(isPresented: $showPaywall)
+        .sheet(isPresented: $showGoal) {
+            GoalEditView()
+                .presentationDetents([.height(430)])
+                .presentationCornerRadius(34)
+        }
+        .sheet(isPresented: $showWatch) {
+            WatchInfoView()
+                .presentationDetents([.medium])
+                .presentationCornerRadius(34)
+        }
+        .sheet(isPresented: $showPrivacy) { PrivacyNoteView() }
+        .manageSubscriptionsSheet(isPresented: $showManage)
+    }
+
+    // MARK: Big cards
+
+    private var premiumCard: some View {
+        Button {
+            if !isPremium { showPaywall = true }
+        } label: {
+            HStack(alignment: .center, spacing: 10) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(isPremium ? "You're Premium!" : "Unlock everything")
+                        .font(.rounded(22, .heavy))
+                        .foregroundStyle(.white)
+                    Text(isPremium ? "Thanks for helping Pip grow. Every friend, habitat and tip is yours."
+                                   : "Every activity, friend, habitat and tip.")
+                        .font(.rounded(13, .bold))
+                        .foregroundStyle(.white.opacity(0.9))
+                        .fixedSize(horizontal: false, vertical: true)
+                    if !isPremium {
+                        Text("Go Premium")
+                            .font(.rounded(14, .heavy))
+                            .foregroundStyle(Theme.sprint)
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 9)
+                            .background(Capsule().fill(.white))
+                            .padding(.top, 6)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                Image("PipSitting")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 104)
+                    .stickerOutline(.white, width: 2.5)
+            }
+            .padding(20)
+            .background(
+                RoundedRectangle(cornerRadius: 28, style: .continuous)
+                    .fill(LinearGradient(colors: isPremium ? [Color(red: 0.45, green: 0.78, blue: 0.5), Theme.runGreen]
+                                                           : [Theme.savannaTop, Theme.savannaBottom],
+                                         startPoint: .topLeading, endPoint: .bottomTrailing))
+            )
+        }
+        .buttonStyle(SquishStyle())
+    }
+
+    private var goalCard: some View {
+        Button { showGoal = true } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("\(goal.formatted()) steps")
+                        .font(.rounded(30, .heavy))
+                        .foregroundStyle(Theme.ink)
+                        .contentTransition(.numericText(value: Double(goal)))
+                    Text("Daily goal")
+                        .font(.rounded(15, .heavy))
+                        .foregroundStyle(Theme.ink.opacity(0.8))
+                    Text("Change it, or work it out again from your age, activity and focus")
+                        .font(.rounded(12, .semibold))
+                        .foregroundStyle(Theme.ink.opacity(0.5))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 8)
+                Image(systemName: "flag.checkered")
+                    .font(.system(size: 30, weight: .bold))
+                    .foregroundStyle(Theme.ink.opacity(0.75))
+                    .frame(width: 62, height: 62)
+                    .background(Circle().fill(ActivityKind.walking.color))
+            }
+            .padding(20)
+            .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Color(red: 1, green: 0.96, blue: 0.86)))
+        }
+        .buttonStyle(SquishStyle())
+    }
+
+    private var remindersCard: some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Reminders")
+                    .font(.rounded(20, .heavy))
+                    .foregroundStyle(Theme.ink)
+                Text("Gentle nudges from Pip at 11 AM, 3 PM and 7 PM")
+                    .font(.rounded(12, .semibold))
+                    .foregroundStyle(Theme.ink.opacity(0.5))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 8)
+            Toggle("", isOn: Binding(
+                get: { remindersOn },
+                set: { on in
+                    if on { Task { remindersOn = await ReminderScheduler.requestAndSchedule() } }
+                    else { ReminderScheduler.cancel() }
+                }))
+            .labelsHidden()
+            .tint(Theme.sprint)
+        }
+        .padding(20)
+        .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Color(red: 0.89, green: 0.95, blue: 0.98)))
+    }
+
+    // MARK: Rows
+
+    private func group<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
+        VStack(spacing: 0) { content() }
+            .padding(.horizontal, 14)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Theme.card))
+    }
+
+    private var divider: some View {
+        Rectangle().fill(Theme.ink.opacity(0.06)).frame(height: 1).padding(.leading, 48)
+    }
+
+    private func menuRow<Trailing: View>(icon: String, tint: Color, title: String, subtitle: String? = nil,
+                                         @ViewBuilder trailing: () -> Trailing) -> some View {
+        HStack(spacing: 12) {
+            Image(systemName: icon)
+                .font(.system(size: 14, weight: .bold))
+                .foregroundStyle(Theme.ink.opacity(0.75))
+                .frame(width: 34, height: 34)
+                .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(tint))
+            VStack(alignment: .leading, spacing: 1) {
+                Text(title)
+                    .font(.rounded(15, .bold))
+                    .foregroundStyle(Theme.ink)
+                if let subtitle {
+                    Text(subtitle)
+                        .font(.rounded(12, .semibold))
+                        .foregroundStyle(Theme.ink.opacity(0.45))
+                }
+            }
+            Spacer(minLength: 6)
+            trailing()
+        }
+        .padding(.vertical, 12)
+        .contentShape(Rectangle())
+    }
+
+    private func trailingText(_ text: String, chevron: Bool = true) -> some View {
+        HStack(spacing: 6) {
+            if !text.isEmpty {
+                Text(text).font(.rounded(14, .bold)).foregroundStyle(Theme.ink.opacity(0.45))
+            }
+            if chevron {
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 12, weight: .bold))
+                    .foregroundStyle(Theme.ink.opacity(0.3))
+            }
+        }
+    }
+
+    // MARK: Testing (remove before the real App Store release)
+
+    private var testingGroup: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("TESTING (BETA ONLY)")
+                .font(.rounded(12, .heavy))
+                .foregroundStyle(Theme.ink.opacity(0.4))
+                .padding(.leading, 6)
+            group {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Premium").font(.rounded(15, .bold)).foregroundStyle(Theme.ink)
+                    Picker("Premium", selection: $premiumOverride) {
+                        Text("Real").tag("")
+                        Text("Pretend free").tag("free")
+                        Text("Pretend Premium").tag("premium")
+                    }
+                    .pickerStyle(.segmented)
+                    Text("\"Real\" uses what you bought in TestFlight (test purchases are free).")
+                        .font(.rounded(11, .semibold))
+                        .foregroundStyle(Theme.ink.opacity(0.45))
+                }
+                .padding(.vertical, 12)
+                divider
+                Stepper(value: $testStage, in: 0...Habitat.allCases.count) {
+                    Text("Pretend habitats earned: \(testStage) of \(Habitat.allCases.count)")
+                        .font(.rounded(14, .bold))
+                        .foregroundStyle(Theme.ink)
+                }
+                .padding(.vertical, 10)
+                divider
+                Button("Lock all habitats again") {
+                    testStage = 0
+                    unlockedHabitats = ""
+                    selectedHabitat = ""
+                }
+                .font(.rounded(14, .bold))
+                .foregroundStyle(Theme.sprint)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 12)
+            }
+        }
+        .onChange(of: premiumOverride) { _, _ in store.apply() }
+    }
+
+    private func restore() async {
+        restoreNote = "Checking..."
+        restoreNote = await store.restore() ? "Premium restored" : "No purchase found"
+    }
+}
+
+/// Daily goal: change it by 500 steps, or work it out again from the onboarding answers.
+struct GoalEditView: View {
+    @Environment(\.dismiss) private var dismiss
+    @AppStorage(Keys.dailyGoal) private var goal = GoalCalculator.commonGoal
+    @AppStorage(Keys.ageGroup) private var ageRaw = ""
+    @AppStorage(Keys.activityLevel) private var activityRaw = ""
+    @AppStorage(Keys.mainFocus) private var focusRaw = ""
+
+    private var recommended: Int {
+        GoalCalculator.recommended(age: AgeGroup(rawValue: ageRaw), activity: ActivityLevel(rawValue: activityRaw),
+                                   focus: MainFocus(rawValue: focusRaw))
+    }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            Text("Daily goal")
+                .font(.rounded(24, .heavy))
+                .foregroundStyle(Theme.ink)
+                .padding(.top, 30)
+            HStack(spacing: 22) {
+                stepButton("minus") { goal = max(1000, goal - 500) }
+                Text(goal.formatted())
+                    .font(.rounded(44, .heavy))
+                    .foregroundStyle(Theme.sprint)
+                    .contentTransition(.numericText(value: Double(goal)))
+                    .frame(minWidth: 150)
+                stepButton("plus") { goal = min(40000, goal + 500) }
+            }
+            Text("steps a day")
+                .font(.rounded(15, .bold))
+                .foregroundStyle(Theme.ink.opacity(0.5))
+            Button {
+                Haptics.soft()
+                withAnimation { goal = recommended }
+            } label: {
+                Text("Use recommended: \(recommended.formatted())")
+                    .font(.rounded(14, .heavy))
+                    .foregroundStyle(Theme.sprint)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 9)
+                    .background(Capsule().fill(Theme.sprint.opacity(0.12)))
+            }
+            .buttonStyle(SquishStyle())
+            Spacer(minLength: 0)
+            Button { dismiss() } label: { Text("Done").frame(maxWidth: .infinity) }
+                .buttonStyle(PillButtonStyle())
+                .padding(.horizontal, 28)
+                .padding(.bottom, 16)
+        }
+        .frame(maxWidth: .infinity)
+        .background(Theme.background.ignoresSafeArea())
+        .animation(.spring(response: 0.35, dampingFraction: 0.8), value: goal)
+    }
+
+    private func stepButton(_ symbol: String, action: @escaping () -> Void) -> some View {
+        Button {
+            Haptics.soft()
+            action()
+        } label: {
+            Image(systemName: symbol)
+                .font(.system(size: 20, weight: .heavy))
+                .foregroundStyle(Theme.ink)
+                .frame(width: 52, height: 52)
+                .background(Circle().fill(Theme.card))
+        }
+        .buttonStyle(SquishStyle())
+    }
+}
+
+/// What the Apple Watch app does and how to get it.
+struct WatchInfoView: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 12) {
+                Image(systemName: "applewatch")
+                    .font(.system(size: 26, weight: .bold))
+                    .foregroundStyle(Theme.ink.opacity(0.75))
+                    .frame(width: 54, height: 54)
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Theme.lilac))
+                Text("Pip on your wrist")
+                    .font(.rounded(24, .heavy))
+                    .foregroundStyle(Theme.ink)
+            }
+            .padding(.top, 28)
+            Text("See Pip fill up as you move, add activities with the Digital Crown, and put Pip on your watch face.")
+            Text("To install it, open the Watch app on your iPhone, scroll to Available Apps, and tap Install next to Cheetah Steps.")
+            Text("Adding from your wrist, the watch face badge and the goal cheer are part of Premium.")
+                .foregroundStyle(Theme.ink.opacity(0.5))
+            Spacer(minLength: 0)
+        }
+        .font(.rounded(15, .semibold))
+        .foregroundStyle(Theme.ink.opacity(0.8))
+        .padding(.horizontal, 26)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Theme.background.ignoresSafeArea())
     }
 }

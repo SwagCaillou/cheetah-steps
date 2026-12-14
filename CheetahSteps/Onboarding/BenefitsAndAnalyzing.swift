@@ -79,69 +79,92 @@ struct BenefitsView: View {
     }
 }
 
-// MARK: - 8. Analyzing
+// MARK: - 8. Getting Pip ready
 
+/// Short "loading" moment before the paywall: Pip jogs in place, paw prints appear along
+/// the ground one by one, and a three-item list ticks off. No percentages, no ring.
 struct AnalyzingView: View {
     var onNext: () -> Void
-    @State private var bars: [Double] = [0, 0, 0]
+    @State private var paws = 0
+    @State private var done = 0
 
-    private let labels = ["Analyzing your activity", "Personalizing your goal", "Stretching with Pip"]
-    private let colors = [Theme.sprint, Theme.goldDeep, Theme.runGreen]
+    private let steps = ["Counting your steps", "Setting your daily goal", "Warming up Pip"]
+    private let pawCount = 7
 
     var body: some View {
         VStack(spacing: 0) {
-            Spacer()
-            ZStack {
-                DotRingView()
-                PipFaceView()
-                    .frame(width: 96)
-                    .padding(10)
-                    .background(Circle().fill(Theme.cream))
-            }
-            .frame(width: 280, height: 280)
+            Spacer(minLength: 20)
+            Text("Getting Pip ready")
+                .font(.rounded(28, .heavy))
+                .foregroundStyle(Theme.ink)
 
-            VStack(spacing: 18) {
-                ForEach(0..<3, id: \.self) { i in
-                    VStack(alignment: .leading, spacing: 6) {
-                        HStack {
-                            Text(labels[i])
-                                .font(.rounded(14, .bold))
-                                .foregroundStyle(colors[i])
-                            Spacer()
-                            if bars[i] >= 1 {
-                                Image(systemName: "checkmark.circle.fill")
-                                    .foregroundStyle(colors[i])
+            PipRunnerView(speed: 2.4)
+                .frame(height: 210)
+                .padding(.top, 34)
+
+            // Ground line with paw prints appearing left to right.
+            VStack(spacing: 14) {
+                Capsule().fill(Theme.goldDeep.opacity(0.25)).frame(height: 4)
+                HStack {
+                    ForEach(0..<pawCount, id: \.self) { i in
+                        Image(systemName: "pawprint.fill")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundStyle(Theme.spot)
+                            .rotationEffect(.degrees(i.isMultiple(of: 2) ? -18 : 18))
+                            .offset(y: i.isMultiple(of: 2) ? -4 : 4)
+                            .opacity(i < paws ? 1 : 0.12)
+                            .scaleEffect(i < paws ? 1 : 0.7)
+                        if i < pawCount - 1 { Spacer(minLength: 0) }
+                    }
+                }
+                .padding(.horizontal, 12)
+            }
+            .padding(.horizontal, 30)
+
+            VStack(alignment: .leading, spacing: 16) {
+                ForEach(steps.indices, id: \.self) { i in
+                    HStack(spacing: 12) {
+                        ZStack {
+                            Circle().fill(i < done ? Theme.sprint : (i == done ? Theme.gold : Theme.silhouette))
+                            if i < done {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 13, weight: .black))
+                                    .foregroundStyle(.white)
                                     .transition(.scale.combined(with: .opacity))
-                            } else {
-                                Text("\(Int(bars[i] * 100))%")
-                                    .font(.rounded(12, .bold))
-                                    .foregroundStyle(.secondary)
-                                    .monospacedDigit()
+                            } else if i == done {
+                                Circle().fill(Theme.ink).frame(width: 6, height: 6)
                             }
                         }
-                        GeometryReader { geo in
-                            ZStack(alignment: .leading) {
-                                Capsule().fill(colors[i].opacity(0.15))
-                                Capsule().fill(colors[i]).frame(width: geo.size.width * CGFloat(bars[i]))
-                            }
-                        }
-                        .frame(height: 8)
+                        .frame(width: 28, height: 28)
+                        Text(steps[i])
+                            .font(.rounded(17, .bold))
+                            .foregroundStyle(i <= done ? Theme.ink : Theme.ink.opacity(0.3))
                     }
                 }
             }
-            .padding(.horizontal, 44)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 48)
             .padding(.top, 40)
+
             Spacer()
         }
-        .background(Theme.background.ignoresSafeArea())
+        .background(
+            LinearGradient(colors: [Theme.background, Theme.background, Theme.cream], startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+        )
         .task {
-            for i in 0..<3 {
-                // Count up in small ticks so the percentage label rolls.
-                for tick in 1...20 {
-                    try? await Task.sleep(for: .milliseconds(55 + i * 10))
-                    withAnimation(.linear(duration: 0.06)) { bars[i] = Double(tick) / 20 }
-                }
+            if Demo.shot == "loading" {
+                paws = 4; done = 1
+                return
+            }
+            // About 3 seconds: a paw print every ~0.38s, a list item every third paw print.
+            for i in 1...pawCount {
+                try? await Task.sleep(for: .milliseconds(380))
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { paws = i }
                 Haptics.soft()
+                if i == 2 || i == 4 || i == 7 {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { done += 1 }
+                }
             }
             try? await Task.sleep(for: .seconds(0.6))
             onNext()

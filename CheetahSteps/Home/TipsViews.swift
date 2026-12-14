@@ -15,18 +15,12 @@ struct TipCard: View {
                 .resizable()
                 .aspectRatio(270.0 / 236.0, contentMode: .fit)
                 .frame(width: width)
-                .blur(radius: isLocked ? 6 : 0)
-                .overlay {
-                    if isLocked {
-                        Image(systemName: "lock.fill")
-                            .font(.system(size: 20, weight: .bold))
-                            .foregroundStyle(.white)
-                            .frame(width: 44, height: 44)
-                            .background(Circle().fill(Theme.ink.opacity(0.55)))
-                    }
+                .overlay(alignment: .topTrailing) {
+                    // Free members see the picture and title as a preview; the tip itself is Premium.
+                    if isLocked { LockBadge(size: 28).padding(9) }
                 }
                 .clipped()
-            Text(isLocked ? "Premium tip" : tip.title)
+            Text(tip.title)
                 .font(.rounded(14, .heavy))
                 .foregroundStyle(Theme.ink)
                 .lineLimit(2, reservesSpace: true)
@@ -58,9 +52,10 @@ struct TipCard: View {
 struct DailyTipsSection: View {
     var onPanel: Bool
     @AppStorage(Keys.readTips) private var readRaw = ""
-    @AppStorage(Keys.isPremium) private var isPremium = true
+    @AppStorage(Keys.isPremium) private var isPremium = false
     @State private var openTip: Tip?
     @State private var showAll = false
+    @State private var showPaywall = false
 
     private var read: ReadTips { ReadTips(raw: readRaw) }
     private var tips: [Tip] { Tip.daily() }
@@ -78,7 +73,7 @@ struct DailyTipsSection: View {
                 }
                 Spacer()
                 Button {
-                    if isPremium { showAll = true } else { Haptics.soft() }
+                    if isPremium { showAll = true } else { Haptics.soft(); showPaywall = true }
                 } label: {
                     HStack(spacing: 4) {
                         if !isPremium { Image(systemName: "lock.fill") }
@@ -94,10 +89,10 @@ struct DailyTipsSection: View {
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 12) {
-                    ForEach(Array(tips.enumerated()), id: \.element.id) { index, tip in
-                        let locked = !isPremium && index > 0
+                    ForEach(Array(tips.enumerated()), id: \.element.id) { _, tip in
+                        let locked = !isPremium
                         Button {
-                            if locked { Haptics.soft() } else { openTip = tip }
+                            if locked { Haptics.soft(); showPaywall = true } else { openTip = tip }
                         } label: {
                             TipCard(tip: tip, width: 168, isRead: read.contains(tip), isLocked: locked)
                         }
@@ -123,6 +118,7 @@ struct DailyTipsSection: View {
         .fullScreenCover(isPresented: $showAll) {
             AllTipsView { showAll = false }
         }
+        .paywallCover(isPresented: $showPaywall)
     }
 }
 

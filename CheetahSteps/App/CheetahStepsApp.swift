@@ -6,7 +6,14 @@ struct CheetahStepsApp: App {
     @State private var health = HealthKitManager()
     @State private var motion = MotionManager()
     @State private var watchSync = WatchSync()
+    @State private var premium: PremiumStore
     @AppStorage(Keys.hasOnboarded) private var hasOnboarded = false
+
+    init() {
+        // Screenshot settings must be in place before the store reads them.
+        Demo.prepare()
+        _premium = State(initialValue: PremiumStore())
+    }
 
     var body: some Scene {
         WindowGroup {
@@ -23,11 +30,53 @@ struct CheetahStepsApp: App {
             .environment(health)
             .environment(motion)
             .environment(watchSync)
+            .environment(premium)
             .tint(Theme.sprint)
             .preferredColorScheme(.light)
         }
-        .modelContainer(for: ActivityEntry.self)
+        .modelContainer(Demo.isOn ? Demo.container : Self.container)
     }
+
+    private static let container: ModelContainer = {
+        do { return try ModelContainer(for: ActivityEntry.self) }
+        catch { fatalError("Could not open saved activities: \(error)") }
+    }()
+}
+
+/// Screenshot mode for the build robot: launched with "-shot paywall", "-shot homeFree" and so on.
+/// Uses throwaway data and skips Apple Health, motion and reminder prompts. Never on in normal use.
+enum Demo {
+    static let shot = UserDefaults.standard.string(forKey: "shot") ?? ""
+    static var isOn: Bool { !shot.isEmpty }
+
+    /// Sets up the saved settings each screenshot needs, before any screen reads them.
+    static func prepare() {
+        guard isOn else { return }
+        let d = UserDefaults.standard
+        let onboardingShots = ["paywall", "paywallTrial", "paywallFeatures", "loading"]
+        d.set(!onboardingShots.contains(shot), forKey: Keys.hasOnboarded)
+        let premiumShots = ["homePremium", "settingsPremium"]
+        d.set(premiumShots.contains(shot) ? "premium" : "free", forKey: Keys.premiumOverride)
+        d.set(8000, forKey: Keys.dailyGoal)
+        d.set(true, forKey: Keys.terryUnlocked)
+        d.set(true, forKey: Keys.terrySeen)
+        d.set(Friend.pip.rawValue, forKey: Keys.selectedFriend)
+        d.set(shot == "friendsFree" ? "pond,savanna" : "", forKey: Keys.unlockedHabitats)
+        d.set("", forKey: Keys.selectedHabitat)
+        d.set(DistanceUnit.miles.rawValue, forKey: Keys.distanceUnit)
+        // Skip today's share card and unlock screens so they don't cover the picture.
+        let c = Calendar.current.dateComponents([.year, .month, .day], from: .now)
+        d.set("\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)", forKey: Keys.lastCelebratedDay)
+    }
+
+    /// In-memory data with one walk so Pip isn't empty.
+    @MainActor static let container: ModelContainer = {
+        let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        let container = try! ModelContainer(for: ActivityEntry.self, configurations: config)
+        container.mainContext.insert(ActivityEntry(kind: .walking, amount: 32, unit: .miles,
+                                                   date: Calendar.current.date(byAdding: .hour, value: -1, to: .now) ?? .now))
+        return container
+    }()
 }
 
 /// UserDefaults keys shared across the app.
@@ -46,8 +95,10 @@ enum Keys {
     static let selectedHabitat = "selectedHabitat"
     static let unlockedHabitats = "unlockedHabitats"
     static let readTips = "readTips"
-    /// Placeholder until real purchases exist. Free users will see 1 daily tip and no "View all".
+    /// Saved by PremiumStore from Apple's answer. Read it anywhere; only PremiumStore writes it.
     static let isPremium = "isPremium"
+    /// Beta-only test switch: "" = real purchases, "free" or "premium" = pretend. Remove before release.
+    static let premiumOverride = "premiumOverride"
     static let ageGroup = "ageGroup"
     static let activityLevel = "activityLevel"
     static let mainFocus = "mainFocus"

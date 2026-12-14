@@ -1,0 +1,85 @@
+# Builds the iPhone app for the Simulator and takes pictures of chosen screens (paywall, settings,
+# free-member home and so on), so new screens can be checked without an iPhone.
+# Pictures are pushed to the "iphone-screenshots" branch and saved on the run's page.
+name: iPhone screenshots
+
+on:
+  push:
+    paths:
+      - "CheetahSteps/**"
+      - "Shared/**"
+      - ".github/workflows/iphone-screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sort -V | tail -1)
+          echo "Using $XCODE"
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Build iPhone app for Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project CheetahSteps.xcodeproj \
+            -scheme CheetahSteps \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO | tee iphone-build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" iphone-build.log
+
+      - name: Start an iPhone Simulator
+        run: |
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(r[-1]['identifier'])")
+          DEVTYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; t=json.load(sys.stdin)['devicetypes']; p=[x['identifier'] for x in t if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']]; a=[x['identifier'] for x in t if x['name'].startswith('iPhone')]; print((p or a)[-1])")
+          echo "Runtime $RUNTIME, device $DEVTYPE"
+          UDID=$(xcrun simctl create "Shot iPhone" "$DEVTYPE" "$RUNTIME")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b || sleep 40
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 || true
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+
+      - name: Take pictures
+        run: |
+          APP=$(find "$RUNNER_TEMP/dd/Build/Products" -name "CheetahSteps.app" -path "*iphonesimulator*" | head -1)
+          echo "App: $APP"
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+          for screen in paywall paywallTrial paywallFeatures loading homeFree homePremium settings settingsPremium friendsFree terryFree; do
+            xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen"
+            sleep 8
+            xcrun simctl io "$UDID" screenshot "shots/$screen.png"
+          done
+          ls -la shots
+
+      - name: Publish pictures to the iphone-screenshots branch
+        run: |
+          SRC_SHA=$(git rev-parse --short HEAD)
+          mkdir "$RUNNER_TEMP/pub" && cp shots/*.png "$RUNNER_TEMP/pub/"
+          cd "$RUNNER_TEMP/pub"
+          git init -q -b iphone-screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "iPhone screenshots for $SRC_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-screenshots
+
+      - name: Save pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iphone-screenshots
+          path: |
+            shots/*.png
+            *.log

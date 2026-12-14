@@ -19,6 +19,11 @@ struct AddActivityView: View {
     @State private var dragStartAmount: Double?
     @State private var isDragging = false
     @State private var appeared = false
+    @State private var showPaywall = false
+    @AppStorage(Keys.isPremium) private var isPremium = false
+
+    /// Free members can only log walking.
+    private func isLocked(_ k: ActivityKind) -> Bool { !isPremium && k != .walking }
 
     // MARK: Amount rules
 
@@ -151,6 +156,7 @@ struct AddActivityView: View {
             amount = startAmount ?? defaultAmount
             withAnimation(.spring(response: 0.55, dampingFraction: 0.62)) { appeared = true }
         }
+        .paywallCover(isPresented: $showPaywall)
         .onChange(of: kind) { _, _ in
             withAnimation(.spring) { amount = defaultAmount }
         }
@@ -164,11 +170,15 @@ struct AddActivityView: View {
                 ForEach(ActivityKind.allCases) { k in
                     Button {
                         Haptics.soft()
+                        if isLocked(k) { showPaywall = true; return }
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { kind = k }
                     } label: {
                         HStack(spacing: 6) {
                             Image(systemName: k.symbol)
                             if kind == k { Text(k.title) }
+                            if isLocked(k) {
+                                Image(systemName: "lock.fill").font(.system(size: 10, weight: .heavy))
+                            }
                         }
                         .font(.rounded(14, .bold))
                         .foregroundStyle(kind == k ? Theme.ink : Theme.ink.opacity(0.55))
