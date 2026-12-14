@@ -48,6 +48,7 @@ struct WatchHomeView: View {
                     } label: {
                         Image(systemName: store.isPremium ? "plus" : "lock.fill")
                             .font(.system(size: 17, weight: .bold))
+                            .foregroundStyle(.white)
                     }
                     .tint(WatchTheme.orange)
                     .accessibilityLabel("Add activity")
@@ -245,7 +246,7 @@ struct WatchAmountView: View {
                 .font(.system(.footnote, design: .rounded).weight(.semibold))
                 .foregroundStyle(overLimit ? .red : .secondary)
 
-            HStack(spacing: 8) {
+            HStack(spacing: 6) {
                 stepButton("minus") { amount = max(range.lowerBound, (amount - stepSize * (isDistance ? 5 : 5)).rounded(to: stepSize)) }
                 Button {
                     store.add(kind: kind, amount: amount)
@@ -254,6 +255,7 @@ struct WatchAmountView: View {
                     Text("Add").font(.system(.headline, design: .rounded).weight(.heavy))
                         .frame(maxWidth: .infinity)
                 }
+                .buttonStyle(.borderedProminent)
                 .tint(kind.color)
                 .foregroundStyle(.black)
                 .disabled(overLimit || amount <= 0)
@@ -271,7 +273,7 @@ struct WatchAmountView: View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: 14, weight: .bold))
         }
-        .frame(width: 40)
+        .frame(width: 34)
         .accessibilityLabel(symbol == "plus" ? "More" : "Less")
     }
 }
