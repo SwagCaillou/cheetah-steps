@@ -18,7 +18,9 @@ struct CheetahStepsApp: App {
     var body: some Scene {
         WindowGroup {
             ZStack {
-                if hasOnboarded {
+                if Demo.shot.hasPrefix("widgets") {
+                    WidgetGalleryView(shot: Demo.shot)
+                } else if hasOnboarded {
                     HomeView()
                         .transition(.opacity.combined(with: .scale(scale: 1.04)))
                 } else {
