@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheetah Steps: walk, run and dance with Pip</title>
+<meta name="claude:search" content="Website for Cheetah Steps, an iPhone step tracker where Pip the cheetah fills with color as you walk, run, cycle, swim and dance. Warm orange landing page with a filling cheetah, animal friends, habitats, healthy tips, Apple Watch and an FAQ, plus privacy and support pages.">
+<meta name="description" content="Cheetah Steps is a cute step tracker for iPhone. Pip the cheetah fills with color as you walk, run, cycle, swim and dance toward your daily goal.">
+<meta property="og:title" content="Cheetah Steps: walk, run and dance with Pip">
+<meta property="og:description" content="A cute step tracker for iPhone. Pip the cheetah fills with color as you move.">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon.png" alt="">Cheetah Steps</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#friends">Friends</a>
+      <a href="#habitats">Habitats</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a class="btn small" href="#get">Get the app</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding:0">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Every step fills Pip with color</h1>
+      <p class="lead">Cheetah Steps is a cheerful step tracker for iPhone. Pip the cheetah starts out grey and fills up, bar by bar, as you move toward your daily goal.</p>
+      <div class="chips" aria-label="Activities">
+        <span class="chip"><i style="background:var(--walk)"></i>Walking</span>
+        <span class="chip"><i style="background:var(--run)"></i>Running</span>
+        <span class="chip"><i style="background:var(--cycle)"></i>Cycling</span>
+        <span class="chip"><i style="background:var(--swim)"></i>Swimming</span>
+        <span class="chip"><i style="background:var(--dance)"></i>Dancing</span>
+      </div>
+      <a class="btn" href="#get">Coming soon to the App Store</a>
+      <p class="note">Free to download. For iPhone and Apple Watch.</p>
+    </div>
+    <div class="stage">
+      <div class="hill"></div>
+      <div class="fillpip" id="pip" role="img" aria-label="Pip the cheetah filling up with colored bars">
+        <div class="shape">
+          <div class="layer grey"></div>
+          <div class="layer bars" id="bars"></div>
+        </div>
+        <div class="layer real"></div>
+      </div>
+      <div class="pct"><span id="pct">0%</span><small>of today's goal</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="center">
+      <h2>Move a little, watch Pip glow</h2>
+      <p>No charts to study. One look at Pip tells you how your day is going.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><img src="img/tip-walk_after_meals.webp" alt="Pip walking past a plate of fruit"><span class="num">1</span><h3>Just move</h3><p>Steps flow in from Apple Health on their own. Add a run, bike ride, swim or dance in a couple of taps.</p></div>
+      <div class="step"><img src="img/pip.png" alt="Pip sitting"><span class="num">2</span><h3>Pip fills up</h3><p>Each activity adds its own colored bar inside Pip, stacked from the bottom up like a progress bar.</p></div>
+      <div class="step"><img src="img/pip-cheer.webp" alt="Pip jumping for joy"><span class="num">3</span><h3>Hit your goal</h3><p>Pip cheers, confetti flies and you get a still recap card of your day to share with friends.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div class="media"><div class="phone"><img src="img/shot-homePremium.webp" alt="Cheetah Steps home screen showing 3,200 steps and a half-filled Pip"></div></div>
+    <div>
+      <h2>A goal that fits you</h2>
+      <p>Tell Pip your age, how active you are and what you care about. Cheetah Steps suggests a daily step goal you can actually reach, and you can change it any time.</p>
+      <ul class="list">
+        <li><span class="dot">1</span><div><b>Every activity counts</b><span>Runs count by distance. Cycling, swimming and dancing count by minutes. All of it turns into steps for Pip.</span></div></li>
+        <li><span class="dot">2</span><div><b>A calendar of good days</b><span>See your streak and every goal day at a glance, with week, month and year charts.</span></div></li>
+        <li><span class="dot">3</span><div><b>Gentle reminders</b><span>Friendly nudges from Pip during the day, only if you want them.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="friends" class="band green">
+  <div class="wrap">
+    <div class="center">
+      <h2>Make new animal friends</h2>
+      <p>Reach your first daily goal and Terry the turtle comes to walk with you. More friends are on their way.</p>
+    </div>
+    <div class="friends">
+      <div class="friend"><img src="img/pip.png" alt="Pip the cheetah"><h3>Pip</h3><p>Fast, friendly and always ready to go.</p></div>
+      <div class="friend"><img src="img/terry.webp" alt="Terry the turtle"><h3>Terry</h3><p>Slow and steady. Joins after your first goal day.</p></div>
+      <div class="friend soon"><div><div class="q">?</div><h3>Coming soon</h3></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="habitats" class="band night">
+  <div class="wrap">
+    <div class="center">
+      <h2>Unlock cozy habitats</h2>
+      <p>Earn new places for your friend to live by keeping up the good work. Each one gently moves: ripples, birds, falling snow and shooting stars.</p>
+    </div>
+  </div>
+  <div class="scroller" id="habs"></div>
+  <div class="arrows"><button id="prev" aria-label="Previous habitat">&lsaquo;</button><button id="next" aria-label="Next habitat">&rsaquo;</button></div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center">
+      <h2>Three healthy tips every day</h2>
+      <p>Short, friendly tips on walking, running, sleep, food and habits, each backed by real studies and drawn with Pip and friends.</p>
+    </div>
+    <div class="tips" id="tips"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split flip">
+    <div class="media devices">
+      <img class="watch" src="img/watch-home.webp" alt="Pip on Apple Watch">
+      <img class="watch" src="img/watch-cheer.webp" alt="Pip cheering on Apple Watch">
+    </div>
+    <div>
+      <h2>Pip on your wrist and Home Screen</h2>
+      <p>Add an activity from your Apple Watch with a turn of the crown, keep Pip on your watch face, and check your day from iPhone widgets and the Lock Screen.</p>
+      <p>Cheetah Steps also speaks English, Spanish, French, German, Portuguese, Japanese and Chinese.</p>
+    </div>
+  </div>
+</section>
+
+<section id="premium">
+  <div class="wrap">
+    <div class="center">
+      <h2>Free to start, more with Premium</h2>
+      <p>Walk with Pip for free, forever. Premium unlocks everything else.</p>
+    </div>
+    <div class="plans">
+      <div class="plan"><h3>Free</h3><ul><li>Walking with Pip</li><li>Apple Health steps</li><li>Daily goal and streaks</li><li>A peek at daily tips</li><li>Habitats you earn as gifts</li></ul></div>
+      <div class="plan pro"><h3>Premium</h3><ul><li>All 5 activities</li><li>Every animal friend</li><li>Every habitat</li><li>All healthy tips</li><li>Edit past days</li><li>Full Apple Watch app</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="band">
+  <div class="wrap faq">
+    <div class="center"><h2>Questions</h2></div>
+    <details><summary>Is Cheetah Steps free?</summary><p>Yes. It is free to download, and walking with Pip is free forever. Premium is an optional upgrade, as a one-time purchase or a monthly plan with a free trial.</p></details>
+    <details><summary>Do I need an Apple Watch?</summary><p>No. Your iPhone counts your steps on its own. The Apple Watch app is a nice extra.</p></details>
+    <details><summary>Where is my data kept?</summary><p>On your own iPhone. Cheetah Steps has no accounts, no ads and no tracking. Read the <a href="privacy.html">privacy policy</a> for the details.</p></details>
+    <details><summary>How does a run turn into steps?</summary><p>About 1,000 steps for every kilometre you run. Cycling, swimming and dancing count by minutes.</p></details>
+    <details><summary>Does it write to Apple Health?</summary><p>No. Cheetah Steps only reads your steps and walking distance. Activities you add by hand stay inside the app.</p></details>
+  </div>
+</section>
+
+<section id="get" class="cta">
+  <div class="wrap">
+    <img class="runner" id="runner" src="img/run0.webp" alt="Pip running">
+    <h2>Ready to run with Pip?</h2>
+    <p>Cheetah Steps is coming soon to the App Store.</p>
+    <a class="btn" id="store" href="support.html">Get updates and help</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/icon.png" alt="">Cheetah Steps</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of use</a>
+    <small>&copy; 2026 Cheetah Steps. Apple Watch and Apple Health are trademarks of Apple Inc.</small>
+  </div>
+</footer>
+
+<script>
+{
+  // Once the app is live, put its App Store link here and the buttons will use it.
+  const APP_STORE_URL = "";
+
+  const habitats = [
+    ["pond","Pond","Welcome gift"],["savanna","Savanna","7-day streak"],["beach","Beach","30 goal days"],
+    ["jungle","Jungle","Invite a friend"],["snow","Snowy Mountain","500,000 steps"],["night","Night Sky","365 goal days"]
+  ];
+  const tips = [
+    ["walk_after_meals","A short walk after meals"],["fuel_sip","Sip water through the day"],["sleep_nap","Keep naps short and sweet"],
+    ["run_talk_test","Run at a pace you can talk at"],["rec_warm_up","Warm up for five minutes"],["gear_shoes","Shoes that fit your feet"]
+  ];
+  const habs = document.getElementById("habs");
+  habs.innerHTML = habitats.map(([id,name,how]) =>
+    `<div class="hab"><img src="img/hab-${id}.webp" alt="${name} habitat" loading="lazy"><small>${how}</small><b>${name}</b></div>`).join("");
+  document.getElementById("tips").innerHTML = tips.map(([id,t]) =>
+    `<div class="tip"><img src="img/tip-${id}.webp" alt="" loading="lazy"><p>${t}</p></div>`).join("");
+  const step = d => habs.scrollBy({left: d * 218, behavior: "smooth"});
+  document.getElementById("prev").addEventListener("click", () => step(-1));
+  document.getElementById("next").addEventListener("click", () => step(1));
+  habs.tabIndex = 0;
+  habs.addEventListener("keydown", e => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+
+  if (APP_STORE_URL) for (const a of document.querySelectorAll('a[href="#get"], #store')) {
+    a.href = APP_STORE_URL; a.textContent = "Download on the App Store";
+  }
+
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Pip fills like a bar: one colored stripe per activity, stacked from the bottom.
+  const parts = [["--walk",34],["--run",24],["--cycle",14],["--swim",14],["--dance",14]];
+  const bars = document.getElementById("bars"), pip = document.getElementById("pip"), pct = document.getElementById("pct");
+  bars.innerHTML = parts.map(([c]) => `<span style="background:var(${c})"></span>`).join("");
+  const spans = [...bars.children];
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function loop() {
+    if (still) { spans.forEach((s,i) => s.style.height = parts[i][1] + "%"); pct.textContent = "100%"; pip.classList.add("done"); return; }
+    for (;;) {
+      pip.classList.remove("done"); spans.forEach(s => s.style.height = "0");
+      let total = 0; pct.textContent = "0%";
+      await wait(900);
+      for (let i = 0; i < parts.length; i++) {
+        spans[i].style.height = parts[i][1] + "%"; total += parts[i][1];
+        pct.textContent = total + "%"; await wait(1100);
+      }
+      pip.classList.add("done"); await wait(3200);
+    }
+  }
+  loop();
+
+  // Pip's real running frames, looping in place.
+  if (!still) {
+    const runner = document.getElementById("runner");
+    const frames = [...Array(8).keys()].map(i => { const im = new Image(); im.src = `img/run${i}.webp`; return im.src; });
+    let f = 0; setInterval(() => { f = (f + 1) % 8; runner.src = frames[f]; }, 90);
+  }
+}
+</script>
+</body>
+</html>
