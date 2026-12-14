@@ -103,6 +103,8 @@ struct FirstStepsView: View {
 
 /// "Choose your units" bottom sheet.
 struct UnitSheet: View {
+    /// The unit picked now, shown with a tick (left out in onboarding).
+    var current: DistanceUnit? = nil
     var onPick: (DistanceUnit) -> Void
 
     var body: some View {
@@ -119,7 +121,12 @@ struct UnitSheet: View {
                     Haptics.soft()
                     onPick(unit)
                 } label: {
-                    Text(unit.title)
+                    HStack(spacing: 8) {
+                        if unit == current {
+                            Image(systemName: "checkmark").font(.system(size: 14, weight: .heavy))
+                        }
+                        Text(unit.title)
+                    }
                         .font(.rounded(16, .heavy))
                         .foregroundStyle(.white)
                         .frame(width: 220)
