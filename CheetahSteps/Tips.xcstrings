@@ -1,0 +1,5270 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "fuel_after.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sporternährungsforschung empfiehlt etwa 20 bis 40 Gramm Eiweiß pro Mahlzeit, alle 3 bis 4 Stunden. Die Tagesmenge zählt mehr als die Mahlzeit direkt nach dem Training."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sports nutrition research suggests about 20 to 40 grams of protein per meal, spaced every 3 to 4 hours. Your total for the day matters more than eating it right after a workout."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La investigación en nutrición deportiva sugiere unos 20 a 40 gramos de proteína por comida, cada 3 a 4 horas. Tu total del día importa más que tomarla justo después de entrenar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les recherches en nutrition sportive suggèrent environ 20 à 40 grammes de protéines par repas, toutes les 3 à 4 heures. Le total de la journée compte plus que de les prendre juste après l’effort."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スポーツ栄養の研究では、1食あたり約20〜40gのたんぱく質を3〜4時間おきにとるのがよいとされています。運動直後に食べることより、1日の合計のほうが大切です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pesquisas de nutrição esportiva sugerem cerca de 20 a 40 gramas de proteína por refeição, a cada 3 a 4 horas. O total do dia importa mais do que comer logo depois do treino."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "运动营养研究建议每餐摄入约 20 到 40 克蛋白质，每隔 3 到 4 小时一次。全天总量比训练后立刻吃更重要。"
+          }
+        }
+      }
+    },
+    "fuel_after.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verteile dein Eiweiß"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spread out your protein"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reparte tu proteína"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répartissez vos protéines"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "たんぱく質は分けてとろう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distribua sua proteína"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把蛋白质分开吃"
+          }
+        }
+      }
+    },
+    "fuel_before_walk.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trink vor einem langen Spaziergang oder Lauf ein Glas Wasser und nimm etwas mit, wenn du über eine Stunde unterwegs bist oder es heiß ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have a glass of water before a long walk or run, and bring some if you'll be out for more than an hour or it's hot."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toma un vaso de agua antes de un paseo o carrera largos, y lleva agua si vas a estar fuera más de una hora o hace calor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buvez un verre d’eau avant une longue marche ou course, et emportez-en si vous sortez plus d’une heure ou s’il fait chaud."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長めのウォーキングやランの前にコップ1杯の水を飲み、1時間以上出かけるときや暑い日は水を持っていきましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tome um copo de água antes de uma caminhada ou corrida longa, e leve água se for ficar fora mais de uma hora ou se estiver calor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "长距离走路或跑步前喝一杯水，如果要出去一小时以上或天气热，就带上水。"
+          }
+        }
+      }
+    },
+    "fuel_before_walk.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trink vor dem Losgehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drink before you go"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bebe antes de salir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buvez avant de partir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出かける前に飲もう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beba antes de sair"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "出门前先喝水"
+          }
+        }
+      }
+    },
+    "fuel_colors.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der MyPlate-Leitfaden des USDA empfiehlt, den halben Teller mit Obst und Gemüse zu füllen und den Rest zwischen Getreide und Eiweiß aufzuteilen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The USDA's MyPlate guide suggests filling half your plate with fruits and vegetables, then splitting the rest between grains and protein."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La guía MyPlate del USDA sugiere llenar medio plato con fruta y verdura, y repartir el resto entre cereales y proteína."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le guide MyPlate de l’USDA conseille de remplir la moitié de l’assiette de fruits et légumes, puis de partager le reste entre céréales et protéines."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "米国農務省のMyPlateガイドは、お皿の半分を果物と野菜にし、残りを穀物とたんぱく質で分けるようすすめています。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O guia MyPlate do USDA sugere encher metade do prato com frutas e verduras e dividir o resto entre grãos e proteína."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "美国农业部的 MyPlate 指南建议用水果和蔬菜装满半个盘子，剩下的一半分给谷物和蛋白质。"
+          }
+        }
+      }
+    },
+    "fuel_colors.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den halben Teller mit Pflanzen füllen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill half your plate with plants"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Llena medio plato de vegetales"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplissez la moitié de l’assiette de végétaux"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "お皿の半分を野菜と果物に"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encha metade do prato de vegetais"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "半盘蔬果"
+          }
+        }
+      }
+    },
+    "fuel_fruit_water.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib Zitronen- oder Gurkenscheiben, Beeren oder Minze ins Wasser. Ein bisschen Geschmack macht es leichter, mehr zu trinken."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add slices of lemon, cucumber, berries or mint to your water. A little flavor can make it easier to drink more."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade rodajas de limón, pepino, frutos rojos o menta al agua. Un poco de sabor puede ayudarte a beber más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez des rondelles de citron, de concombre, des baies ou de la menthe à votre eau. Un peu de saveur aide à boire davantage."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レモン、きゅうり、ベリー、ミントを水に入れてみましょう。少し風味があるだけで、たくさん飲みやすくなります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloque rodelas de limão, pepino, frutas vermelhas ou hortelã na água. Um pouco de sabor pode facilitar beber mais."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在水里加几片柠檬、黄瓜、莓果或薄荷。一点风味能让你更容易多喝水。"
+          }
+        }
+      }
+    },
+    "fuel_fruit_water.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach Wasser lecker"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make water tasty"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dale sabor al agua"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donnez du goût à l’eau"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水をおいしく"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixe a água gostosa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让水更好喝"
+          }
+        }
+      }
+    },
+    "fuel_pee.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ist dein Urin hellgelb, trinkst du meist genug. Dunkelgelb ist ein Zeichen, über den Tag etwas mehr zu trinken."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you pee, pale yellow usually means you're drinking enough. Dark yellow is a cue to drink a bit more through the day."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al orinar, un amarillo claro suele indicar que bebes suficiente. Un amarillo oscuro es una señal para beber un poco más durante el día."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand vous faites pipi, un jaune pâle signifie en général que vous buvez assez. Un jaune foncé invite à boire un peu plus dans la journée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "おしっこが薄い黄色なら、たいてい水分は足りています。濃い黄色なら、1日を通してもう少し飲みましょうのサインです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quando você faz xixi, amarelo-claro geralmente indica que está bebendo o suficiente. Amarelo-escuro é sinal para beber um pouco mais ao longo do dia."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小便呈淡黄色，通常说明你喝得够。深黄色则提醒你这一天要多喝一点。"
+          }
+        }
+      }
+    },
+    "fuel_pee.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Achte auf die Farbe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your color"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira el color"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surveillez la couleur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "色をチェックしよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira a cor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看看颜色"
+          }
+        }
+      }
+    },
+    "fuel_sip.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die US National Academies sagen, dass die meisten Menschen genug trinken, wenn sie auf ihren Durst hören. Die gesamte Wassermenge aus Getränken und Essen liegt im Schnitt bei etwa 2,7 Litern am Tag für Frauen und 3,7 Litern für Männer, etwa 20 % davon stammen aus dem Essen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The National Academies say most people get enough water by letting thirst guide them. Total water from drinks and food averages about 2.7 liters a day for women and 3.7 liters for men, and about 20% of it comes from food."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las Academias Nacionales de EE. UU. dicen que la mayoría bebe suficiente agua dejándose guiar por la sed. El agua total de bebidas y comida ronda los 2,7 litros al día en mujeres y 3,7 en hombres, y un 20% viene de la comida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les National Academies américaines indiquent que la plupart des gens boivent assez en suivant leur soif. L’eau totale des boissons et des aliments est en moyenne d’environ 2,7 litres par jour pour les femmes et 3,7 pour les hommes, dont environ 20 % vient des aliments."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全米アカデミーズによると、ほとんどの人はのどの渇きにまかせれば十分な水分がとれます。飲み物と食べ物からとる水分の合計は、平均で女性が1日約2.7リットル、男性が約3.7リットルで、その約20%は食べ物からです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As National Academies dos EUA dizem que a maioria das pessoas bebe água suficiente seguindo a sede. O total de água de bebidas e alimentos fica em média em 2,7 litros por dia para mulheres e 3,7 litros para homens, e cerca de 20% vem da comida."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "美国国家科学院表示，大多数人跟着口渴喝水就足够了。从饮料和食物中摄入的总水量，女性平均每天约 2.7 升，男性约 3.7 升，其中约 20% 来自食物。"
+          }
+        }
+      }
+    },
+    "fuel_sip.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lass dich vom Durst leiten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Let thirst guide you"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjate guiar por la sed"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissez la soif vous guider"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "のどの渇きを目安に"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixe a sede te guiar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟着口渴走"
+          }
+        }
+      }
+    },
+    "fuel_snack.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für einen Spaziergang oder Lauf über eine Stunde gibt ein kleiner Kohlenhydrat-Snack etwa eine Stunde vorher, wie eine Banane oder eine Scheibe Toast, gleichmäßige Energie."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "For a walk or run longer than an hour, a small carb snack about an hour before, like a banana or a slice of toast, gives you steady energy."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para caminar o correr más de una hora, un pequeño tentempié con hidratos una hora antes, como un plátano o una tostada, te da energía estable."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour marcher ou courir plus d’une heure, un petit en-cas glucidique environ une heure avant, comme une banane ou une tartine, donne une énergie stable."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1時間以上歩いたり走ったりするなら、約1時間前にバナナやトースト1枚など炭水化物の軽食をとると、エネルギーが安定します。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para caminhar ou correr mais de uma hora, um lanchinho com carboidrato cerca de uma hora antes, como uma banana ou uma torrada, dá energia estável."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "走路或跑步超过一小时的话，提前约一小时吃点含碳水的小零食，比如一根香蕉或一片吐司，能提供稳定的能量。"
+          }
+        }
+      }
+    },
+    "fuel_snack.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snack mit Plan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snack with a purpose"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picotea con un propósito"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un en-cas utile"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目的のある間食を"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lanche com propósito"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有目的地吃零食"
+          }
+        }
+      }
+    },
+    "gear_aware.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte die Lautstärke niedrig oder trag nur einen Ohrhörer, damit du Autos, Räder und Menschen hörst. Nach Einbruch der Dunkelheit wähle gut beleuchtete Wege, die du kennst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the volume low or wear one earbud so you can hear cars, bikes and people. After dark, choose well-lit routes you know."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pon el volumen bajo o usa un solo auricular para oír coches, bicis y personas. De noche, elige rutas iluminadas que conozcas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baissez le volume ou ne mettez qu’un écouteur pour entendre voitures, vélos et passants. La nuit, choisissez des trajets éclairés que vous connaissez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音量は小さめにするか、イヤホンは片方だけにして、車や自転車、人の音が聞こえるようにしましょう。暗くなったら、知っている明るい道を選びましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantenha o volume baixo ou use um fone só, para ouvir carros, bicicletas e pessoas. À noite, escolha caminhos bem iluminados que você conhece."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把音量调低或只戴一只耳机，这样能听到汽车、自行车和行人。天黑后，选择熟悉且照明良好的路线。"
+          }
+        }
+      }
+    },
+    "gear_aware.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Ohr frei lassen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep one ear free"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja un oído libre"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gardez une oreille libre"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "片耳はあけておこう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixe um ouvido livre"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "留一只耳朵听路"
+          }
+        }
+      }
+    },
+    "gear_be_seen.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reflektorbänder an Knöcheln und Handgelenken lassen Autofahrer dich nachts aus etwa 50 Metern erkennen, gegenüber etwa 15 Metern mit nur einem Reflektor auf der Brust. Bewegte Gelenke fallen ins Auge."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reflective strips on your ankles and wrists let drivers recognize you from about 50 meters at night, versus about 15 meters with a single reflective patch on your chest. Moving joints catch the eye."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las bandas reflectantes en tobillos y muñecas hacen que los conductores te reconozcan a unos 50 metros de noche, frente a unos 15 metros con un solo parche en el pecho. Las articulaciones en movimiento llaman la atención."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des bandes réfléchissantes aux chevilles et aux poignets permettent aux conducteurs de vous reconnaître à environ 50 mètres la nuit, contre environ 15 mètres avec un seul patch sur la poitrine. Les articulations en mouvement attirent l’œil."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "足首と手首に反射バンドをつけると、夜でもドライバーが約50m先から人だと気づけます。胸に反射パッチ1つだけだと約15mです。動く関節は目を引きます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faixas refletivas nos tornozelos e pulsos fazem os motoristas te reconhecerem a uns 50 metros à noite, contra uns 15 metros com um único adesivo no peito. Articulações em movimento chamam a atenção."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在脚踝和手腕上戴反光带，夜里司机大约在 50 米外就能认出你，而胸前只有一块反光贴时大约只有 15 米。活动的关节更吸引目光。"
+          }
+        }
+      }
+    },
+    "gear_be_seen.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leuchtende Knöchel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light up your ankles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilumina tus tobillos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Éclairez vos chevilles"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "足首を光らせよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilumine seus tornozelos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让脚踝亮起来"
+          }
+        }
+      }
+    },
+    "gear_layers.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zieh dich an, als wäre es 5 bis 10 °C (10 bis 20 °F) wärmer: etwa 5° wärmer zum Gehen, eher 10° zum Laufen. Dir wird in wenigen Minuten warm. Wähle Schichten, die du öffnen oder um die Hüfte binden kannst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dress as if it's 10 to 20°F (5 to 10°C) warmer than it is: about 10° warmer for a walk, closer to 20° for a run. You'll heat up within minutes. Pick layers you can unzip or tie around your waist."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vístete como si hiciera 5 a 10 °C (10 a 20 °F) más: unos 5° más para caminar y cerca de 10° más para correr. Entrarás en calor en minutos. Elige capas que puedas abrir o atarte a la cintura."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habillez-vous comme s’il faisait 5 à 10 °C (10 à 20 °F) de plus : environ 5° de plus pour marcher, près de 10° pour courir. Vous aurez chaud en quelques minutes. Choisissez des couches à ouvrir ou nouer à la taille."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "実際より5〜10°C（10〜20°F）暖かいつもりで服を選びましょう。ウォーキングなら約5°C、ランニングなら約10°C暖かいつもりで。数分で体は温まります。前を開けたり腰に巻いたりできる重ね着がおすすめです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista-se como se fizesse 5 a 10 °C (10 a 20 °F) a mais: uns 5° a mais para caminhar e perto de 10° para correr. Você vai esquentar em minutos. Escolha camadas que dê para abrir ou amarrar na cintura."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按比实际气温高 5 到 10°C（10 到 20°F）来穿衣：走路大约高 5°C，跑步接近高 10°C。几分钟后你就会热起来。选择能拉开或系在腰上的分层衣物。"
+          }
+        }
+      }
+    },
+    "gear_layers.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zieh dich luftiger an"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dress for warmer weather"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vístete como si hiciera más calor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Habillez-vous plus léger"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "少し薄着で出かけよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vista-se como se estivesse mais quente"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "穿得比天气凉快一点"
+          }
+        }
+      }
+    },
+    "gear_shoes.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viele Fachleute raten, Laufschuhe alle 500 bis 800 km (300 bis 500 Meilen) zu ersetzen, also etwa alle 3 bis 12 Monate. Platte Dämpfung, glattes Profil oder neue Beschwerden sind Zeichen dafür."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Many experts suggest replacing running shoes every 300 to 500 miles (500 to 800 km), or about every 3 to 12 months. Flat cushioning, smooth tread or new aches are signs it's time."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muchos expertos sugieren cambiar las zapatillas de correr cada 500 a 800 km (300 a 500 millas), o cada 3 a 12 meses. Una amortiguación aplastada, una suela lisa o dolores nuevos indican que toca."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beaucoup d’experts conseillent de changer de chaussures de course tous les 500 à 800 km (300 à 500 miles), soit tous les 3 à 12 mois environ. Amorti tassé, semelle lisse ou nouvelles douleurs : c’est le moment."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多くの専門家は、ランニングシューズを500〜800km（300〜500マイル）ごと、つまり約3〜12か月ごとに替えるようすすめています。クッションがへたる、靴底がすり減る、新しい痛みが出るのが替えどきのサインです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muitos especialistas sugerem trocar o tênis de corrida a cada 500 a 800 km (300 a 500 milhas), ou a cada 3 a 12 meses. Amortecimento achatado, sola lisa ou dores novas são sinais de que chegou a hora."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "许多专家建议每跑 500 到 800 公里（300 到 500 英里），也就是大约每 3 到 12 个月更换一次跑鞋。缓震变扁、鞋底磨平或出现新的酸痛，都说明该换了。"
+          }
+        }
+      }
+    },
+    "gear_shoes.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wann neue Schuhe fällig sind"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Know when to swap shoes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuándo cambiar de zapatillas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand changer de chaussures"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "靴の替えどきを知ろう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saiba quando trocar o tênis"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "知道何时换鞋"
+          }
+        }
+      }
+    },
+    "gear_socks.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle Socken aus Kunstfaser oder Merinowolle, die Schweiß von der Haut wegleiten. Baumwolle hält Feuchtigkeit, und feuchte Haut bekommt leichter Blasen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose synthetic or merino wool socks that pull sweat away from your skin. Cotton holds moisture, and damp skin blisters more easily."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige calcetines sintéticos o de lana merino que alejen el sudor de la piel. El algodón retiene la humedad, y la piel húmeda hace ampollas con más facilidad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez des chaussettes synthétiques ou en laine mérinos qui évacuent la transpiration. Le coton garde l’humidité, et une peau humide fait plus facilement des ampoules."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "汗を肌から逃がす化学繊維やメリノウールの靴下を選びましょう。綿は湿気をためこみ、湿った肌はまめができやすくなります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha meias sintéticas ou de lã merino, que afastam o suor da pele. O algodão segura a umidade, e pele úmida faz bolha com mais facilidade."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择能把汗水从皮肤导走的化纤或美利奴羊毛袜。棉会吸住湿气，潮湿的皮肤更容易起水泡。"
+          }
+        }
+      }
+    },
+    "gear_socks.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Baumwollsocken"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip cotton socks"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evita los calcetines de algodón"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oubliez les chaussettes en coton"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "綿の靴下は避けよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fuja das meias de algodão"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "别穿纯棉袜"
+          }
+        }
+      }
+    },
+    "gear_sun.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutze Breitband-Sonnenschutz mit LSF 30 oder mehr und creme alle 2 Stunden oder nach dem Schwitzen nach. Die Sonne ist von 10 bis 14 Uhr am stärksten, geh also möglichst früher oder später."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use broad-spectrum SPF 30 or higher and reapply every 2 hours or after sweating. The sun is strongest from 10 a.m. to 2 p.m., so walk earlier or later when you can."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa protector de amplio espectro FPS 30 o más y reaplícalo cada 2 horas o tras sudar. El sol es más fuerte de 10:00 a 14:00, así que camina antes o después cuando puedas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisez un écran large spectre SPF 30 ou plus et remettez-en toutes les 2 heures ou après avoir transpiré. Le soleil tape le plus fort de 10 h à 14 h : marchez plus tôt ou plus tard si possible."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SPF30以上のブロードスペクトラムの日焼け止めを使い、2時間ごとや汗をかいた後に塗りなおしましょう。日差しがいちばん強いのは10時〜14時なので、できればその前後に歩きましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use protetor de amplo espectro FPS 30 ou mais e reaplique a cada 2 horas ou depois de suar. O sol é mais forte das 10h às 14h, então caminhe mais cedo ou mais tarde quando puder."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 SPF 30 或以上的广谱防晒霜，每 2 小时或出汗后补涂。上午 10 点到下午 2 点阳光最强，能的话早点或晚点再出门走。"
+          }
+        }
+      }
+    },
+    "gear_sun.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonne mit Köpfchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Be sun smart"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuídate del sol"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protégez-vous du soleil"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日差しに気をつけよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuidado com o sol"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "聪明防晒"
+          }
+        }
+      }
+    },
+    "gear_weather.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An heißen Tagen verleg deinen Spaziergang auf den frühen Morgen oder Abend. Bei Glätte mach kurze Schritte mit flachem Fuß oder wechsle zu einer Aktivität drinnen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On hot days, move your walk to the early morning or evening. On icy days, take short, flat-footed steps, or swap in an indoor activity."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los días de calor, pasa tu paseo a primera hora de la mañana o a la tarde-noche. Los días de hielo, da pasos cortos y con el pie plano, o cámbialo por una actividad bajo techo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par forte chaleur, marchez tôt le matin ou le soir. Par temps verglacé, faites de petits pas, pied à plat, ou choisissez une activité en intérieur."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暑い日は散歩を早朝か夕方に。凍った日は足裏全体で小さく歩くか、室内の運動に切りかえましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em dias quentes, passe sua caminhada para o começo da manhã ou para a noite. Em dias de gelo, dê passos curtos com o pé chato, ou troque por uma atividade em ambiente fechado."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天热时，把散步挪到清晨或傍晚。结冰的日子，用整个脚掌小步走，或者换成室内活动。"
+          }
+        }
+      }
+    },
+    "gear_weather.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plane fürs Wetter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan for the weather"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planifica según el tiempo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adaptez-vous à la météo"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "天気に合わせて計画しよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planeje conforme o tempo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "看天气做计划"
+          }
+        }
+      }
+    },
+    "hab_celebrate.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ziel erreicht? Nimm dir einen Moment, um es zu genießen. Kleine Feiern machen Lust, es morgen wieder zu tun."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hit your goal? Take a moment to enjoy it. Little celebrations make you want to do it again tomorrow."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Cumpliste tu meta? Tómate un momento para disfrutarlo. Las pequeñas celebraciones te dan ganas de repetir mañana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objectif atteint ? Prenez un moment pour en profiter. Les petites célébrations donnent envie de recommencer demain."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標を達成したら、少し時間をとって味わいましょう。小さなお祝いが、明日もやろうという気持ちにつながります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bateu a meta? Tire um momento para curtir. Pequenas comemorações dão vontade de repetir amanhã."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "达成目标了？花点时间享受一下。小小的庆祝会让你明天还想再来。"
+          }
+        }
+      }
+    },
+    "hab_celebrate.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feiere Erfolge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celebrate wins"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Celebra tus logros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fêtez vos réussites"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成功をお祝いしよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comemore as vitórias"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "庆祝每次成功"
+          }
+        }
+      }
+    },
+    "hab_miss_once.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine UCL-Studie fand, dass neue Gewohnheiten im Schnitt 66 Tage brauchen, bis sie automatisch laufen, und ein einzelner ausgelassener Tag warf niemanden zurück. Lass nur aus einem Aussetzer keine lange Pause werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A UCL study found new habits took 66 days on average to become automatic, and missing a single day didn't set people back. Just don't let one miss turn into a long break."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un estudio del UCL halló que los nuevos hábitos tardaban de media 66 días en volverse automáticos, y saltarse un solo día no hacía retroceder. Solo evita que un fallo se convierta en un parón largo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une étude de l’UCL a montré qu’une nouvelle habitude met en moyenne 66 jours à devenir automatique, et qu’un seul jour manqué ne fait pas reculer. Évitez juste qu’un raté devienne une longue pause."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UCLの研究では、新しい習慣が自然にできるようになるまで平均66日かかり、1日休んでも後退しませんでした。1回の休みを長いお休みにしないことだけ気をつけましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um estudo da UCL mostrou que novos hábitos levaram em média 66 dias para virar automáticos, e perder um único dia não atrapalhou ninguém. Só não deixe uma falha virar uma pausa longa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "伦敦大学学院的一项研究发现，新习惯平均需要 66 天才会变成自动的，而错过一天并不会让人倒退。只是别让一次错过变成长时间中断。"
+          }
+        }
+      }
+    },
+    "hab_miss_once.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein verpasster Tag ist okay"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing one day is okay"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fallar un día no pasa nada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rater un jour, ce n’est pas grave"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1日休んでも大丈夫"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perder um dia tudo bem"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "错过一天没关系"
+          }
+        }
+      }
+    },
+    "hab_schedule.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocke eine feste Zeit und einen Ort für deinen Spaziergang, wie einen Termin. Vorher zu entscheiden, wann und wo, ist das Herz eines Wenn-dann-Plans, einer der am besten erprobten Gewohnheits-Tricks."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block a set time and place for your walk, like a meeting. Deciding when and where ahead of time is the heart of an if-then plan, one of the best-tested habit tricks."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserva una hora y un lugar fijos para tu paseo, como si fuera una reunión. Decidir cuándo y dónde de antemano es el corazón de un plan «si... entonces», uno de los trucos de hábitos más probados."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réservez une heure et un lieu précis pour votre marche, comme une réunion. Décider à l’avance quand et où, c’est le cœur du plan « si… alors », l’une des astuces d’habitude les plus éprouvées."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会議のように、散歩の時間と場所をあらかじめ押さえましょう。いつ、どこでやるかを先に決めるのが「もし〜なら」プランの核心で、もっともよく検証された習慣づくりのコツのひとつです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reserve um horário e um lugar fixos para sua caminhada, como uma reunião. Decidir quando e onde com antecedência é o coração do plano \"se... então\", um dos truques de hábito mais testados."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "像安排会议一样，为散步定下固定的时间和地点。提前决定何时何地，是“如果……就……”计划的核心，也是经过最多验证的习惯技巧之一。"
+          }
+        }
+      }
+    },
+    "hab_schedule.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leg Zeit und Ort fest"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name the time and place"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fija hora y lugar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixez l’heure et le lieu"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間と場所を決めよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defina hora e lugar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定好时间和地点"
+          }
+        }
+      }
+    },
+    "hab_shoes_ready.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stell deine Schuhe an die Tür und leg deine Sachen an einen festen Platz. Jede kleine Hürde weniger zwischen dir und der Tür macht das Losgehen wahrscheinlicher."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave your shoes by the door and your gear in one spot. Every small step you remove between you and the door makes going more likely."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja las zapatillas junto a la puerta y tu equipo en un mismo sitio. Cada pequeño obstáculo que quitas entre tú y la puerta hace más probable que salgas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laissez vos chaussures près de la porte et votre équipement au même endroit. Chaque petite étape en moins entre vous et la porte rend la sortie plus probable."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "靴はドアのそばに、運動グッズは1か所にまとめておきましょう。あなたとドアの間の小さな手間を1つ減らすごとに、出かけやすくなります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixe o tênis perto da porta e seus itens num só lugar. Cada pequeno passo que você tira entre você e a porta torna sair mais provável."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把鞋放在门边，把装备放在同一个地方。你和门之间每少一个小障碍，出门的可能性就更大。"
+          }
+        }
+      }
+    },
+    "hab_shoes_ready.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach den Start leicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make starting easy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pónselo fácil a empezar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facilitez le départ"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "始めやすくしよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Facilite o começo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让开始变容易"
+          }
+        }
+      }
+    },
+    "hab_small_goal.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer einen Schrittzähler nutzte, ging laut einem Stanford-Review etwa 2.000 bis 2.500 Schritte mehr pro Tag, und ein Schrittziel war ein Hauptgrund dafür. Genau dafür ist Pip da."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People who used a step counter walked about 2,000 to 2,500 more steps a day in a Stanford review, and having a step goal was a key reason why. That's exactly what Pip is for."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quienes usaban un podómetro caminaban unos 2000 a 2500 pasos más al día según una revisión de Stanford, y tener una meta de pasos era una razón clave. Justo para eso está Pip."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les personnes équipées d’un podomètre marchaient environ 2 000 à 2 500 pas de plus par jour selon une revue de Stanford, et avoir un objectif de pas était une raison clé. C’est justement le rôle de Pip."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スタンフォード大学のレビューでは、歩数計を使った人は1日に約2,000〜2,500歩多く歩いていて、歩数の目標があることが大きな理由でした。まさにPipの出番です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quem usava um contador de passos caminhava cerca de 2.000 a 2.500 passos a mais por dia em uma revisão de Stanford, e ter uma meta de passos foi um motivo-chave. É exatamente para isso que o Pip existe."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "斯坦福大学的一项综述发现，使用计步器的人每天多走约 2,000 到 2,500 步，而有步数目标是关键原因。这正是 Pip 的用处。"
+          }
+        }
+      }
+    },
+    "hab_small_goal.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Setz dir ein Schrittziel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set a step goal"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ponte una meta de pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixez-vous un objectif de pas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歩数の目標を決めよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defina uma meta de passos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "定个步数目标"
+          }
+        }
+      }
+    },
+    "hab_stack.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schreib ihn so: „Wenn ich meinen Morgenkaffee getrunken habe, dann gehe ich 10 Minuten.“ In 94 Studien hatten solche Wenn-dann-Pläne einen mittleren bis großen Effekt aufs Erreichen von Zielen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write it as \"If it's after my morning coffee, then I'll walk for 10 minutes.\" Across 94 studies, if-then plans like this had a medium-to-large effect on reaching goals."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escríbelo así: \"Si acabo el café de la mañana, entonces camino 10 minutos.\" En 94 estudios, los planes «si... entonces» como este tuvieron un efecto de medio a grande para lograr metas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrivez-le ainsi : « Si j’ai fini mon café du matin, alors je marche 10 minutes. » Sur 94 études, ce type de plan a eu un effet moyen à fort sur l’atteinte des objectifs."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「朝のコーヒーを飲み終えたら、10分歩く」のように書きましょう。94の研究で、このような「もし〜なら」プランは目標達成に中〜大の効果がありました。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escreva assim: \"Se eu terminar meu café da manhã, então vou caminhar 10 minutos.\" Em 94 estudos, planos \"se... então\" como esse tiveram efeito de médio a grande para atingir metas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这样写：“如果我喝完早上的咖啡，就去走 10 分钟。”在 94 项研究中，这类“如果……就……”计划对实现目标有中到大的效果。"
+          }
+        }
+      }
+    },
+    "hab_stack.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach einen Wenn-dann-Plan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make an if-then plan"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz un plan «si... entonces»"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites un plan « si… alors »"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「もし〜なら」プランを作ろう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faça um plano \"se... então\""
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制定“如果……就……”计划"
+          }
+        }
+      }
+    },
+    "hab_track.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das CDC-Ziel sind 150 Minuten moderate Bewegung pro Woche. Das sind 30 Minuten an 5 Tagen oder etwa 22 Minuten am Tag. Sieh in deinem Wochendiagramm nach, wie nah du dran bist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The CDC goal is 150 minutes of moderate activity a week. That's 30 minutes on 5 days, or about 22 minutes a day. Check your weekly chart to see how close you are."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La meta de los CDC son 150 minutos de actividad moderada a la semana. Eso son 30 minutos 5 días, o unos 22 minutos al día. Mira tu gráfica semanal para ver cuánto te falta."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’objectif des CDC est de 150 minutes d’activité modérée par semaine. Soit 30 minutes 5 jours, ou environ 22 minutes par jour. Regardez votre graphique de la semaine pour voir où vous en êtes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CDCの目標は週150分の中強度の運動です。5日間30分ずつ、または1日約22分。週のグラフで、あとどれくらいか確認しましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A meta do CDC é 150 minutos de atividade moderada por semana. São 30 minutos em 5 dias, ou cerca de 22 minutos por dia. Veja seu gráfico semanal para saber quanto falta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "美国疾控中心的目标是每周 150 分钟中等强度活动。也就是 5 天每天 30 分钟，或每天约 22 分钟。看看你的每周图表，离目标还有多远。"
+          }
+        }
+      }
+    },
+    "hab_track.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Denk in Wochen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Think in weeks"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piensa en semanas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pensez en semaines"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "週単位で考えよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pense em semanas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以周为单位思考"
+          }
+        }
+      }
+    },
+    "mix_bike_seat.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ist das Pedal ganz unten, sollte das Knie etwa 25 bis 35 Grad gebeugt sein. Schnelltest: Mit der Ferse auf dem unteren Pedal sollte das Bein fast gestreckt sein, ohne dass die Hüfte kippt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "With the pedal at its lowest point, your knee should bend about 25 to 35 degrees. Quick check: with your heel on the pedal at the bottom, your leg should be almost straight without your hips rocking."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con el pedal en su punto más bajo, la rodilla debería doblarse unos 25 a 35 grados. Prueba rápida: con el talón en el pedal abajo, la pierna debería quedar casi recta sin que la cadera se balancee."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pédale au point le plus bas, votre genou doit être plié d’environ 25 à 35 degrés. Test rapide : talon sur la pédale en bas, la jambe doit être presque tendue sans que les hanches basculent."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペダルがいちばん下のとき、ひざが約25〜35度曲がるのが目安。簡単チェック：かかとを下のペダルにのせたとき、腰がゆれずに脚がほぼまっすぐになればOKです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Com o pedal no ponto mais baixo, o joelho deve dobrar cerca de 25 a 35 graus. Teste rápido: com o calcanhar no pedal embaixo, a perna deve ficar quase reta sem o quadril balançar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "踏板踩到最低点时，膝盖应弯曲约 25 到 35 度。快速检查：脚跟踩在最低处的踏板上，腿应几乎伸直，且臀部不左右摇晃。"
+          }
+        }
+      }
+    },
+    "mix_bike_seat.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stell die Sattelhöhe ein"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set your saddle height"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajusta la altura del sillín"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglez la hauteur de selle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サドルの高さを合わせよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajuste a altura do selim"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调好车座高度"
+          }
+        }
+      }
+    },
+    "mix_cross_train.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die CDC empfehlen 150 Minuten moderate Bewegung pro Woche plus Muskeltraining an mindestens 2 Tagen. Kniebeugen, Ausfallschritte, Liegestütze an der Wand oder Einkäufe die Treppe hochtragen zählen alle."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The CDC recommends 150 minutes of moderate activity a week plus muscle strengthening on at least 2 days. Squats, lunges, push-ups against a wall or carrying groceries upstairs all count."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los CDC recomiendan 150 minutos de actividad moderada a la semana más ejercicios de fuerza al menos 2 días. Sentadillas, zancadas, flexiones contra la pared o subir la compra por las escaleras cuentan."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les CDC recommandent 150 minutes d’activité modérée par semaine plus du renforcement musculaire au moins 2 jours. Squats, fentes, pompes contre un mur ou monter les courses par l’escalier, tout compte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CDCは、週150分の中強度の運動に加えて、週2日以上の筋トレをすすめています。スクワット、ランジ、壁を使った腕立て、買い物袋を持って階段をのぼるのも立派な筋トレです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O CDC recomenda 150 minutos de atividade moderada por semana mais fortalecimento muscular em pelo menos 2 dias. Agachamentos, avanços, flexões na parede ou subir as compras pela escada, tudo conta."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "美国疾控中心建议每周 150 分钟中等强度活动，外加至少 2 天的肌肉力量训练。深蹲、弓步、扶墙俯卧撑，或者把买的东西提上楼，都算。"
+          }
+        }
+      }
+    },
+    "mix_cross_train.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 Krafttage dazu"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add 2 strength days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suma 2 días de fuerza"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez 2 jours de renforcement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "筋トレを週2日プラス"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inclua 2 dias de força"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周加 2 天力量训练"
+          }
+        }
+      }
+    },
+    "mix_dance_break.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zwei oder drei flotte Songs ergeben etwa 10 Minuten Bewegung. Wenn du beim Tanzen sprechen, aber nicht singen kannst, zählt es als moderate Bewegung für deine 150 Minuten pro Woche."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two or three upbeat songs make about 10 minutes of movement. If you can talk but not sing while you dance, it counts as moderate activity toward your 150 minutes a week."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dos o tres canciones animadas son unos 10 minutos de movimiento. Si puedes hablar pero no cantar mientras bailas, cuenta como actividad moderada para tus 150 minutos semanales."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux ou trois chansons entraînantes font environ 10 minutes de mouvement. Si vous pouvez parler mais pas chanter en dansant, cela compte comme activité modérée pour vos 150 minutes par semaine."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ノリのいい曲を2〜3曲で約10分の運動になります。踊りながら話せるけれど歌えないなら、週150分の中強度の運動にカウントされます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duas ou três músicas animadas dão uns 10 minutos de movimento. Se você consegue falar mas não cantar enquanto dança, conta como atividade moderada para seus 150 minutos semanais."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两三首欢快的歌大约就是 10 分钟的运动。如果跳舞时能说话但唱不了歌，就算作中等强度活动，计入你每周的 150 分钟。"
+          }
+        }
+      }
+    },
+    "mix_dance_break.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach eine Tanzpause"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Have a dance break"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz una pausa para bailar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites une pause danse"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ダンス休憩をしよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faça uma pausa para dançar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来段舞蹈休息"
+          }
+        }
+      }
+    },
+    "mix_low_impact.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freizeitschwimmen und Radfahren unter 16 km/h zählen als moderate Bewegung und schonen die Gelenke. Eine gute Alternative an Tagen mit schweren Beinen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recreational swimming and cycling under 10 mph count as moderate activity and are gentle on your joints. They're a smart swap on days your legs feel heavy."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nadar por ocio y pedalear a menos de 16 km/h cuentan como actividad moderada y cuidan tus articulaciones. Son un buen cambio los días que notas las piernas pesadas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La natation de loisir et le vélo à moins de 16 km/h comptent comme activité modérée et ménagent les articulations. Un bon choix les jours où vos jambes sont lourdes."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "レジャーの水泳や時速16km未満のサイクリングは中強度の運動で、関節にもやさしいです。脚が重い日のかわりにぴったり。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nadar por lazer e pedalar a menos de 16 km/h contam como atividade moderada e são gentis com as articulações. Uma boa troca nos dias de pernas pesadas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休闲游泳和时速低于 16 公里的骑行都算中等强度活动，而且对关节很温和。腿发沉的日子拿来替换正合适。"
+          }
+        }
+      }
+    },
+    "mix_low_impact.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelenkschonende Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low impact days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Días de bajo impacto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des jours en douceur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ひざにやさしい日"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dias de baixo impacto"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低冲击的日子"
+          }
+        }
+      }
+    },
+    "mix_swim_breathe.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blas langsam Blasen durch Nase oder Mund aus, solange dein Gesicht im Wasser ist. Wenn du dich zum Atmen drehst, ist die Lunge schon leer, und ein kurzer Atemzug reicht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blow bubbles out slowly through your nose or mouth while your face is in the water. When you turn to breathe, your lungs are already empty, so a quick breath in is all you need."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Echa burbujas despacio por la nariz o la boca mientras tienes la cara en el agua. Cuando giras para respirar, tus pulmones ya están vacíos y solo necesitas una inspiración rápida."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soufflez des bulles lentement par le nez ou la bouche, le visage dans l’eau. Quand vous tournez la tête pour respirer, vos poumons sont déjà vides : une inspiration rapide suffit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顔を水につけている間に、鼻か口からゆっくり泡をはき出しましょう。息つぎで顔を向けたときには肺がもう空なので、さっと吸うだけですみます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solte bolhas devagar pelo nariz ou pela boca com o rosto na água. Quando virar para respirar, seus pulmões já estarão vazios, e basta uma inspiração rápida."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "脸在水里时，用鼻子或嘴慢慢吐泡泡。转头换气时，肺里已经空了，只需快速吸一口气。"
+          }
+        }
+      }
+    },
+    "mix_swim_breathe.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unter Wasser ausatmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Breathe out underwater"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suelta el aire bajo el agua"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expirez sous l’eau"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水の中で息をはこう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solte o ar debaixo d’água"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在水下呼气"
+          }
+        }
+      }
+    },
+    "mix_try_new.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bahnen schwimmen, Radfahren schneller als 16 km/h und Seilspringen sind intensiv. Die CDC werten 75 intensive Minuten pro Woche wie 150 moderate, jede Minute zählt also fast doppelt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swimming laps, cycling faster than 10 mph and jumping rope are vigorous. The CDC counts 75 vigorous minutes a week the same as 150 moderate ones, so each minute counts about double."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nadar largos, ir en bici a más de 16 km/h y saltar a la comba son actividades intensas. Los CDC cuentan 75 minutos intensos a la semana igual que 150 moderados, así que cada minuto vale casi el doble."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nager des longueurs, pédaler à plus de 16 km/h ou sauter à la corde, c’est intense. Les CDC comptent 75 minutes intenses par semaine comme 150 modérées : chaque minute vaut presque double."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "水泳で往復する、時速16km以上で自転車をこぐ、なわとびは強度の高い運動です。CDCは週75分の高強度を中強度150分と同じとみなすので、1分がほぼ2倍の価値になります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nadar ida e volta, pedalar a mais de 16 km/h e pular corda são vigorosos. O CDC conta 75 minutos vigorosos por semana como 150 moderados, então cada minuto vale quase o dobro."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游泳往返、骑车时速超过 16 公里、跳绳都属于高强度。美国疾控中心把每周 75 分钟高强度等同于 150 分钟中等强度，所以每分钟大约顶两分钟。"
+          }
+        }
+      }
+    },
+    "mix_try_new.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intensiv spart Zeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go vigorous to save time"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ve a tope para ahorrar tiempo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Misez sur l’intensité pour gagner du temps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "強めの運動で時短"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vá no vigoroso para ganhar tempo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高强度更省时"
+          }
+        }
+      }
+    },
+    "mix_weekend.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trag jedes Wochenende einen aktiven Ausflug ein, etwa eine Radtour zum Café oder eine Wanderung. Zwei Stunden draußen decken auch die 120 Minuten Natur pro Woche ab, die mit mehr Wohlbefinden verbunden sind."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put one active outing on the calendar each weekend, like a bike ride to a cafe or a hike. Two hours outside also covers the 120 minutes of nature a week linked to better wellbeing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apunta una salida activa cada fin de semana, como ir en bici a un café o hacer una ruta. Dos horas al aire libre cubren además los 120 minutos semanales de naturaleza ligados a un mayor bienestar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notez une sortie active chaque week-end, comme un tour à vélo jusqu’à un café ou une randonnée. Deux heures dehors couvrent aussi les 120 minutes de nature par semaine liées au bien-être."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "毎週末、カフェまでサイクリングやハイキングなど、体を動かすおでかけを1つ予定に入れましょう。外で2時間過ごせば、幸福感とつながる週120分の自然時間もクリアできます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coloque um passeio ativo na agenda todo fim de semana, como pedalar até um café ou fazer uma trilha. Duas horas ao ar livre também cobrem os 120 minutos semanais de natureza ligados a mais bem-estar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每个周末在日程里安排一次活跃的出游，比如骑车去咖啡馆或去徒步。在户外待两小时，也正好凑够与幸福感相关的每周 120 分钟自然时光。"
+          }
+        }
+      }
+    },
+    "mix_weekend.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan einen Wochenendausflug"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan a weekend outing"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planea una salida de fin de semana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévoyez une sortie le week-end"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "週末のおでかけを計画しよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planeje um passeio no fim de semana"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安排一次周末出游"
+          }
+        }
+      }
+    },
+    "rec_calf_stretch.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leg die Hände an eine Wand, stell einen Fuß nach hinten, lass diese Ferse am Boden und lehn dich vor, bis du leichte Spannung spürst. Halte 10 bis 30 Sekunden pro Seite."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Put your hands on a wall, step one foot back, keep that heel down and lean in until you feel mild tightness. Hold for 10 to 30 seconds on each side."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoya las manos en una pared, lleva un pie atrás, mantén ese talón en el suelo e inclínate hasta notar una tensión leve. Aguanta de 10 a 30 segundos por lado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mains contre un mur, reculez un pied, gardez ce talon au sol et penchez-vous jusqu’à sentir une légère tension. Tenez 10 à 30 secondes de chaque côté."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "壁に手をついて片足を後ろに引き、そのかかとを床につけたまま、軽く張るまで体を前に倒します。左右それぞれ10〜30秒キープ。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apoie as mãos na parede, leve um pé para trás, mantenha esse calcanhar no chão e incline-se até sentir uma leve tensão. Segure de 10 a 30 segundos de cada lado."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "双手扶墙，一只脚向后迈，保持这只脚跟着地，身体前倾到感觉微微紧绷。每侧保持 10 到 30 秒。"
+          }
+        }
+      }
+    },
+    "rec_calf_stretch.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dehn deine Waden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stretch your calves"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estira los gemelos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étirez vos mollets"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ふくらはぎを伸ばそう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alongue a panturrilha"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拉伸小腿"
+          }
+        }
+      }
+    },
+    "rec_cool_down.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Forschungsreview fand, dass Auslaufen weder Muskelkater noch Verletzungen verhindert. Aber ein paar Minuten lockeres Gehen helfen Puls und Atmung, sich schneller zu beruhigen, und die meisten fühlen sich damit besser."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A research review found cool-downs don't prevent soreness or injury. But a few minutes of easy walking helps your heart rate and breathing settle faster, and most people say it feels better."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una revisión científica halló que la vuelta a la calma no evita las agujetas ni las lesiones. Pero unos minutos de caminata suave ayudan a que el pulso y la respiración se calmen antes, y casi todo el mundo dice que sienta mejor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une revue de recherches a montré que le retour au calme n’évite ni courbatures ni blessures. Mais quelques minutes de marche tranquille aident le cœur et la respiration à se calmer plus vite, et la plupart des gens se sentent mieux."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "研究のレビューでは、クールダウンで筋肉痛やけがは防げないとわかりました。でも数分ゆっくり歩くと心拍と呼吸が早く落ち着き、たいていの人は気持ちいいと感じます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma revisão de pesquisas mostrou que desaquecer não evita dor muscular nem lesões. Mas alguns minutos de caminhada leve ajudam os batimentos e a respiração a se acalmarem mais rápido, e a maioria das pessoas diz que se sente melhor."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一项研究综述发现，整理运动并不能预防酸痛或受伤。但几分钟轻松慢走能让心率和呼吸更快平复，大多数人也觉得这样更舒服。"
+          }
+        }
+      }
+    },
+    "rec_cool_down.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auslaufen zum Durchatmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cool down to catch your breath"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vuelve a la calma para recuperar el aliento"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Récupérez pour reprendre votre souffle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "クールダウンで息を整えよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desacelere para recuperar o fôlego"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放松整理，平复呼吸"
+          }
+        }
+      }
+    },
+    "rec_foot_care.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolliere nach langen Spaziergängen deine Füße und decke heiße Stellen ab, bevor Blasen entstehen. Funktionssocken und eine Daumenbreite Platz vor den Zehen helfen gegen Reibung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check your feet after long walks and cover any hot spots before they turn into blisters. Moisture-wicking socks and a thumb's width of room at the toes help prevent rubbing."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revisa tus pies tras paseos largos y cubre las zonas que roza antes de que se conviertan en ampollas. Los calcetines transpirables y un dedo de espacio en la punta ayudan a evitar el roce."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez vos pieds après une longue marche et protégez les zones qui chauffent avant qu’elles ne deviennent des ampoules. Des chaussettes respirantes et un pouce d’espace devant les orteils limitent les frottements."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "長く歩いた後は足をチェックし、熱をもった場所はまめになる前に保護しましょう。汗を吸って逃がす靴下と、つま先に親指1本分のゆとりがあると、こすれを防げます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confira os pés depois de caminhadas longas e proteja os pontos quentes antes que virem bolhas. Meias que absorvem o suor e um dedo de espaço na ponta do tênis ajudam a evitar atrito."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "长时间走路后检查双脚，在发热的地方变成水泡之前把它护住。排汗的袜子，以及脚趾前留出一指宽的空间，都能减少摩擦。"
+          }
+        }
+      }
+    },
+    "rec_foot_care.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blasen früh stoppen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop blisters early"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frena las ampollas a tiempo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppez les ampoules à temps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "まめは早めに防ごう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evite bolhas cedo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "及早预防水泡"
+          }
+        }
+      }
+    },
+    "rec_mobility.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach längerem Sitzen mach 10 langsame Kreise mit jedem Knöchel, der Hüfte und den Schultern. Das dauert etwa 2 Minuten und ist ein toller Start für jeden Spaziergang."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After sitting for a while, do 10 slow circles with each ankle, your hips and your shoulders. It takes about 2 minutes and makes a great start to any walk."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de estar un rato sentado, haz 10 círculos lentos con cada tobillo, la cadera y los hombros. Lleva unos 2 minutos y es un gran comienzo para cualquier paseo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après être resté assis un moment, faites 10 cercles lents avec chaque cheville, les hanches et les épaules. Ça prend environ 2 minutes et c’est un super début de balade."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "しばらく座っていたら、足首、腰、肩をそれぞれゆっくり10回まわしましょう。約2分で終わり、どんな散歩にもぴったりのスタートになります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois de ficar sentado um tempo, faça 10 círculos lentos com cada tornozelo, o quadril e os ombros. Leva cerca de 2 minutos e é um ótimo começo para qualquer caminhada."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "坐了一段时间后，每侧脚踝、髋部和肩膀各慢慢转 10 圈。大约只要 2 分钟，是开始任何散步的好方法。"
+          }
+        }
+      }
+    },
+    "rec_mobility.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In 2 Minuten locker werden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loosen up in 2 minutes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suéltate en 2 minutos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dérouillez-vous en 2 minutes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2分でほぐそう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solte o corpo em 2 minutos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 分钟活动开"
+          }
+        }
+      }
+    },
+    "rec_rest_days.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei Couch to 5K läufst du an 3 Tagen pro Woche mit einem Ruhetag dazwischen. Ein gutes Muster für jedes harte Training. An Ruhetagen hält ein lockerer Spaziergang deine Serie am Leben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couch to 5K has you run 3 days a week with a rest day between runs. It's a good pattern for any hard workout. On rest days, an easy walk still keeps your streak going."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couch to 5K te pone a correr 3 días por semana con un día de descanso entre carreras. Es buen patrón para cualquier entreno duro. En los días de descanso, un paseo suave mantiene tu racha."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couch to 5K vous fait courir 3 jours par semaine avec un jour de repos entre deux sorties. Un bon rythme pour tout entraînement difficile. Les jours de repos, une marche tranquille entretient votre série."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「Couch to 5K」では週3日走り、ランの間に休みを1日はさみます。きつい運動ならどれにも使えるパターンです。休みの日も軽く歩けば、連続記録は続きます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Couch to 5K faz você correr 3 dias por semana com um dia de descanso entre as corridas. É um bom padrão para qualquer treino puxado. Nos dias de descanso, uma caminhada leve mantém sua sequência."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couch to 5K 让你每周跑 3 天，两次跑步之间休息一天。这对任何高强度训练都是好模式。休息日轻松散个步，也能保住你的连续记录。"
+          }
+        }
+      }
+    },
+    "rec_rest_days.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plane deine Ruhetage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plan your rest days"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planea tus días de descanso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planifiez vos jours de repos"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "休みの日を決めよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planeje seus dias de descanso"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安排好休息日"
+          }
+        }
+      }
+    },
+    "rec_roll.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Analyse von 21 Studien aus dem Jahr 2019 ergab, dass die Faszienrolle nach dem Training den Muskelkater etwas lindert und vor dem Training ein wenig Beweglichkeit bringt. Ein nettes Extra, kein Muss."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A 2019 analysis of 21 studies found foam rolling after exercise slightly eased muscle soreness, and rolling before exercise gave a small boost in flexibility. Think of it as a nice extra, not a must."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un análisis de 2019 de 21 estudios halló que usar rodillo de espuma tras el ejercicio alivió un poco las agujetas, y usarlo antes dio un pequeño extra de flexibilidad. Tómalo como un extra agradable, no como algo obligatorio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une analyse de 21 études publiée en 2019 a montré que le rouleau de massage après l’effort soulage un peu les courbatures, et qu’avant l’effort il donne un petit gain de souplesse. Un bonus agréable, pas une obligation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "21の研究をまとめた2019年の分析では、運動後のフォームローラーで筋肉痛が少しやわらぎ、運動前に使うと柔軟性が少し上がりました。必須ではなく、うれしいおまけと考えましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma análise de 2019 com 21 estudos mostrou que usar rolo de espuma depois do exercício aliviou um pouco a dor muscular, e usar antes deu um pequeno ganho de flexibilidade. Pense nisso como um extra gostoso, não uma obrigação."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2019 年一项汇总 21 项研究的分析发现，运动后用泡沫轴能稍微缓解肌肉酸痛，运动前用则能小幅提升柔韧性。把它当作锦上添花，而不是必需品。"
+          }
+        }
+      }
+    },
+    "rec_roll.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faszienrolle gegen Muskelkater"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foam roll for soreness"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rodillo para las agujetas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le rouleau contre les courbatures"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "筋肉痛にフォームローラー"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rolo para a dor muscular"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用泡沫轴缓解酸痛"
+          }
+        }
+      }
+    },
+    "rec_warm_up.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der NHS-Plan Couch to 5K beginnt jede Einheit mit 5 Minuten zügigem Gehen. Ein sanfter Start bringt den Puls langsam hoch, und die ersten Laufminuten fallen leichter."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The NHS Couch to 5K plan starts every session with a 5-minute brisk walk. Easing in raises your heart rate gradually, so the first minutes of running feel easier."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El plan Couch to 5K del NHS empieza cada sesión con 5 minutos de caminata rápida. Empezar suave sube el pulso poco a poco y los primeros minutos de carrera se hacen más fáciles."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le programme Couch to 5K du NHS commence chaque séance par 5 minutes de marche rapide. Démarrer doucement fait monter le cœur progressivement, et les premières minutes de course semblent plus faciles."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NHSの「Couch to 5K」では、毎回5分の早歩きから始めます。ゆっくり始めると心拍数が少しずつ上がり、走り始めの数分がラクになります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O plano Couch to 5K do NHS começa toda sessão com 5 minutos de caminhada rápida. Começar devagar sobe os batimentos aos poucos, e os primeiros minutos de corrida ficam mais fáceis."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NHS 的 Couch to 5K 计划每次训练都从 5 分钟快走开始。慢慢进入状态能让心率逐步上升，跑步的头几分钟也会更轻松。"
+          }
+        }
+      }
+    },
+    "rec_warm_up.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 Minuten aufwärmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warm up for 5 minutes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calienta 5 minutos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Échauffez-vous 5 minutes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5分間ウォームアップ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aqueça por 5 minutos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "热身 5 分钟"
+          }
+        }
+      }
+    },
+    "run_listen_body.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normaler Muskelkater fühlt sich dumpf an und vergeht in ein, zwei Tagen. Stechender Schmerz, Schmerz, der deine Bewegung verändert, oder der beim Weitermachen schlimmer wird, ist dein Signal aufzuhören und es abklären zu lassen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Normal soreness feels dull and fades within a day or two. Sharp pain, pain that changes how you move, or pain that gets worse as you go is your signal to stop and get it checked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las agujetas normales son sordas y se van en un día o dos. Un dolor agudo, que cambia tu forma de moverte o que empeora a medida que avanzas es la señal para parar y que te lo revisen."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les courbatures normales sont sourdes et passent en un jour ou deux. Une douleur vive, qui change votre façon de bouger ou qui empire en continuant, c’est le signal pour arrêter et consulter."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ふつうの筋肉痛は鈍い痛みで、1〜2日で消えます。鋭い痛み、動き方が変わってしまう痛み、続けるほど悪化する痛みは、やめて診てもらうサインです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A dor muscular normal é surda e passa em um ou dois dias. Dor aguda, dor que muda seu jeito de se mexer ou que piora conforme você continua é o sinal para parar e procurar avaliação."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常的肌肉酸痛是钝痛，一两天就会消退。尖锐的疼痛、让你走路姿势改变的疼痛，或越动越疼，都是该停下来去检查的信号。"
+          }
+        }
+      }
+    },
+    "run_listen_body.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guter oder schlechter Schmerz?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Know good pain from bad"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Distingue el dolor bueno del malo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bonne ou mauvaise douleur ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "良い痛みと悪い痛みを見分けよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dor boa ou dor ruim?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分清好疼和坏疼"
+          }
+        }
+      }
+    },
+    "run_relax_shoulders.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit der Müdigkeit kriecht die Anspannung hoch. Lass alle 10 Minuten die Schultern sinken, lockere die Hände, als hieltest du einen Chip, ohne ihn zu zerbrechen, und schwing die Arme vor und zurück, nicht quer vor dem Körper."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tension creeps up as you tire. Every 10 minutes, drop your shoulders, loosen your hands as if you're holding a chip without breaking it, and swing your arms forward and back, not across your body."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tensión sube cuando te cansas. Cada 10 minutos, baja los hombros, suelta las manos como si sujetaras una patata frita sin romperla y balancea los brazos hacia delante y atrás, no cruzando el cuerpo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tension monte avec la fatigue. Toutes les 10 minutes, baissez les épaules, desserrez les mains comme si vous teniez une chips sans la casser, et balancez les bras d’avant en arrière, pas en travers du corps."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "疲れてくると体に力が入ります。10分ごとに肩を下げ、ポテトチップスを割らずに持つくらいに手をゆるめ、腕は体の前を横切らず前後にふりましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A tensão sobe quando você cansa. A cada 10 minutos, abaixe os ombros, solte as mãos como se segurasse uma batatinha sem quebrar, e balance os braços para frente e para trás, não cruzando o corpo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "累了以后身体会不自觉地紧绷。每 10 分钟沉一下肩，双手放松得像捏着一片薯片又不捏碎它，手臂前后摆动，不要横过身体。"
+          }
+        }
+      }
+    },
+    "run_relax_shoulders.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schultern locker lassen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relax your shoulders"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaja los hombros"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relâchez les épaules"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "肩の力を抜こう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relaxe os ombros"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放松肩膀"
+          }
+        }
+      }
+    },
+    "run_short_steps.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim gleichen Tempo mit 5 bis 10 % höherer Schrittfrequenz sank die Belastung der Knie in einer Studie der University of Wisconsin um etwa 20 bis 34 %. Zähle 1 Minute lang deine Schritte und versuch dann ein paar mehr."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running at the same speed with a 5 to 10% higher step rate cut the load on the knees by about 20 to 34% in a University of Wisconsin study. Count your steps for 1 minute, then try adding a few more."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correr a la misma velocidad con una cadencia un 5 a 10% mayor redujo la carga en las rodillas un 20 a 34% en un estudio de la Universidad de Wisconsin. Cuenta tus pasos durante 1 minuto y prueba a añadir unos pocos más."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Courir à la même vitesse avec une cadence 5 à 10 % plus élevée a réduit la charge sur les genoux d’environ 20 à 34 % dans une étude de l’Université du Wisconsin. Comptez vos pas pendant 1 minute, puis essayez d’en ajouter quelques-uns."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウィスコンシン大学の研究では、同じ速さでピッチを5〜10%上げると、ひざへの負担が約20〜34%減りました。1分間の歩数を数えて、少しだけ増やしてみましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correr na mesma velocidade com cadência 5 a 10% maior reduziu a carga nos joelhos em cerca de 20 a 34% em um estudo da Universidade de Wisconsin. Conte seus passos por 1 minuto e tente acrescentar alguns."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "威斯康星大学的一项研究发现，以同样速度跑步时把步频提高 5% 到 10%，膝盖承受的负荷降低约 20% 到 34%。数一数 1 分钟的步数，然后试着多加几步。"
+          }
+        }
+      }
+    },
+    "run_short_steps.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kürzere, schnellere Schritte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take quicker, shorter steps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasos más cortos y rápidos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des foulées plus courtes et rapides"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歩幅は小さく、ピッチは速く"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passos mais curtos e rápidos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步子小一点、快一点"
+          }
+        }
+      }
+    },
+    "run_stretch.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Halte nach dem Gehen oder Laufen jede Dehnung 10 bis 30 Sekunden an der Stelle leichter Spannung, nie bis zum Schmerz. Laut American College of Sports Medicine hilft Dehnen an 2 bis 3 Tagen pro Woche, täglich ist am besten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After walking or running, hold each stretch for 10 to 30 seconds at the point of mild tightness, never pain. The American College of Sports Medicine says stretching 2 to 3 days a week helps, and daily is best."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Después de caminar o correr, mantén cada estiramiento de 10 a 30 segundos en el punto de tensión leve, nunca de dolor. El American College of Sports Medicine dice que estirar 2 o 3 días por semana ayuda, y a diario es lo mejor."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après la marche ou la course, tenez chaque étirement 10 à 30 secondes au point de légère tension, jamais de douleur. L’American College of Sports Medicine indique que s’étirer 2 à 3 jours par semaine aide, et que chaque jour, c’est l’idéal."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ウォーキングやランニングの後は、軽く張るところで各ストレッチを10〜30秒キープ。痛いところまでは伸ばしません。アメリカスポーツ医学会によると、週2〜3日のストレッチで効果があり、毎日ならなお良しです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depois de caminhar ou correr, segure cada alongamento por 10 a 30 segundos no ponto de leve tensão, nunca de dor. O American College of Sports Medicine diz que alongar 2 a 3 dias por semana ajuda, e todo dia é o ideal."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "走路或跑步后，每个拉伸动作在微微紧绷处保持 10 到 30 秒，千万不要拉到疼。美国运动医学会表示，每周拉伸 2 到 3 天就有帮助，每天拉伸最好。"
+          }
+        }
+      }
+    },
+    "run_stretch.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dehnen und beugen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stretch and flex"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estira y flexiona"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étirez-vous en douceur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ストレッチでほぐそう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alongue e flexione"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拉伸与舒展"
+          }
+        }
+      }
+    },
+    "run_talk_test.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wenn du sprechen, aber nicht singen kannst, ist dein Tempo moderat. Wenn du nur ein paar Wörter schaffst, bevor du Luft holen musst, ist es intensiv. Die meisten Läufe sollten sich so anfühlen, dass du noch reden kannst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you can talk but not sing, you're at a moderate pace. If you can only say a few words before taking a breath, that's vigorous. Most of your runs should feel like the talking kind."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si puedes hablar pero no cantar, vas a ritmo moderado. Si solo puedes decir unas palabras antes de respirar, es intenso. La mayoría de tus carreras deberían sentirse del tipo en que puedes hablar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si vous pouvez parler mais pas chanter, votre allure est modérée. Si vous ne pouvez dire que quelques mots avant de reprendre votre souffle, c’est intense. La plupart de vos sorties devraient permettre de parler."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "話せるけれど歌えないなら中くらいのペース。息つぎの前に数語しか話せないなら強度が高い状態です。ランのほとんどは、会話できるくらいのペースにしましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se você consegue falar mas não cantar, está em ritmo moderado. Se só consegue dizer algumas palavras antes de respirar, é vigoroso. A maioria das suas corridas deve ser do tipo em que dá para conversar."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "能说话但唱不了歌，就是中等强度。如果只说几个字就得换气，那就是高强度。大多数跑步应该保持在还能聊天的状态。"
+          }
+        }
+      }
+    },
+    "run_talk_test.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mach den Sprechtest"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use the talk test"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haz la prueba de hablar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faites le test de la parole"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会話テストをしよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faça o teste da fala"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用说话来测试"
+          }
+        }
+      }
+    },
+    "run_ten_percent.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die beliebte 10-%-Regel ist wissenschaftlich nicht belegt. Aber verletzte Läufer waren in der Woche davor oft viel mehr gelaufen als sonst. Steigere die Strecke allmählich und vermeide plötzliche Sprünge von einer Woche zur nächsten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Research doesn't back the popular 10% rule. But injured runners had often run far more than usual in the week before they got hurt. Build your distance up gradually and avoid sudden one-week leaps."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La investigación no respalda la popular regla del 10%. Pero los corredores lesionados a menudo habían corrido mucho más de lo habitual la semana anterior. Aumenta la distancia poco a poco y evita los saltos bruscos de una semana a otra."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La recherche ne confirme pas la fameuse règle des 10 %. Mais les coureurs blessés avaient souvent couru bien plus que d’habitude la semaine précédente. Augmentez la distance progressivement et évitez les hausses soudaines d’une semaine à l’autre."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "よく言われる「10%ルール」は研究では裏づけられていません。でも、けがをしたランナーは直前の週にいつもよりかなり多く走っていることがよくありました。距離は少しずつのばし、1週間で急に増やすのは避けましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A pesquisa não confirma a famosa regra dos 10%. Mas corredores lesionados muitas vezes tinham corrido bem mais que o normal na semana anterior. Aumente a distância aos poucos e evite saltos bruscos de uma semana para outra."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "研究并不支持流行的 10% 法则。但受伤的跑者常常在受伤前一周跑得比平时多得多。距离要循序渐进，避免某一周突然猛增。"
+          }
+        }
+      }
+    },
+    "run_ten_percent.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine großen Sprünge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip the big jumps"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evita los grandes saltos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Évitez les grands bonds"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "急に増やさない"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Evite saltos grandes"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "别一下子加太多"
+          }
+        }
+      }
+    },
+    "run_walk_intervals.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der NHS-Plan Couch to 5K beginnt mit 1 Minute Laufen und 90 Sekunden Gehen, 8-mal wiederholt, an 3 Tagen pro Woche. In 9 Wochen werden die Laufphasen länger, bis du 30 Minuten am Stück läufst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The NHS Couch to 5K plan begins with 1 minute of running and 90 seconds of walking, repeated 8 times, 3 days a week. Over 9 weeks the running parts grow until you can run for 30 minutes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El plan Couch to 5K del NHS empieza con 1 minuto corriendo y 90 segundos caminando, repetido 8 veces, 3 días por semana. En 9 semanas los tramos de carrera crecen hasta que puedes correr 30 minutos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le programme Couch to 5K du NHS commence par 1 minute de course et 90 secondes de marche, répétées 8 fois, 3 jours par semaine. En 9 semaines, les phases de course s’allongent jusqu’à 30 minutes d’affilée."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NHSの「Couch to 5K」プランは、1分走って90秒歩くのを8回、週3日から始めます。9週間かけて走る時間をのばし、30分続けて走れるようになります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O plano Couch to 5K do NHS começa com 1 minuto de corrida e 90 segundos de caminhada, repetidos 8 vezes, 3 dias por semana. Em 9 semanas os trechos de corrida crescem até você conseguir correr 30 minutos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "英国 NHS 的 Couch to 5K 计划从跑 1 分钟、走 90 秒开始，重复 8 次，每周 3 天。9 周内跑步时间逐渐变长，直到你能连续跑 30 分钟。"
+          }
+        }
+      }
+    },
+    "run_walk_intervals.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Starte mit Laufen und Gehen im Wechsel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with run-walk"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza alternando correr y caminar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commencez par alterner course et marche"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ランとウォークの組み合わせから"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comece alternando corrida e caminhada"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "从跑走结合开始"
+          }
+        }
+      }
+    },
+    "sleep_caffeine.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In einer Schlafstudie verkürzten 400 mg Koffein (etwa 2 bis 3 Tassen Kaffee) 6 Stunden vor dem Schlafengehen den Schlaf um mehr als eine Stunde, ohne dass die Leute es merkten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In a sleep study, 400 mg of caffeine (about 2 to 3 cups of coffee) taken 6 hours before bed cut sleep by more than an hour, and people didn't notice."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En un estudio del sueño, 400 mg de cafeína (unas 2 o 3 tazas de café) tomados 6 horas antes de acostarse redujeron el sueño en más de una hora, y la gente no lo notó."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans une étude sur le sommeil, 400 mg de caféine (environ 2 à 3 tasses de café) pris 6 heures avant le coucher ont réduit le sommeil de plus d’une heure, sans que les gens s’en rendent compte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ある睡眠研究では、寝る6時間前に400mgのカフェイン（コーヒー約2〜3杯）をとると睡眠が1時間以上短くなり、本人たちは気づいていませんでした。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em um estudo do sono, 400 mg de cafeína (cerca de 2 a 3 xícaras de café) tomados 6 horas antes de deitar reduziram o sono em mais de uma hora, e as pessoas nem perceberam."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一项睡眠研究中，睡前 6 小时摄入 400 毫克咖啡因（约 2 到 3 杯咖啡）让睡眠减少了一个多小时，而且人们自己都没察觉。"
+          }
+        }
+      }
+    },
+    "sleep_caffeine.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Koffein 6 Stunden vor dem Schlafen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop caffeine 6 hours before bed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nada de cafeína 6 horas antes de dormir"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus de caféine 6 heures avant le coucher"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寝る6時間前からカフェインを控えよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pare a cafeína 6 horas antes de dormir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡前 6 小时不碰咖啡因"
+          }
+        }
+      }
+    },
+    "sleep_cool_room.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Sleep Foundation empfiehlt ein Schlafzimmer zwischen 18 und 20 °C (65 bis 68 °F), ideal sind etwa 18 °C. Halte es auch dunkel und ruhig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Sleep Foundation suggests a bedroom between 65 and 68°F (about 18 to 20°C), with about 65°F (18°C) as the sweet spot. Keep it dark and quiet too."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Sleep Foundation sugiere un dormitorio entre 18 y 20 °C (65 a 68 °F), con unos 18 °C como punto ideal. Mantenlo también oscuro y silencioso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La Sleep Foundation conseille une chambre entre 18 et 20 °C (65 à 68 °F), avec environ 18 °C comme idéal. Gardez-la aussi sombre et calme."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep Foundationは寝室を18〜20°C（65〜68°F）、理想は約18°Cにするようすすめています。暗く静かにすることも大切です。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A Sleep Foundation sugere um quarto entre 18 e 20 °C (65 a 68 °F), com cerca de 18 °C como ponto ideal. Mantenha-o escuro e silencioso também."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "美国睡眠基金会建议卧室温度在 18 到 20°C（65 到 68°F）之间，约 18°C 最理想。同时保持黑暗和安静。"
+          }
+        }
+      }
+    },
+    "sleep_cool_room.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlafzimmer um 18 °C"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep your room around 65°F"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mantén el cuarto a unos 18 °C"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une chambre autour de 18 °C"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "寝室は18°Cくらいに"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deixe o quarto em torno de 18 °C"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "卧室保持 18°C 左右"
+          }
+        }
+      }
+    },
+    "sleep_morning_light.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In einer Studie mit 1.762 Erwachsenen war jede zusätzliche halbe Stunde Sonnenlicht vor 10 Uhr mit einem etwa 23 Minuten früheren Schlafrhythmus und besserem Schlaf verbunden. Ein Morgenspaziergang erledigt beides."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In a study of 1,762 adults, each extra 30 minutes of sunlight before 10 a.m. was linked to a sleep schedule about 23 minutes earlier and better sleep quality. A morning walk does both jobs."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En un estudio con 1762 adultos, cada 30 minutos extra de luz solar antes de las 10:00 se asoció a un horario de sueño unos 23 minutos más temprano y a dormir mejor. Un paseo matutino hace las dos cosas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans une étude sur 1 762 adultes, chaque tranche de 30 minutes de soleil en plus avant 10 h était liée à un sommeil décalé d’environ 23 minutes plus tôt et de meilleure qualité. Une marche matinale fait les deux."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成人1,762人の研究では、午前10時前の日光が30分増えるごとに、睡眠リズムが約23分早まり、睡眠の質もよくなっていました。朝の散歩なら両方かないます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em um estudo com 1.762 adultos, cada 30 minutos extras de luz do sol antes das 10h estiveram ligados a um horário de sono cerca de 23 minutos mais cedo e a um sono melhor. Uma caminhada matinal faz as duas coisas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一项针对 1,762 名成年人的研究发现，上午 10 点前每多晒 30 分钟太阳，作息时间约提早 23 分钟，睡眠质量也更好。晨间散步一举两得。"
+          }
+        }
+      }
+    },
+    "sleep_morning_light.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tank Morgensonne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Catch morning sun"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toma el sol por la mañana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prenez le soleil du matin"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "朝の光を浴びよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pegue sol de manhã"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "晒晒早晨的太阳"
+          }
+        }
+      }
+    },
+    "sleep_nap.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein 20-minütiges Nickerchen gibt Schwung, ohne dass du benommen bist. Beende Nickerchen mindestens 8 Stunden vor dem Schlafengehen, für die meisten also vor 15 Uhr."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A 20-minute nap gives a boost without the grogginess. Finish naps at least 8 hours before bedtime, which for most people means before 3 p.m."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una siesta de 20 minutos da un empujón sin dejarte aturdido. Termina la siesta al menos 8 horas antes de acostarte, que para la mayoría significa antes de las 15:00."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une sieste de 20 minutes redonne un coup de fouet sans vous laisser groggy. Terminez la sieste au moins 8 heures avant le coucher, soit avant 15 h pour la plupart des gens."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20分の昼寝なら、ぼんやりせずに元気が出ます。寝る時間の8時間前、たいていの人なら15時までに昼寝を終えましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um cochilo de 20 minutos dá um gás sem deixar você grogue. Termine o cochilo pelo menos 8 horas antes de dormir, o que para a maioria significa antes das 15h."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 分钟的小睡能提神，又不会昏昏沉沉。午睡要在睡觉前至少 8 小时结束，对大多数人来说就是下午 3 点前。"
+          }
+        }
+      }
+    },
+    "sleep_nap.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "20 Minuten Nickerchen, vor 15 Uhr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nap 20 minutes, before 3 p.m."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siesta de 20 minutos, antes de las 15:00"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sieste de 20 minutes, avant 15 h"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "昼寝は20分、15時までに"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cochilo de 20 minutos, antes das 15h"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "午睡 20 分钟，下午 3 点前"
+          }
+        }
+      }
+    },
+    "sleep_schedule.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlafexperten empfehlen Erwachsenen, regelmäßig 7 Stunden oder mehr pro Nacht zu schlafen. Wähle deine Aufstehzeit und rechne etwa 7,5 Stunden zurück, um deine Schlafenszeit festzulegen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sleep experts recommend that adults regularly sleep 7 or more hours a night. Pick your wake-up time, then count back about 7.5 hours to set your bedtime."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los expertos del sueño recomiendan que los adultos duerman con regularidad 7 horas o más por noche. Elige tu hora de despertar y cuenta unas 7,5 horas hacia atrás para fijar tu hora de dormir."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les spécialistes du sommeil recommandent aux adultes de dormir régulièrement 7 heures ou plus par nuit. Choisissez votre heure de réveil, puis comptez environ 7 h 30 en arrière pour fixer votre coucher."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠の専門家は、大人は毎晩7時間以上眠るようすすめています。起きる時間を決めて、そこから約7時間半さかのぼって寝る時間を決めましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Especialistas em sono recomendam que adultos durmam regularmente 7 horas ou mais por noite. Escolha seu horário de acordar e conte cerca de 7,5 horas para trás para definir a hora de dormir."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡眠专家建议成年人每晚规律地睡 7 小时或以上。先定好起床时间，再往前推约 7.5 小时，就是你的睡觉时间。"
+          }
+        }
+      }
+    },
+    "sleep_schedule.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 Stunden oder mehr schlafen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get 7 or more hours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duerme 7 horas o más"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dormez 7 heures ou plus"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7時間以上眠ろう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durma 7 horas ou mais"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡够 7 小时以上"
+          }
+        }
+      }
+    },
+    "sleep_screens.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In einer Studie mit 45.000 Studierenden war jede zusätzliche Stunde Bildschirmzeit im Bett mit 59 % höherem Risiko für Schlafstörungen und 24 Minuten weniger Schlaf verbunden. Lade dein Handy auf der anderen Seite des Zimmers."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In a study of 45,000 students, each extra hour of screen time after getting into bed was linked to 59% higher odds of insomnia symptoms and 24 minutes less sleep. Charge your phone across the room."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En un estudio con 45 000 estudiantes, cada hora extra de pantalla tras meterse en la cama se asoció a un 59% más de probabilidad de síntomas de insomnio y 24 minutos menos de sueño. Carga el móvil al otro lado del cuarto."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans une étude sur 45 000 étudiants, chaque heure d’écran en plus une fois au lit était liée à un risque de symptômes d’insomnie plus élevé de 59 % et à 24 minutes de sommeil en moins. Rechargez votre téléphone loin du lit."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "学生4万5,000人の研究では、ベッドに入ってからの画面時間が1時間増えるごとに、不眠症状の可能性が59%高まり、睡眠が24分短くなっていました。スマホは部屋の反対側で充電しましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em um estudo com 45.000 estudantes, cada hora extra de tela depois de deitar esteve ligada a 59% mais chance de sintomas de insônia e 24 minutos a menos de sono. Carregue o celular do outro lado do quarto."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一项针对 45,000 名学生的研究发现，上床后每多看一小时屏幕，出现失眠症状的几率就高 59%，睡眠少 24 分钟。把手机放到房间另一头充电。"
+          }
+        }
+      }
+    },
+    "sleep_screens.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirme raus aus dem Bett"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep screens out of bed"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantallas fuera de la cama"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas d’écran au lit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ベッドに画面を持ちこまない"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telas fora da cama"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏幕不上床"
+          }
+        }
+      }
+    },
+    "sleep_wind_down.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein langsamer 10-minütiger Abendspaziergang oder ein paar Dehnübungen helfen beim Entspannen. Wenn dich hartes Training wach hält, verleg es auf früher am Tag."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A slow 10-minute evening walk or a few stretches can help you relax. If hard workouts keep you up, move them earlier in the day."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un paseo lento de 10 minutos por la tarde o unos estiramientos pueden ayudarte a relajarte. Si los entrenos duros te quitan el sueño, pásalos a más temprano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une balade lente de 10 minutes le soir ou quelques étirements peuvent aider à vous détendre. Si les séances intenses vous empêchent de dormir, faites-les plus tôt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜にゆっくり10分歩いたり、軽くストレッチしたりするとリラックスできます。きつい運動で眠れなくなるなら、もっと早い時間にしましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma caminhada lenta de 10 minutos à noite ou alguns alongamentos podem ajudar a relaxar. Se treinos pesados tiram seu sono, passe-os para mais cedo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "傍晚慢走 10 分钟或做几个拉伸，能帮你放松。如果高强度训练让你睡不着，就把它挪到白天早些时候。"
+          }
+        }
+      }
+    },
+    "sleep_wind_down.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sanft runterfahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wind down gently"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desconecta con calma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ralentissez en douceur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "やさしくクールダウン"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desacelere com calma"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "温和地放松下来"
+          }
+        }
+      }
+    },
+    "walk_after_meals.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Review von 2022 zeigte: Schon 2 bis 5 Minuten lockeres Gehen nach dem Essen ließen den Blutzucker sanfter steigen und fallen als Sitzen. Der Blutzucker erreicht meist 60 bis 90 Minuten nach dem Essen seinen Höhepunkt, also beweg dich vorher."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A 2022 review found that even 2 to 5 minutes of light walking after a meal helped blood sugar rise and fall more gently than sitting. Blood sugar tends to peak 60 to 90 minutes after eating, so move before then."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una revisión de 2022 halló que incluso 2 a 5 minutos de caminata suave tras comer hicieron que el azúcar en sangre subiera y bajara de forma más suave que estar sentado. El azúcar suele alcanzar su pico 60 a 90 minutos después de comer, así que muévete antes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une revue de 2022 a montré que même 2 à 5 minutes de marche légère après un repas font monter et redescendre la glycémie plus doucement que de rester assis. La glycémie culmine souvent 60 à 90 minutes après le repas : bougez avant."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2022年のレビューでは、食後にたった2〜5分軽く歩くだけで、座っているより血糖値の上がり下がりがゆるやかになりました。血糖値は食後60〜90分でピークになりやすいので、その前に動きましょう。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma revisão de 2022 mostrou que até 2 a 5 minutos de caminhada leve depois de uma refeição fizeram a glicose subir e descer de forma mais suave do que ficar sentado. A glicose costuma atingir o pico 60 a 90 minutos depois de comer, então se mexa antes disso."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2022 年的一项综述发现，饭后哪怕只轻松走 2 到 5 分钟，血糖的升降也比坐着更平缓。血糖通常在饭后 60 到 90 分钟达到高峰，所以在那之前动起来。"
+          }
+        }
+      }
+    },
+    "walk_after_meals.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geh in der Stunde nach dem Essen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walk within an hour of eating"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camina en la hora después de comer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marchez dans l’heure après le repas"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "食後1時間以内に歩こう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caminhe na hora depois de comer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "饭后一小时内走一走"
+          }
+        }
+      }
+    },
+    "walk_and_talk.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonate sind geschenkte Schritte. Zügiges Gehen sind etwa 100 Schritte pro Minute, ein 20-minütiges Telefonat im Stehen und Gehen bringt also rund 2.000 Schritte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phone calls are free steps. A brisk walk is about 100 steps a minute, so a 20-minute call on your feet can add up to roughly 2,000 steps."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las llamadas son pasos gratis. Una caminata a buen ritmo son unos 100 pasos por minuto, así que una llamada de 20 minutos de pie puede sumar unos 2000 pasos."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les appels, ce sont des pas gratuits. Une marche rapide fait environ 100 pas par minute : un appel de 20 minutes debout peut donc ajouter près de 2 000 pas."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電話の時間はタダで歩数をかせぐチャンス。早歩きは1分あたり約100歩なので、20分の電話を歩きながらすれば約2,000歩になります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ligações são passos de graça. Uma caminhada rápida tem cerca de 100 passos por minuto, então uma ligação de 20 minutos em pé pode somar uns 2.000 passos."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打电话就是白送的步数。快走大约每分钟 100 步，所以站起来边走边打 20 分钟电话，就能多走大约 2,000 步。"
+          }
+        }
+      }
+    },
+    "walk_and_talk.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geh beim Telefonieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Walk while you talk"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Camina mientras hablas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marchez en téléphonant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "話しながら歩こう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Caminhe enquanto conversa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "边打电话边走"
+          }
+        }
+      }
+    },
+    "walk_buddy.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hundebesitzer gehen laut einer Studie von 2017 etwa 22 Minuten mehr pro Tag als Menschen ohne Hund. Ein fester Spaziergang mit einer Freundin oder einem Freund wirkt genauso: Jemand zählt auf dich."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dog owners walk about 22 minutes more per day than people without dogs, a 2017 study found. A standing walk with a friend works the same way: someone is counting on you to show up."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quienes tienen perro caminan unos 22 minutos más al día que quienes no, según un estudio de 2017. Quedar fijo para caminar con un amigo funciona igual: alguien cuenta con que aparezcas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les propriétaires de chiens marchent environ 22 minutes de plus par jour que les autres, selon une étude de 2017. Une marche régulière avec un ami fonctionne pareil : quelqu’un compte sur vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2017年の研究によると、犬を飼っている人は飼っていない人より1日に約22分多く歩いていました。友だちとの定例ウォークも同じ効果。誰かが待っていてくれます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quem tem cachorro caminha cerca de 22 minutos a mais por dia do que quem não tem, segundo um estudo de 2017. Uma caminhada marcada com um amigo funciona igual: alguém está contando com você."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2017 年的一项研究发现，养狗的人每天比不养狗的人多走约 22 分钟。和朋友约好固定散步也一样：有人在等你出现。"
+          }
+        }
+      }
+    },
+    "walk_buddy.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimm jemanden mit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bring a buddy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lleva compañía"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venez accompagné"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仲間を連れていこう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leve companhia"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找个伙伴"
+          }
+        }
+      }
+    },
+    "walk_explore.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wer mindestens 120 Minuten pro Woche in der Natur verbrachte, berichtete häufiger von guter Gesundheit und Wohlbefinden. Ein langer Spaziergang oder mehrere kurze zählen gleich."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People who spent at least 120 minutes a week in nature were more likely to report good health and wellbeing. One long walk or several short ones both count."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quienes pasaban al menos 120 minutos a la semana en la naturaleza decían con más frecuencia tener buena salud y bienestar. Un paseo largo o varios cortos cuentan igual."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les personnes qui passaient au moins 120 minutes par semaine dans la nature se disaient plus souvent en bonne santé et bien dans leur peau. Une longue balade ou plusieurs courtes, tout compte."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "週に120分以上自然の中で過ごした人は、健康で幸福だと答える割合が高くなりました。長い散歩1回でも、短い散歩を何回かでもOKです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pessoas que passavam pelo menos 120 minutos por semana na natureza relatavam com mais frequência boa saúde e bem-estar. Uma caminhada longa ou várias curtas contam igual."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周在大自然中至少待 120 分钟的人，更常表示自己健康、幸福。一次长时间散步或几次短散步都算。"
+          }
+        }
+      }
+    },
+    "walk_explore.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2 Stunden Natur pro Woche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Get 2 hours of nature a week"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pasa 2 horas a la semana en la naturaleza"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passez 2 heures par semaine dans la nature"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "週に2時間、自然の中へ"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passe 2 horas por semana na natureza"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每周亲近自然 2 小时"
+          }
+        }
+      }
+    },
+    "walk_long_way.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Analyse von 15 Studien aus dem Jahr 2022 ergab, dass der Nutzen täglicher Schritte bei Erwachsenen unter 60 bei etwa 8.000 bis 10.000 Schritten abflacht, ab 60 bei 6.000 bis 8.000. Weiter weg parken oder eine Haltestelle früher aussteigen hilft, die Lücke zu schließen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A 2022 analysis of 15 studies found the benefits of daily steps leveled off at about 8,000 to 10,000 steps for adults under 60, and 6,000 to 8,000 for adults 60 and up. Parking farther away or getting off one stop early helps close the gap."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un análisis de 2022 de 15 estudios halló que los beneficios de los pasos diarios se estabilizan en unos 8000 a 10 000 pasos en adultos menores de 60 años, y en 6000 a 8000 en los de 60 o más. Aparcar más lejos o bajarte una parada antes ayuda a acortar la distancia."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une analyse de 15 études publiée en 2022 a montré que les bienfaits des pas quotidiens plafonnent vers 8 000 à 10 000 pas chez les adultes de moins de 60 ans, et 6 000 à 8 000 à partir de 60 ans. Se garer plus loin ou descendre un arrêt plus tôt aide à combler l’écart."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "15の研究をまとめた2022年の分析では、1日の歩数の効果は60歳未満で約8,000〜10,000歩、60歳以上で約6,000〜8,000歩で頭打ちになりました。少し遠くに駐車したり、ひと駅手前で降りたりすると差を縮められます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma análise de 2022 com 15 estudos mostrou que os benefícios dos passos diários se estabilizam em cerca de 8.000 a 10.000 passos para adultos com menos de 60 anos, e 6.000 a 8.000 para quem tem 60 ou mais. Estacionar mais longe ou descer um ponto antes ajuda a fechar a diferença."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2022 年一项汇总 15 项研究的分析发现，每日步数的益处在 60 岁以下成年人约 8,000 到 10,000 步、60 岁及以上约 6,000 到 8,000 步时趋于平稳。把车停远一点，或提前一站下车，都能帮你补上差距。"
+          }
+        }
+      }
+    },
+    "walk_long_way.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finde deine ideale Schrittzahl"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find your step sweet spot"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encuentra tu número ideal de pasos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouvez votre nombre de pas idéal"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自分にぴったりの歩数を見つけよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Encontre seu número ideal de passos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找到你的理想步数"
+          }
+        }
+      }
+    },
+    "walk_stairs.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In einer Studie der McMaster University waren Menschen, die 3-mal täglich an 3 Tagen pro Woche zügig 3 Stockwerke hochgingen, nach 6 Wochen fitter. Kurze Einheiten über den Tag verteilt zählen wirklich."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In a McMaster University study, people who briskly climbed 3 flights of stairs, 3 times a day, 3 days a week, were fitter after 6 weeks. Short bursts spread through your day really count."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En un estudio de la Universidad McMaster, quienes subieron 3 tramos de escaleras a buen ritmo, 3 veces al día, 3 días por semana, estaban en mejor forma a las 6 semanas. Los ratitos cortos repartidos en el día cuentan de verdad."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans une étude de l’Université McMaster, des personnes qui montaient 3 étages d’un bon pas, 3 fois par jour, 3 jours par semaine, étaient en meilleure forme au bout de 6 semaines. De courts efforts répartis dans la journée comptent vraiment."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マックマスター大学の研究では、階段3階分を早足で1日3回、週3日のぼった人は、6週間後に体力がアップしていました。1日に散らばった短い運動もちゃんと効きます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em um estudo da Universidade McMaster, quem subiu 3 lances de escada em ritmo rápido, 3 vezes ao dia, 3 dias por semana, estava com mais condicionamento depois de 6 semanas. Pequenos esforços espalhados pelo dia contam de verdade."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "麦克马斯特大学的一项研究中，每天 3 次、每周 3 天快速爬 3 层楼梯的人，6 周后体能更好了。分散在一天里的短时运动真的有用。"
+          }
+        }
+      }
+    },
+    "walk_stairs.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Treppen als Snack"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Snack on stairs"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Picoteo de escaleras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grignotez des escaliers"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "階段をちょこっと"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belisque escadas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "把爬楼梯当零食"
+          }
+        }
+      }
+    },
+    "walk_stand_hourly.body": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In einer Studie der Columbia University senkten 5 Minuten Gehen pro 30 Minuten Sitzen die Blutzuckerspitzen nach großen Mahlzeiten um 58 % und verbesserten die Laune. Pausen nur einmal pro Stunde brachten nicht dasselbe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In a Columbia University study, 5 minutes of walking for every 30 minutes of sitting cut blood sugar spikes after big meals by 58% and improved mood. Breaks only once an hour didn't give the same results."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En un estudio de la Universidad de Columbia, caminar 5 minutos por cada 30 minutos sentado redujo un 58% los picos de azúcar tras comidas copiosas y mejoró el ánimo. Las pausas de solo una vez por hora no dieron el mismo resultado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans une étude de l’Université Columbia, 5 minutes de marche toutes les 30 minutes assis ont réduit de 58 % les pics de glycémie après un gros repas et amélioré l’humeur. Une pause par heure seulement n’a pas donné les mêmes résultats."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コロンビア大学の研究では、座っている30分ごとに5分歩くと、たっぷり食べた後の血糖値の急上昇が58%おさえられ、気分もよくなりました。1時間に1回の休憩では同じ効果は出ませんでした。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Em um estudo da Universidade Columbia, 5 minutos de caminhada a cada 30 minutos sentado reduziram em 58% os picos de glicose após refeições grandes e melhoraram o humor. Pausas só uma vez por hora não deram o mesmo resultado."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "哥伦比亚大学的一项研究中，每坐 30 分钟就走 5 分钟，让大餐后的血糖峰值降低了 58%，心情也更好。每小时才休息一次就没有同样的效果。"
+          }
+        }
+      }
+    },
+    "walk_stand_hourly.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beweg dich alle 30 Minuten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move every 30 minutes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muévete cada 30 minutos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bougez toutes les 30 minutes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30分ごとに動こう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mexa-se a cada 30 minutos"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每 30 分钟动一动"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

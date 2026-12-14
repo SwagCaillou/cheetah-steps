@@ -1,0 +1,129 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps liest deine Schritte aus Apple Health, damit Pip sich beim Gehen automatisch füllt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps lee tus pasos de Apple Salud para que Pip se llene solo mientras caminas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps lit votre nombre de pas dans Apple Santé pour que Pip se remplisse tout seul quand vous marchez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah StepsはAppleヘルスケアから歩数を読み取り、歩くとPipが自動的に満たされるようにします。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cheetah Steps lê sua contagem de passos do Saúde da Apple para o Pip encher sozinho enquanto você caminha."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps 会从 Apple 健康读取你的步数，让 Pip 随你走路自动填满。"
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps kann Spaziergänge und Läufe, die du von Hand einträgst, in Apple Health sichern."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps puede guardar en Apple Salud los paseos y carreras que registras a mano."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps peut enregistrer dans Apple Santé les marches et courses que vous notez à la main."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Stepsは、手動で記録したウォーキングやランニングをAppleヘルスケアに保存できます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cheetah Steps pode salvar no Saúde da Apple as caminhadas e corridas que você registra à mão."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps 可以把你手动记录的散步和跑步保存到 Apple 健康。"
+          }
+        }
+      }
+    },
+    "NSMotionUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps nutzt Bewegungsaktivität, um zu merken, wann du läufst, damit Pip mitlaufen kann."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps usa la actividad de movimiento para notar cuándo corres, y así Pip puede correr contigo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps utilise l’activité de mouvement pour savoir quand vous courez, afin que Pip coure avec vous."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Stepsはモーションのアクティビティを使ってあなたが走っていることに気づき、Pipがいっしょに走れるようにします。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cheetah Steps usa a atividade de movimento para perceber quando você está correndo, para o Pip correr com você."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps 会通过运动活动数据察觉你在跑步，让 Pip 和你一起跑。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

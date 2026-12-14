@@ -61,6 +61,15 @@ jobs:
             sleep 8
             xcrun simctl io "$UDID" screenshot "shots/$screen.png"
           done
+          # A few screens in each language, to check the translations fit.
+          for lang in es fr de pt-BR ja zh-Hans; do
+            for screen in paywall paywallFeatures homePremium settings; do
+              xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
+              xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen" -AppleLanguages "($lang)"
+              sleep 8
+              xcrun simctl io "$UDID" screenshot "shots/$lang-$screen.png"
+            done
+          done
           ls -la shots
 
       - name: Publish pictures to the iphone-screenshots branch
