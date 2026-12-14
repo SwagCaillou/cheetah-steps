@@ -8,6 +8,8 @@ on:
     paths:
       - "CheetahSteps/**"
       - "Shared/**"
+      - "WidgetShared/**"
+      - "CheetahStepsWidget/**"
       - ".github/workflows/iphone-screenshots.yml"
   workflow_dispatch:
 
@@ -55,7 +57,7 @@ jobs:
           echo "App: $APP"
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for screen in paywall paywallTrial paywallFeatures loading homeFree homePremium settings settingsPremium friendsFree terryFree; do
+          for screen in paywall paywallTrial paywallFeatures loading homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock; do
             xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
             xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen"
             sleep 8
