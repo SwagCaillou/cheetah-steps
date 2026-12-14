@@ -214,7 +214,7 @@ struct WatchAmountView: View {
     private var defaultAmount: Double { isDistance ? (store.unit == .miles ? 1.0 : 2.0) : 30 }
     private var steps: Int { StepMath.steps(kind: kind, amount: amount, unit: store.unit) }
     private var overLimit: Bool { steps > store.manualStepsLeft }
-    private var unitText: String { isDistance ? store.unit.short : "min" }
+    private var unitText: String { isDistance ? store.unit.short : String(localized: "min") }
     private var amountText: String { isDistance ? String(format: "%.1f", amount) : "\(Int(amount))" }
 
     var body: some View {
@@ -242,7 +242,7 @@ struct WatchAmountView: View {
             .frame(height: 8)
             .padding(.horizontal, 8)
 
-            Text(overLimit ? "Daily limit reached" : "≈ \(steps.formatted()) steps")
+            Text(overLimit ? String(localized: "Daily limit reached") : String(localized: "≈ \(steps.formatted()) steps"))
                 .font(.system(.footnote, design: .rounded).weight(.semibold))
                 .foregroundStyle(overLimit ? .red : .secondary)
 
@@ -274,7 +274,7 @@ struct WatchAmountView: View {
             Image(systemName: symbol).font(.system(size: 14, weight: .bold))
         }
         .frame(width: 34)
-        .accessibilityLabel(symbol == "plus" ? "More" : "Less")
+        .accessibilityLabel(symbol == "plus" ? String(localized: "More") : String(localized: "Less"))
     }
 }
 

@@ -14,10 +14,10 @@ enum AgeGroup: String, ChoiceItem {
     case under18, young, middle, senior
     var title: String {
         switch self {
-        case .under18: "Under 18"
+        case .under18: String(localized: "Under 18")
         case .young: "18 – 39"
         case .middle: "40 – 59"
-        case .senior: "60 and up"
+        case .senior: String(localized: "60 and up")
         }
     }
     var subtitle: String? { nil }
@@ -35,16 +35,16 @@ enum ActivityLevel: String, ChoiceItem {
     case low, medium, high
     var title: String {
         switch self {
-        case .low: "Mostly sitting"
-        case .medium: "On my feet sometimes"
-        case .high: "Very active"
+        case .low: String(localized: "Mostly sitting")
+        case .medium: String(localized: "On my feet sometimes")
+        case .high: String(localized: "Very active")
         }
     }
     var subtitle: String? {
         switch self {
-        case .low: "Desk days, not many walks"
-        case .medium: "Walks or workouts a few times a week"
-        case .high: "Workouts or long walks most days"
+        case .low: String(localized: "Desk days, not many walks")
+        case .medium: String(localized: "Walks or workouts a few times a week")
+        case .high: String(localized: "Workouts or long walks most days")
         }
     }
     var symbol: String {
@@ -60,16 +60,16 @@ enum MainFocus: String, ChoiceItem {
     case healthy, weight, training
     var title: String {
         switch self {
-        case .healthy: "Feel healthier"
-        case .weight: "Lose weight"
-        case .training: "Train for a run"
+        case .healthy: String(localized: "Feel healthier")
+        case .weight: String(localized: "Lose weight")
+        case .training: String(localized: "Train for a run")
         }
     }
     var subtitle: String? {
         switch self {
-        case .healthy: "More energy, better sleep"
-        case .weight: "Burn a little extra every day"
-        case .training: "Build up to a 5K and beyond"
+        case .healthy: String(localized: "More energy, better sleep")
+        case .weight: String(localized: "Burn a little extra every day")
+        case .training: String(localized: "Build up to a 5K and beyond")
         }
     }
     var symbol: String {

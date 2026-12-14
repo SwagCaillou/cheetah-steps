@@ -7,14 +7,14 @@ enum TipCategory: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .walking: "Walking"
-        case .running: "Running"
-        case .mixitup: "Mix it up"
-        case .recover: "Warm up & recover"
-        case .gear: "Gear & safety"
-        case .fuel: "Fuel & water"
-        case .sleep: "Sleep & energy"
-        case .habits: "Habits & streaks"
+        case .walking: String(localized: "Walking")
+        case .running: String(localized: "Running")
+        case .mixitup: String(localized: "Mix it up")
+        case .recover: String(localized: "Warm up & recover")
+        case .gear: String(localized: "Gear & safety")
+        case .fuel: String(localized: "Fuel & water")
+        case .sleep: String(localized: "Sleep & energy")
+        case .habits: String(localized: "Habits & streaks")
         }
     }
 
@@ -69,6 +69,9 @@ struct Tip: Identifiable, Hashable {
     var source: String? = nil
     var link: String? = nil
     var art: String { "Tip_\(id)" }
+    /// Title and text in the person's language (from Tips.xcstrings), English if missing.
+    var shownTitle: String { Bundle.main.localizedString(forKey: "\(id).title", value: title, table: "Tips") }
+    var shownBody: String { Bundle.main.localizedString(forKey: "\(id).body", value: body, table: "Tips") }
     var sourceURL: URL? { link.flatMap(URL.init(string:)) }
 
     static let all: [Tip] = [

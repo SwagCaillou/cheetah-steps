@@ -39,11 +39,11 @@ final class ActivityEntry {
     var isLegacyWalkSteps: Bool { kind == .walking && unitRaw != "min" }
 
     var amountText: String {
-        if isLegacyWalkSteps { return "\(Int(amount).formatted()) steps" }
+        if isLegacyWalkSteps { return String(localized: "\(Int(amount).formatted()) steps") }
         switch kind.measure {
-        case .steps: return "\(Int(amount).formatted()) steps"
+        case .steps: return String(localized: "\(Int(amount).formatted()) steps")
         case .distance: return String(format: "%.1f %@", amount, unit.short)
-        case .minutes: return "\(Int(amount)) min"
+        case .minutes: return String(localized: "\(Int(amount)) min")
         }
     }
 }
@@ -51,6 +51,6 @@ final class ActivityEntry {
 extension ActivityEntry {
     /// Second line of a log row, like "30 min · ≈3,000 steps".
     var detailText: String {
-        isLegacyWalkSteps ? amountText : "\(amountText) · ≈\(steps.formatted()) steps"
+        isLegacyWalkSteps ? amountText : String(localized: "\(amountText) · ≈\(steps.formatted()) steps")
     }
 }

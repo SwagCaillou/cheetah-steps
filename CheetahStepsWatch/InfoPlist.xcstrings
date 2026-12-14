@@ -1,0 +1,47 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSHealthShareUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps liest deine Schritte aus Apple Health, damit Pip sich beim Gehen automatisch füllt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps lee tus pasos de Apple Salud para que Pip se llene solo mientras caminas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps lit votre nombre de pas dans Apple Santé pour que Pip se remplisse tout seul quand vous marchez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah StepsはAppleヘルスケアから歩数を読み取り、歩くとPipが自動的に満たされるようにします。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cheetah Steps lê sua contagem de passos do Saúde da Apple para o Pip encher sozinho enquanto você caminha."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps 会从 Apple 健康读取你的步数，让 Pip 随你走路自动填满。"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

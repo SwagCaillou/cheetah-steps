@@ -20,11 +20,11 @@ struct FirstStepsView: View {
             VStack(spacing: 0) {
                 HStack {
                     Spacer()
-                    CornerTextButton(title: "SKIP", action: onNext)
+                    CornerTextButton(title: String(localized: "SKIP"), action: onNext)
                 }
                 .padding(.horizontal, 12)
 
-                Text(logged == nil ? "Log your first steps" : "Nice one!")
+                Text(logged == nil ? String(localized: "Log your first steps") : String(localized: "Nice one!"))
                     .font(.rounded(28, .heavy))
                     .foregroundStyle(Theme.ink)
                     .contentTransition(.opacity)

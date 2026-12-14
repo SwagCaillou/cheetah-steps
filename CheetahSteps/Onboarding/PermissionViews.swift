@@ -13,7 +13,7 @@ struct HealthPermissionView: View {
         VStack(spacing: 0) {
             HStack {
                 Spacer()
-                CornerTextButton(title: "SKIP", action: onNext)
+                CornerTextButton(title: String(localized: "SKIP"), action: onNext)
             }
             .padding(.horizontal, 12)
 
@@ -107,16 +107,16 @@ struct RemindersView: View {
     @State private var messageIndex = 0
 
     private let messages = [
-        ("Pip is stretching 🐾", "A quick walk before lunch?"),
-        ("2,000 steps to go!", "You've totally got this."),
-        ("Tail wag alert", "You've been still for a while. Stroll time?"),
+        (String(localized: "Pip is stretching 🐾"), String(localized: "A quick walk before lunch?")),
+        (String(localized: "2,000 steps to go!"), String(localized: "You've totally got this.")),
+        (String(localized: "Tail wag alert"), String(localized: "You've been still for a while. Stroll time?")),
     ]
 
     var body: some View {
         VStack(spacing: 0) {
             HStack {
                 Spacer()
-                CornerTextButton(title: "SKIP", action: onNext)
+                CornerTextButton(title: String(localized: "SKIP"), action: onNext)
             }
             .padding(.horizontal, 12)
 

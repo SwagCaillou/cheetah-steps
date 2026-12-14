@@ -17,13 +17,13 @@ struct ShareCardData {
     /// A playful line for each day of the week.
     static func phrase(for date: Date) -> String {
         switch Calendar.current.component(.weekday, from: date) {
-        case 1: "Sunday stroll?\nMore like Sunday glow!"
-        case 2: "Monday, meet\nyour match!"
-        case 3: "Tuesday tracks,\ntotally crushed!"
-        case 4: "Hump day?\nMore like jump day!"
-        case 5: "Thursday zoomies,\nofficially unlocked!"
-        case 6: "Fri-YAY!\nPaws down, goal done!"
-        default: "Spots out, paws up.\nSaturday is yours!"
+        case 1: String(localized: "Sunday stroll?\nMore like Sunday glow!")
+        case 2: String(localized: "Monday, meet\nyour match!")
+        case 3: String(localized: "Tuesday tracks,\ntotally crushed!")
+        case 4: String(localized: "Hump day?\nMore like jump day!")
+        case 5: String(localized: "Thursday zoomies,\nofficially unlocked!")
+        case 6: String(localized: "Fri-YAY!\nPaws down, goal done!")
+        default: String(localized: "Spots out, paws up.\nSaturday is yours!")
         }
     }
 }

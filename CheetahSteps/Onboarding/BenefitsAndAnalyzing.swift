@@ -15,13 +15,13 @@ struct BenefitsView: View {
                 .padding(.top, 40)
 
             HStack(alignment: .top, spacing: -14) {
-                card(title: "When sitting still",
-                     items: ["Afternoon energy crash", "Stiff back and neck", "Restless sleep"],
+                card(title: String(localized: "When sitting still"),
+                     items: [String(localized: "Afternoon energy crash"), String(localized: "Stiff back and neck"), String(localized: "Restless sleep")],
                      good: false, color: Theme.lilac)
                     .rotationEffect(.degrees(shown ? -4 : -12))
                     .offset(x: shown ? 0 : -260, y: 18)
-                card(title: "When moving with Pip",
-                     items: ["Steady energy all day", "Better mood and focus", "Deeper, easier sleep"],
+                card(title: String(localized: "When moving with Pip"),
+                     items: [String(localized: "Steady energy all day"), String(localized: "Better mood and focus"), String(localized: "Deeper, easier sleep")],
                      good: true, color: Theme.sprint)
                     .rotationEffect(.degrees(shown ? 3 : 12))
                     .offset(x: shown ? 0 : 260)
@@ -88,7 +88,7 @@ struct AnalyzingView: View {
     @State private var paws = 0
     @State private var done = 0
 
-    private let steps = ["Counting your steps", "Setting your daily goal", "Warming up Pip"]
+    private let steps = [String(localized: "Counting your steps"), String(localized: "Setting your daily goal"), String(localized: "Warming up Pip")]
     private let pawCount = 7
 
     var body: some View {

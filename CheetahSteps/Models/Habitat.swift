@@ -8,12 +8,12 @@ enum Habitat: String, CaseIterable, Identifiable {
 
     var name: String {
         switch self {
-        case .pond: "Pond"
-        case .savanna: "Savanna"
-        case .beach: "Beach"
-        case .jungle: "Jungle"
-        case .snow: "Snowy Mountain"
-        case .night: "Night Sky"
+        case .pond: String(localized: "Pond")
+        case .savanna: String(localized: "Savanna")
+        case .beach: String(localized: "Beach")
+        case .jungle: String(localized: "Jungle")
+        case .snow: String(localized: "Snowy Mountain")
+        case .night: String(localized: "Night Sky")
         }
     }
 
@@ -57,9 +57,9 @@ enum Habitat: String, CaseIterable, Identifiable {
     /// What you need to do, shown on the locked card.
     var milestone: String {
         switch measure {
-        case .goalDays: "Reach your goal on \(target.formatted()) days"
-        case .pipStreak: "\(target)-day streak with Pip"
-        case .totalSteps: "Walk \(target.formatted()) steps in total"
+        case .goalDays: String(localized: "Reach your goal on \(target.formatted()) days")
+        case .pipStreak: String(localized: "\(target)-day streak with Pip")
+        case .totalSteps: String(localized: "Walk \(target.formatted()) steps in total")
         }
     }
 
@@ -83,9 +83,9 @@ enum Habitat: String, CaseIterable, Identifiable {
     func progressText(_ stats: MilestoneStats) -> String {
         let now = min(current(stats), target)
         switch measure {
-        case .goalDays: return "\(now.formatted()) of \(target.formatted()) goal days"
-        case .pipStreak: return "\(now) of \(target) days in a row with Pip"
-        case .totalSteps: return "\(now.formatted()) of \(target.formatted()) steps"
+        case .goalDays: return String(localized: "\(now.formatted()) of \(target.formatted()) goal days")
+        case .pipStreak: return String(localized: "\(now) of \(target) days in a row with Pip")
+        case .totalSteps: return String(localized: "\(now.formatted()) of \(target.formatted()) steps")
         }
     }
 }

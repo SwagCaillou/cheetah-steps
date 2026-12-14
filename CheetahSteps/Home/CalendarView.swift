@@ -48,7 +48,13 @@ struct StreakSun: View {
 private enum ChartRange: String, CaseIterable, Identifiable {
     case week, month, year
     var id: String { rawValue }
-    var title: String { rawValue.capitalized }
+    var title: String {
+        switch self {
+        case .week: String(localized: "Week")
+        case .month: String(localized: "Month")
+        case .year: String(localized: "Year")
+        }
+    }
 }
 
 private struct BarItem: Identifiable {
@@ -401,14 +407,14 @@ struct CalendarView: View {
                         .foregroundStyle(Theme.ink.opacity(0.5))
                     HStack(spacing: 8) {
                         if calendar.isDateInToday(selectedDay) {
-                            chip("Add activity", symbol: "plus") { showAdd = true }
+                            chip(String(localized: "Add activity"), symbol: "plus") { showAdd = true }
                         } else if canChange(selectedDay) {
-                            chip("Add missed", symbol: "plus") { showAdd = true }
+                            chip(String(localized: "Add missed"), symbol: "plus") { showAdd = true }
                         } else {
-                            chip("Add missed", symbol: "lock.fill") { Haptics.soft(); showPaywall = true }
+                            chip(String(localized: "Add missed"), symbol: "lock.fill") { Haptics.soft(); showPaywall = true }
                         }
                         if selectedTotal >= goal {
-                            chip("Share", symbol: "square.and.arrow.up") { showShare = true }
+                            chip(String(localized: "Share"), symbol: "square.and.arrow.up") { showShare = true }
                         }
                     }
                     .padding(.top, 8)
@@ -420,8 +426,8 @@ struct CalendarView: View {
             let walkingFromHealth = healthSteps(on: selectedDay)
             VStack(spacing: 8) {
                 if walkingFromHealth > 0 {
-                    logRow(kind: .walking, title: "Walking",
-                           detail: "\(walkingFromHealth.formatted()) steps", trailing: "Apple Health")
+                    logRow(kind: .walking, title: String(localized: "Walking"),
+                           detail: String(localized: "\(walkingFromHealth.formatted()) steps"), trailing: String(localized: "Apple Health"))
                 }
                 ForEach(dayEntries) { entry in
                     logRow(kind: entry.kind, title: entry.kind.title,
@@ -544,9 +550,9 @@ struct CalendarView: View {
 
     private var chartTitle: String {
         switch chartRange {
-        case .week: "Last 7 days"
+        case .week: String(localized: "Last 7 days")
         case .month: visibleMonth.formatted(.dateTime.month(.wide).year())
-        case .year: "Last 12 months"
+        case .year: String(localized: "Last 12 months")
         }
     }
 

@@ -623,14 +623,14 @@ struct HomeView: View {
                 .padding(.horizontal, 4)
 
             if health.isConnected {
-                logRow(symbol: "heart.fill", color: .pink, title: "Apple Health",
-                       detail: "\(health.todaySteps.formatted()) steps", trailing: "Auto")
+                logRow(symbol: "heart.fill", color: .pink, title: String(localized: "Apple Health"),
+                       detail: String(localized: "\(health.todaySteps.formatted()) steps"), trailing: String(localized: "Auto"))
             } else {
                 Button {
                     Task { await health.requestAuthorization() }
                 } label: {
-                    logRow(symbol: "heart.fill", color: .pink, title: "Connect Apple Health",
-                           detail: "Count your steps automatically", trailing: "›")
+                    logRow(symbol: "heart.fill", color: .pink, title: String(localized: "Connect Apple Health"),
+                           detail: String(localized: "Count your steps automatically"), trailing: "›")
                 }
                 .buttonStyle(SquishStyle())
             }
@@ -711,13 +711,13 @@ struct HomeView: View {
 
     static func cheer(for date: Date) -> String {
         switch Calendar.current.component(.weekday, from: date) {
-        case 1: "Sprinty Sunday!"
-        case 2: "Marvelous Monday!"
-        case 3: "Turbo Tuesday!"
-        case 4: "Wild Wednesday!"
-        case 5: "Thunder Thursday!"
-        case 6: "Fast Friday!"
-        default: "Speedy Saturday!"
+        case 1: String(localized: "Sprinty Sunday!")
+        case 2: String(localized: "Marvelous Monday!")
+        case 3: String(localized: "Turbo Tuesday!")
+        case 4: String(localized: "Wild Wednesday!")
+        case 5: String(localized: "Thunder Thursday!")
+        case 6: String(localized: "Fast Friday!")
+        default: String(localized: "Speedy Saturday!")
         }
     }
 }

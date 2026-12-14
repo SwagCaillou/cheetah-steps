@@ -42,7 +42,7 @@ struct GoalCalculatorView: View {
                             .background(Capsule().fill(.white))
                             .transition(.scale.combined(with: .opacity))
                     } else {
-                        CornerTextButton(title: "SKIP", color: .white.opacity(0.85)) { finish() }
+                        CornerTextButton(title: String(localized: "SKIP"), color: .white.opacity(0.85)) { finish() }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -52,7 +52,7 @@ struct GoalCalculatorView: View {
                     .frame(height: 90)
 
                 VStack(spacing: 4) {
-                    Label(isPersonalized ? "Recommended goal" : "Common goal", systemImage: "info.circle")
+                    Label(isPersonalized ? String(localized: "Recommended goal") : String(localized: "Common goal"), systemImage: "info.circle")
                         .labelStyle(TrailingIconLabelStyle())
                         .font(.rounded(13, .bold))
                         .foregroundStyle(.white.opacity(0.85))
@@ -64,7 +64,7 @@ struct GoalCalculatorView: View {
                         Text("steps").font(.rounded(22, .bold))
                     }
                     .foregroundStyle(.white)
-                    Text(isPersonalized ? "Your daily step goal" : "Calculate your goal")
+                    Text(isPersonalized ? String(localized: "Your daily step goal") : String(localized: "Calculate your goal"))
                         .font(.rounded(17, .bold))
                         .foregroundStyle(.white.opacity(0.95))
                         .contentTransition(.opacity)
@@ -74,11 +74,11 @@ struct GoalCalculatorView: View {
                 .opacity(appeared ? 1 : 0)
 
                 VStack(spacing: 12) {
-                    row(title: age?.title ?? "Age", symbol: age?.symbol ?? "birthday.cake", filled: age != nil) { sheet = .age }
+                    row(title: age?.title ?? String(localized: "Age"), symbol: age?.symbol ?? "birthday.cake", filled: age != nil) { sheet = .age }
                         .popIn(delay: 0.15)
-                    row(title: activity?.title ?? "Daily activity", symbol: activity?.symbol ?? "figure.walk", filled: activity != nil) { sheet = .activity }
+                    row(title: activity?.title ?? String(localized: "Daily activity"), symbol: activity?.symbol ?? "figure.walk", filled: activity != nil) { sheet = .activity }
                         .popIn(delay: 0.22)
-                    row(title: focus?.title ?? "Main focus", symbol: focus?.symbol ?? "target", filled: focus != nil) { sheet = .focus }
+                    row(title: focus?.title ?? String(localized: "Main focus"), symbol: focus?.symbol ?? "target", filled: focus != nil) { sheet = .focus }
                         .popIn(delay: 0.29)
                 }
                 .padding(.horizontal, 44)
@@ -106,11 +106,11 @@ struct GoalCalculatorView: View {
         .sheet(item: $sheet) { which in
             switch which {
             case .age:
-                ChoiceSheet<AgeGroup>(title: "Age", selected: age) { ageRaw = $0.rawValue; picked() }
+                ChoiceSheet<AgeGroup>(title: String(localized: "Age"), selected: age) { ageRaw = $0.rawValue; picked() }
             case .activity:
-                ChoiceSheet<ActivityLevel>(title: "Daily activity", selected: activity) { activityRaw = $0.rawValue; picked() }
+                ChoiceSheet<ActivityLevel>(title: String(localized: "Daily activity"), selected: activity) { activityRaw = $0.rawValue; picked() }
             case .focus:
-                ChoiceSheet<MainFocus>(title: "Main focus", selected: focus) { focusRaw = $0.rawValue; picked() }
+                ChoiceSheet<MainFocus>(title: String(localized: "Main focus"), selected: focus) { focusRaw = $0.rawValue; picked() }
             case .custom:
                 CustomGoalSheet(initial: goal) { value in
                     customGoal = value

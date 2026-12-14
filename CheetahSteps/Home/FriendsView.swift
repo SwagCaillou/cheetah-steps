@@ -5,7 +5,10 @@ struct FriendsView: View {
     var stats: MilestoneStats = MilestoneStats()
     var onClose: () -> Void
 
-    enum Tab: String, CaseIterable { case friends = "Friends", habitats = "Habitats" }
+    enum Tab: String, CaseIterable {
+        case friends, habitats
+        var title: String { self == .friends ? String(localized: "Friends") : String(localized: "Habitats") }
+    }
 
     @AppStorage(Keys.selectedFriend) private var selectedRaw = Friend.pip.rawValue
     @AppStorage(Keys.terryUnlocked) private var terryUnlocked = false
@@ -53,8 +56,8 @@ struct FriendsView: View {
                     Text("Your friends")
                         .font(.rounded(28, .black))
                         .foregroundStyle(Theme.ink)
-                    Text(tab == .friends ? "Pick who runs with you on the home screen"
-                                         : "Pick where you run. Reach milestones to unlock more")
+                    Text(tab == .friends ? String(localized: "Pick who runs with you on the home screen")
+                                         : String(localized: "Pick where you run. Reach milestones to unlock more"))
                         .font(.rounded(14, .semibold))
                         .foregroundStyle(Theme.ink.opacity(0.5))
                 }
@@ -117,7 +120,7 @@ struct FriendsView: View {
                     Haptics.soft()
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { tab = t }
                 } label: {
-                    Text(t.rawValue)
+                    Text(t.title)
                         .font(.rounded(15, .heavy))
                         .foregroundStyle(tab == t ? Theme.ink : Theme.ink.opacity(0.4))
                         .frame(maxWidth: .infinity)
@@ -174,7 +177,7 @@ struct FriendsView: View {
                 Text(friend.name)
                     .font(.rounded(19, .black))
                     .foregroundStyle(earned ? Theme.ink : Theme.ink.opacity(0.35))
-                Text(needsPremium ? "Earned · Premium" : unlocked ? (selected ? "With you now" : friend.fullName) : friend.unlockHint)
+                Text(needsPremium ? String(localized: "Earned · Premium") : unlocked ? (selected ? String(localized: "With you now") : friend.fullName) : friend.unlockHint)
                     .font(.rounded(12, .bold))
                     .foregroundStyle(selected ? Theme.sprint : Theme.ink.opacity(unlocked ? 0.5 : 0.35))
                     .multilineTextAlignment(.center)
@@ -297,7 +300,7 @@ struct FriendsView: View {
                             .font(.rounded(12, .bold))
                             .foregroundStyle(Theme.sprint)
                     } else if unlocked {
-                        Text(selected ? "Tap again to remove" : "Unlocked")
+                        Text(selected ? String(localized: "Tap again to remove") : String(localized: "Unlocked"))
                             .font(.rounded(12, .bold))
                             .foregroundStyle(selected ? Theme.sprint : Theme.ink.opacity(0.5))
                     } else {
@@ -422,7 +425,7 @@ struct HabitatUnlockView: View {
                         // Free members still get the celebration; using the habitat opens the paywall.
                         if isPremium { onChoose(true) } else { showPaywall = true }
                     } label: {
-                        PremiumButtonLabel(title: "Use \(habitat.name)", showBadge: !isPremium)
+                        PremiumButtonLabel(title: String(localized: "Use \(habitat.name)"), showBadge: !isPremium)
                     }
                     .buttonStyle(PillButtonStyle(color: Theme.sprint))
                     Button { onChoose(false) } label: {
@@ -496,7 +499,7 @@ struct FriendUnlockView: View {
                         // Free members still get the celebration; meeting the friend opens the paywall.
                         if isPremium { onChoose(true) } else { showPaywall = true }
                     } label: {
-                        PremiumButtonLabel(title: "Meet \(friend.name)", showBadge: !isPremium)
+                        PremiumButtonLabel(title: String(localized: "Meet \(friend.name)"), showBadge: !isPremium)
                     }
                     .buttonStyle(PillButtonStyle(color: Theme.sprint))
                     Button("Maybe later") { onChoose(false) }

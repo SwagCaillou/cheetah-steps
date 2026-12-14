@@ -16,21 +16,21 @@ enum ActivityKind: String, Codable, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .walking: "Walking"
-        case .running: "Running"
-        case .cycling: "Cycling"
-        case .swimming: "Swimming"
-        case .dancing: "Dancing"
+        case .walking: String(localized: "Walking")
+        case .running: String(localized: "Running")
+        case .cycling: String(localized: "Cycling")
+        case .swimming: String(localized: "Swimming")
+        case .dancing: String(localized: "Dancing")
         }
     }
 
     var verb: String {
         switch self {
-        case .walking: "WALK"
-        case .running: "RUN"
-        case .cycling: "CYCLE"
-        case .swimming: "SWIM"
-        case .dancing: "DANCE"
+        case .walking: String(localized: "WALK")
+        case .running: String(localized: "RUN")
+        case .cycling: String(localized: "CYCLE")
+        case .swimming: String(localized: "SWIM")
+        case .dancing: String(localized: "DANCE")
         }
     }
 
@@ -77,7 +77,7 @@ enum DistanceUnit: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
     var short: String { self == .miles ? "mi" : "km" }
-    var title: String { self == .miles ? "Miles (mi)" : "Kilometers (km)" }
+    var title: String { self == .miles ? String(localized: "Miles (mi)") : String(localized: "Kilometers (km)") }
     var meters: Double { self == .miles ? 1609.344 : 1000 }
 }
 

@@ -63,18 +63,13 @@ final class PremiumStore {
         return (monthly.price * 24).formatted(monthly.priceFormatStyle)
     }
 
-    /// "7 days", "3 days", "1 week"... read from Apple so it always matches App Store Connect.
+    /// "7 days", "3 days"... in the person's language, read from Apple so it matches App Store Connect.
     var trialLength: String {
-        guard let offer = products[Self.monthlyID]?.subscription?.introductoryOffer,
-              offer.paymentMode == .freeTrial else { return "7 days" }
-        let p = offer.period
-        switch p.unit {
-        case .day: return "\(p.value) day\(p.value == 1 ? "" : "s")"
-        case .week: return p.value == 1 ? "7 days" : "\(p.value) weeks"
-        case .month: return "\(p.value) month\(p.value == 1 ? "" : "s")"
-        case .year: return "\(p.value) year\(p.value == 1 ? "" : "s")"
-        @unknown default: return "7 days"
-        }
+        let f = DateComponentsFormatter()
+        f.allowedUnits = trialDays % 30 == 0 && trialDays >= 30 ? [.month] : [.day]
+        f.unitsStyle = .full
+        let parts = trialDays % 30 == 0 && trialDays >= 30 ? DateComponents(month: trialDays / 30) : DateComponents(day: trialDays)
+        return f.string(from: parts) ?? String(localized: "\(trialDays) days")
     }
 
     /// Trial length in days, for the "trial ends tomorrow" reminder.
@@ -134,13 +129,13 @@ final class PremiumStore {
     func buy(_ productID: String) async -> Outcome {
         if products[productID] == nil { await loadProducts() }
         guard let product = products[productID] else {
-            return .failed("Purchases aren't available right now. Please check your connection and try again.")
+            return .failed(String(localized: "Purchases aren't available right now. Please check your connection and try again."))
         }
         do {
             switch try await product.purchase() {
             case .success(let verification):
                 guard case .verified(let transaction) = verification else {
-                    return .failed("Apple couldn't confirm this purchase. Please try again.")
+                    return .failed(String(localized: "Apple couldn't confirm this purchase. Please try again."))
                 }
                 await transaction.finish()
                 await refresh()
