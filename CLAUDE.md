@@ -49,4 +49,4 @@ Replace the example lines with your own, or delete them.
 - Manual logs are not written to Apple Health.
 - Goal calculator: starts at 8,000 steps and changes with age, activity and focus.
 - Reminders at 11:00, 15:00 and 19:00.
-- The paywall is a placeholder: no real purchases, and the prices are made up.
+- Premium (Dec 2026): Lifetime $17.99 (shown 60% off vs 2 years of Monthly) or $1.99/month with a 1-week free trial. Free members: walking only, tip previews, Pip only, no habitats.
