@@ -1,116 +1,544 @@
 import SwiftUI
+import StoreKit
 
-/// PLACEHOLDER paywall: layout and motion only. No StoreKit yet, and the prices are guesses.
-/// "Start" just finishes onboarding.
+/// The Premium screen. Shown at the end of onboarding, and from any lock in the app.
+///
+/// Top to bottom: sliding feature pictures, title, Lifetime card (picked first), "$0.00 due now"
+/// trial card, then "Everything in Premium". The buy button stays pinned at the bottom.
+/// The X always works and carries on as a free member.
 struct PaywallView: View {
-    var onNext: () -> Void
+    /// X pressed: carry on as a free member.
+    var onClose: () -> Void
+    /// Bought or restored.
+    var onUnlocked: () -> Void
 
     enum Plan { case lifetime, trial }
-    @State private var plan: Plan = .trial
-    @State private var featureIndex = 0
 
-    private let features: [(String, String)] = [
-        ("figure.run", "Track walks and runs"),
-        ("flame.fill", "Streaks and weekly stats"),
-        ("pawprint.fill", "Unlock Pip's friends"),
-        ("bell.badge.fill", "Smart move reminders"),
-    ]
+    @Environment(PremiumStore.self) private var store
+    @State private var plan: Plan = Demo.shot == "paywallTrial" ? .trial : .lifetime
+    @State private var slide: Int? = 0
+    @State private var busy = false
+    @State private var alert: AlertInfo?
+    @State private var showPrivacy = false
+    @State private var appeared = false
+
+    struct AlertInfo: Identifiable { let id = UUID(); let title: String; let message: String }
 
     var body: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 16) {
-                HStack {
-                    Spacer()
-                    CloseButton(action: onNext)
+        ZStack(alignment: .bottom) {
+            ScrollViewReader { proxy in
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        carousel
+                        Text("Become a Pip pack leader!")
+                            .font(.rounded(26, .heavy))
+                            .foregroundStyle(Theme.ink)
+                            .multilineTextAlignment(.center)
+                            .padding(.horizontal, 20)
+                            .padding(.top, 14)
+
+                        VStack(spacing: 12) {
+                            lifetimeCard
+                            trialCard
+                        }
+                        .padding(.horizontal, 22)
+                        .padding(.top, 16)
+
+                        PremiumFeatureList()
+                            .id("features")
+                            .padding(.horizontal, 24)
+                            .padding(.top, 34)
+                    }
+                    .padding(.bottom, 190)
                 }
-                .padding(.horizontal, 20)
-
-                ZStack {
-                    Circle().fill(Theme.gold.opacity(0.25)).frame(width: 190)
-                    PipRunnerView(speed: 2.2).frame(width: 200)
+                .onAppear {
+                    if Demo.shot == "paywallFeatures" { proxy.scrollTo("features", anchor: .top) }
                 }
-                .frame(height: 150)
-
-                Label(features[featureIndex].1, systemImage: features[featureIndex].0)
-                    .font(.rounded(14, .bold))
-                    .foregroundStyle(Theme.runGreen)
-                    .id(featureIndex)
-                    .transition(.push(from: .bottom))
-
-                Text("Join Pip's pack!")
-                    .font(.rounded(26, .heavy))
-                    .foregroundStyle(Theme.ink)
-
-                planCard(.lifetime, title: "Lifetime, pay once",
-                         detail: "$19.99 · no subscription", badge: "BEST VALUE")
-                planCard(.trial, title: "$0.00 due today",
-                         detail: "3 days free, then $14.99 a year",
-                         bullets: ["No payment until your trial ends", "We'll remind you before it ends", "Cancel any time"])
-
-                Button(plan == .trial ? "Start my free trial" : "Continue", action: onNext)
-                    .buttonStyle(PillButtonStyle())
-                    .padding(.top, 8)
-                    .contentTransition(.opacity)
-
-                Button("Restore purchases") {}
-                    .font(.rounded(12, .semibold))
-                    .foregroundStyle(.secondary)
-                    .padding(.bottom, 30)
             }
+
+            bottomBar
         }
         .background(Theme.background.ignoresSafeArea())
-        .animation(.spring(response: 0.4, dampingFraction: 0.75), value: plan)
+        .overlay(alignment: .topLeading) {
+            Button {
+                Haptics.soft()
+                onClose()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 14, weight: .heavy))
+                    .foregroundStyle(Theme.ink.opacity(0.6))
+                    .frame(width: 34, height: 34)
+                    .background(Circle().fill(Color.white.opacity(0.92)))
+                    .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
+            }
+            .buttonStyle(SquishStyle())
+            .padding(.leading, 18)
+            .padding(.top, 6)
+            .accessibilityLabel("Close and continue for free")
+        }
+        .animation(.spring(response: 0.4, dampingFraction: 0.8), value: plan)
+        .alert(item: $alert) { info in
+            Alert(title: Text(info.title), message: Text(info.message), dismissButton: .default(Text("OK")))
+        }
+        .sheet(isPresented: $showPrivacy) { PrivacyNoteView() }
         .task {
+            guard Demo.shot.isEmpty else { return }
+            // Slide to the next feature picture every few seconds.
             while !Task.isCancelled {
-                try? await Task.sleep(for: .seconds(2))
-                withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) {
-                    featureIndex = (featureIndex + 1) % features.count
+                try? await Task.sleep(for: .seconds(2.8))
+                withAnimation(.spring(response: 0.6, dampingFraction: 0.86)) {
+                    slide = ((slide ?? 0) + 1) % PremiumSlide.all.count
                 }
             }
         }
     }
 
-    private func planCard(_ p: Plan, title: String, detail: String, badge: String? = nil, bullets: [String] = []) -> some View {
+    // MARK: Feature pictures
+
+    private var carousel: some View {
+        VStack(spacing: 10) {
+            GeometryReader { geo in
+                let cardWidth: CGFloat = 230
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 14) {
+                        ForEach(PremiumSlide.all.indices, id: \.self) { i in
+                            PremiumSlideCard(slide: PremiumSlide.all[i], isCurrent: slide == i)
+                                .frame(width: cardWidth, height: 200)
+                                .id(i)
+                        }
+                    }
+                    .scrollTargetLayout()
+                }
+                .contentMargins(.horizontal, max((geo.size.width - cardWidth) / 2, 0), for: .scrollContent)
+                .scrollTargetBehavior(.viewAligned)
+                .scrollPosition(id: $slide, anchor: .center)
+            }
+            .frame(height: 214)
+
+            Text(PremiumSlide.all[slide ?? 0].caption)
+                .font(.rounded(15, .heavy))
+                .foregroundStyle(Theme.goldDeep)
+                .contentTransition(.opacity)
+                .animation(.easeInOut(duration: 0.25), value: slide)
+            HStack(spacing: 6) {
+                ForEach(PremiumSlide.all.indices, id: \.self) { i in
+                    Capsule()
+                        .fill(i == (slide ?? 0) ? Theme.sprint : Theme.ink.opacity(0.15))
+                        .frame(width: i == (slide ?? 0) ? 18 : 7, height: 7)
+                }
+            }
+            .animation(.spring(response: 0.35, dampingFraction: 0.8), value: slide)
+        }
+        .padding(.top, 52)
+        .padding(.bottom, 16)
+        .background(
+            LinearGradient(colors: [Color(red: 1, green: 0.91, blue: 0.79), Theme.background],
+                           startPoint: .top, endPoint: .bottom)
+        )
+        .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 34, bottomTrailingRadius: 34, style: .continuous))
+    }
+
+    // MARK: Plan cards
+
+    private var lifetimeCard: some View {
+        planCard(.lifetime,
+                 title: "Lifetime, pay once",
+                 detail: AnyView(
+                    HStack(spacing: 5) {
+                        Text(store.lifetimeAnchor).strikethrough().foregroundStyle(Theme.ink.opacity(0.35))
+                        Text("\(store.lifetimePrice) · no subscription")
+                    }),
+                 bullets: ["One payment, yours forever", "Every future friend and habitat"],
+                 sticker: "60% OFF")
+    }
+
+    private var trialCard: some View {
+        planCard(.trial,
+                 title: store.trialEligible ? "$0.00 due now" : "Monthly",
+                 detail: AnyView(Text(store.trialEligible
+                                      ? "\(store.trialLength) free, then \(store.monthlyPrice)/month"
+                                      : "\(store.monthlyPrice) a month")),
+                 bullets: store.trialEligible
+                    ? ["No payment until your trial ends", "We'll remind you before it ends", "Cancel any time"]
+                    : ["Renews every month", "Cancel any time"],
+                 sticker: nil)
+    }
+
+    private func planCard(_ p: Plan, title: String, detail: AnyView, bullets: [String], sticker: String?) -> some View {
         let selected = plan == p
         return Button {
             Haptics.soft()
             plan = p
         } label: {
-            VStack(alignment: .leading, spacing: 6) {
-                HStack {
-                    Text(title).font(.rounded(17, .heavy))
-                    Spacer()
-                    if let badge {
-                        Text(badge)
-                            .font(.rounded(10, .heavy))
-                            .foregroundStyle(.white)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 4)
-                            .background(Capsule().fill(Theme.sprint))
-                    }
-                }
-                Text(detail).font(.rounded(13, .semibold)).opacity(0.85)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(title)
+                    .font(.rounded(19, .heavy))
+                    .foregroundStyle(Theme.ink)
+                detail
+                    .font(.rounded(14, .bold))
+                    .foregroundStyle(Theme.ink.opacity(0.6))
                 if selected {
-                    ForEach(bullets, id: \.self) { b in
-                        Label(b, systemImage: "checkmark")
-                            .font(.rounded(12, .semibold))
-                            .transition(.opacity.combined(with: .move(edge: .top)))
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(bullets, id: \.self) { b in
+                            HStack(spacing: 8) {
+                                Image(systemName: "checkmark")
+                                    .font(.system(size: 12, weight: .black))
+                                    .foregroundStyle(Theme.sprint)
+                                Text(b)
+                                    .font(.rounded(13, .bold))
+                                    .foregroundStyle(Theme.ink.opacity(0.7))
+                            }
+                        }
                     }
+                    .padding(.top, 6)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
                 }
             }
-            .foregroundStyle(selected ? .white : Theme.ink)
-            .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .fill(selected ? Theme.sprint : Theme.card))
-            .overlay(alignment: .topLeading) {
-                Image(systemName: selected ? "checkmark.circle.fill" : "circle")
-                    .foregroundStyle(selected ? .white : Theme.ink.opacity(0.3))
-                    .background(Circle().fill(selected ? Theme.sprint : Theme.background))
-                    .offset(x: -6, y: -6)
+            .padding(.horizontal, 18)
+            .padding(.vertical, 16)
+            .background(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .fill(selected ? Color(red: 1, green: 0.945, blue: 0.88) : Theme.card)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .stroke(Theme.sprint, lineWidth: selected ? 2.5 : 0)
+            )
+            .overlay(alignment: .topTrailing) {
+                ZStack {
+                    Circle().stroke(Theme.ink.opacity(0.2), lineWidth: 2).opacity(selected ? 0 : 1)
+                    Circle().fill(Theme.sprint).opacity(selected ? 1 : 0)
+                    Circle().fill(.white).frame(width: 8, height: 8).opacity(selected ? 1 : 0)
+                }
+                .frame(width: 22, height: 22)
+                .padding(16)
+            }
+            .overlay(alignment: .topTrailing) {
+                if let sticker {
+                    Text(sticker)
+                        .font(.rounded(12, .black))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background(Capsule().fill(ActivityKind.running.color))
+                        .shadow(color: Color(red: 0.43, green: 0.66, blue: 0.4), radius: 0, y: 2)
+                        .rotationEffect(.degrees(4))
+                        .offset(x: -48, y: -11)
+                }
             }
         }
         .buttonStyle(SquishStyle())
+    }
+
+    // MARK: Buy button
+
+    private var buttonTitle: String {
+        switch plan {
+        case .lifetime: return "Unlock for \(store.lifetimePrice)"
+        case .trial:
+            guard store.trialEligible else { return "Subscribe for \(store.monthlyPrice)/month" }
+            return store.trialLength == "7 days" ? "Start my free week" : "Start my free trial"
+        }
+    }
+
+    private var smallPrint: String {
+        switch plan {
+        case .lifetime:
+            return "One-time payment. No subscription."
+        case .trial:
+            return store.trialEligible
+                ? "Free for \(store.trialLength), then \(store.monthlyPrice)/month. Renews automatically until you cancel in Settings."
+                : "\(store.monthlyPrice)/month. Renews automatically until you cancel in Settings."
+        }
+    }
+
+    private var bottomBar: some View {
+        VStack(spacing: 8) {
+            Button {
+                Task { await buy() }
+            } label: {
+                ZStack {
+                    Text(buttonTitle).opacity(busy ? 0 : 1)
+                    if busy { ProgressView().tint(.white) }
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(PillButtonStyle(color: Theme.sprint))
+            .disabled(busy)
+            .contentTransition(.opacity)
+
+            Text(smallPrint)
+                .font(.rounded(11, .semibold))
+                .foregroundStyle(Theme.ink.opacity(0.45))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+
+            HStack(spacing: 14) {
+                Button("Restore") { Task { await restore() } }
+                Link("Terms", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+                Button("Privacy") { showPrivacy = true }
+            }
+            .font(.rounded(12, .bold))
+            .foregroundStyle(Theme.ink.opacity(0.5))
+            .disabled(busy)
+        }
         .padding(.horizontal, 24)
+        .padding(.top, 26)
+        .padding(.bottom, 8)
+        .background(
+            LinearGradient(stops: [.init(color: Theme.background.opacity(0), location: 0),
+                                   .init(color: Theme.background, location: 0.25)],
+                           startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+        )
+    }
+
+    // MARK: Actions
+
+    private func buy() async {
+        busy = true
+        defer { busy = false }
+        let id = plan == .lifetime ? PremiumStore.lifetimeID : PremiumStore.monthlyID
+        let startsTrial = plan == .trial && store.trialEligible
+        switch await store.buy(id) {
+        case .purchased:
+            Haptics.success()
+            if startsTrial { await ReminderScheduler.scheduleTrialEndingReminder(trialDays: store.trialDays) }
+            onUnlocked()
+        case .cancelled:
+            break
+        case .pending:
+            alert = AlertInfo(title: "Waiting for approval",
+                              message: "Your purchase needs approval. Premium unlocks as soon as it's approved.")
+        case .failed(let message):
+            alert = AlertInfo(title: "Couldn't complete the purchase", message: message)
+        }
+    }
+
+    private func restore() async {
+        busy = true
+        defer { busy = false }
+        if await store.restore() {
+            Haptics.success()
+            onUnlocked()
+        } else {
+            alert = AlertInfo(title: "Nothing to restore",
+                              message: "We couldn't find a Premium purchase for this Apple Account.")
+        }
+    }
+}
+
+// MARK: - Feature pictures
+
+/// One sliding picture at the top of the paywall.
+struct PremiumSlide {
+    enum Art { case activities, tip, habitat, challenges, watch }
+    let art: Art
+    let caption: String
+
+    static let all: [PremiumSlide] = [
+        PremiumSlide(art: .activities, caption: "5 activities fill Pip with color"),
+        PremiumSlide(art: .tip, caption: "55+ healthy tips"),
+        PremiumSlide(art: .habitat, caption: "6 habitats to explore"),
+        PremiumSlide(art: .challenges, caption: "Healthy challenges, coming soon"),
+        PremiumSlide(art: .watch, caption: "Pip on your Apple Watch"),
+    ]
+}
+
+struct PremiumSlideCard: View {
+    let slide: PremiumSlide
+    var isCurrent: Bool
+
+    var body: some View {
+        content
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(.white, lineWidth: 4))
+            .shadow(color: .black.opacity(0.12), radius: 10, y: 6)
+            .scaleEffect(isCurrent ? 1 : 0.9)
+            .rotationEffect(.degrees(isCurrent ? 0 : 3))
+            .animation(.spring(response: 0.45, dampingFraction: 0.8), value: isCurrent)
+    }
+
+    @ViewBuilder private var content: some View {
+        switch slide.art {
+        case .activities:
+            ZStack {
+                Color(red: 1, green: 0.96, blue: 0.86)
+                PipFillView(segments: ActivityKind.allCases.map {
+                    FillSegment(id: $0.rawValue, color: $0.color, amount: 0.19)
+                }, friend: .pip)
+                .padding(.vertical, 14)
+            }
+        case .tip:
+            Image("Tip_walk_after_meals")
+                .resizable()
+                .scaledToFill()
+        case .habitat:
+            HabitatScene(habitat: .savanna, animated: isCurrent, focusY: 0.6)
+                .overlay(alignment: .bottom) {
+                    Image("PipSitting")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: 96)
+                        .stickerOutline(.white, width: 2)
+                        .padding(.bottom, 10)
+                }
+                .allowsHitTesting(false)
+        case .challenges:
+            ZStack {
+                LinearGradient(colors: [Color(red: 0.99, green: 0.89, blue: 0.93), Color(red: 1, green: 0.95, blue: 0.86)],
+                               startPoint: .top, endPoint: .bottom)
+                Image(systemName: "trophy.fill")
+                    .font(.system(size: 92))
+                    .foregroundStyle(LinearGradient(colors: [Theme.gold, Theme.goldDeep], startPoint: .top, endPoint: .bottom))
+                    .offset(x: 34, y: -6)
+                PipFaceView()
+                    .frame(width: 84)
+                    .offset(x: -48, y: 34)
+            }
+        case .watch:
+            ZStack {
+                Color(red: 0.88, green: 0.93, blue: 0.98)
+                RoundedRectangle(cornerRadius: 30, style: .continuous)
+                    .fill(Theme.ink)
+                    .frame(width: 118, height: 140)
+                Circle()
+                    .trim(from: 0, to: 0.72)
+                    .stroke(Theme.sprint, style: StrokeStyle(lineWidth: 8, lineCap: .round))
+                    .rotationEffect(.degrees(-90))
+                    .frame(width: 92, height: 92)
+                PipFaceView().frame(width: 58)
+            }
+        }
+    }
+}
+
+// MARK: - Everything in Premium
+
+/// The list under the plan cards: a little icon tile, a name and one line for each Premium feature.
+struct PremiumFeatureList: View {
+    struct Feature: Identifiable {
+        let icon: String
+        let tint: Color
+        let title: String
+        let detail: String
+        var id: String { title }
+    }
+
+    static let features: [Feature] = [
+        Feature(icon: "🏃", tint: Color(red: 1, green: 0.94, blue: 0.79), title: "5 activities to track",
+                detail: "Walk, run, cycle, swim and dance, each in its own color inside Pip"),
+        Feature(icon: "🐢", tint: Color(red: 0.9, green: 0.96, blue: 0.88), title: "New animal friends",
+                detail: "Terry the turtle joins first, with more friends on the way"),
+        Feature(icon: "🏝️", tint: Color(red: 0.87, green: 0.94, blue: 0.96), title: "6 habitats to explore",
+                detail: "From a quiet pond to a starry night sky"),
+        Feature(icon: "🏆", tint: Color(red: 0.98, green: 0.89, blue: 0.93), title: "Healthy challenges",
+                detail: "Fun multi-day goals, coming soon"),
+        Feature(icon: "💡", tint: Color(red: 1, green: 0.94, blue: 0.79), title: "55+ healthy tips",
+                detail: "Three fresh tips every day, backed by real studies"),
+        Feature(icon: "⌚️", tint: Color(red: 0.91, green: 0.9, blue: 0.98), title: "Apple Watch app",
+                detail: "Add activities from your wrist, plus a Pip face badge"),
+        Feature(icon: "📅", tint: Color(red: 0.99, green: 0.9, blue: 0.84), title: "Edit your history",
+                detail: "Add a walk you forgot or fix an earlier day"),
+        Feature(icon: "🖼️", tint: Color(red: 0.87, green: 0.94, blue: 0.96), title: "Shareable recap card",
+                detail: "Your day as a picture, set in your favorite habitat"),
+        Feature(icon: "✨", tint: Color(red: 0.9, green: 0.96, blue: 0.88), title: "Every new feature",
+                detail: "Everything we add next is included"),
+    ]
+
+    var body: some View {
+        VStack(spacing: 4) {
+            Text("Everything in Premium")
+                .font(.rounded(23, .heavy))
+                .foregroundStyle(Theme.ink)
+            Text("Unlock it all with Lifetime or the free trial")
+                .font(.rounded(13, .bold))
+                .foregroundStyle(Theme.ink.opacity(0.45))
+                .padding(.bottom, 10)
+
+            ForEach(Self.features) { f in
+                HStack(spacing: 14) {
+                    Text(f.icon)
+                        .font(.system(size: 25))
+                        .frame(width: 48, height: 48)
+                        .background(
+                            RoundedRectangle(cornerRadius: 15, style: .continuous)
+                                .fill(f.tint)
+                                .shadow(color: .black.opacity(0.06), radius: 0, y: 3)
+                        )
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(f.title)
+                            .font(.rounded(16, .heavy))
+                            .foregroundStyle(Theme.ink)
+                        Text(f.detail)
+                            .font(.rounded(13, .semibold))
+                            .foregroundStyle(Theme.ink.opacity(0.5))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 4)
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 15, weight: .black))
+                        .foregroundStyle(Theme.sprint)
+                }
+                .padding(.vertical, 7)
+            }
+        }
+    }
+}
+
+// MARK: - Privacy
+
+/// Short plain-language privacy note, opened from the paywall and Settings.
+struct PrivacyNoteView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Text("Your steps and activities stay on your iPhone (and your Apple Watch, if you use one). Cheetah Steps has no account, no ads and no tracking, and doesn't send your health data anywhere.")
+                    Text("Apple Health: Cheetah Steps only reads your step count, to fill Pip. You can turn this off any time in the Health app under Sharing › Apps.")
+                    Text("Purchases are handled by Apple. We never see your payment details.")
+                    Text("Questions? Contact us through the App Store page.")
+                }
+                .font(.rounded(15, .medium))
+                .foregroundStyle(Theme.ink.opacity(0.8))
+                .padding(22)
+            }
+            .navigationTitle("Privacy")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } } }
+        }
+    }
+}
+
+// MARK: - Opening the paywall from anywhere
+
+extension View {
+    /// Shows the paywall full screen. `onUnlocked` runs after a purchase or restore.
+    func paywallCover(isPresented: Binding<Bool>, onUnlocked: @escaping () -> Void = {}) -> some View {
+        fullScreenCover(isPresented: isPresented) {
+            PaywallView(onClose: { isPresented.wrappedValue = false },
+                        onUnlocked: {
+                            isPresented.wrappedValue = false
+                            onUnlocked()
+                        })
+        }
+    }
+}
+
+/// Little dark lock circle for locked chips and cards.
+struct LockBadge: View {
+    var size: CGFloat = 20
+
+    var body: some View {
+        Image(systemName: "lock.fill")
+            .font(.system(size: size * 0.5, weight: .bold))
+            .foregroundStyle(.white)
+            .frame(width: size, height: size)
+            .background(Circle().fill(Theme.ink))
+            .overlay(Circle().stroke(.white, lineWidth: 1.5))
     }
 }

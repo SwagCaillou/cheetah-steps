@@ -50,33 +50,6 @@ struct ConfettiView: View {
     }
 }
 
-/// Spinning rings of pulsing dots around Pip's face ("analyzing your data").
-struct DotRingView: View {
-    var body: some View {
-        TimelineView(.animation) { timeline in
-            let t = timeline.date.timeIntervalSinceReferenceDate
-            Canvas { ctx, size in
-                let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                let base = Double(min(size.width, size.height)) / 2
-                let rings: [(radius: Double, dots: Int, speed: Double)] = [(0.55, 14, 0.5), (0.76, 20, -0.35), (0.96, 26, 0.22)]
-                let colors = [Theme.sprint, Theme.gold, Theme.spot, Theme.blush, Theme.runGreen]
-                for (i, ring) in rings.enumerated() {
-                    for k in 0..<ring.dots {
-                        let a = Double(k) / Double(ring.dots) * 2 * .pi + t * ring.speed
-                        let pulse = (sin(t * 3 + Double(k) * 0.6 + Double(i)) + 1) / 2
-                        let r = 2.5 + 3.5 * pulse
-                        let x = Double(center.x) + cos(a) * base * ring.radius
-                        let y = Double(center.y) + sin(a) * base * ring.radius
-                        let color = colors[(k + i * 2 + Int(t * 1.5)) % colors.count]
-                        ctx.fill(Path(ellipseIn: CGRect(x: x - r, y: y - r, width: 2 * r, height: 2 * r)),
-                                 with: .color(color.opacity(0.35 + 0.65 * pulse)))
-                    }
-                }
-            }
-        }
-    }
-}
-
 /// Soft paw prints drifting upward, used behind the goal calculator.
 struct PawDriftBackground: View {
     var color: Color = .white.opacity(0.13)

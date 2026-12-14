@@ -76,9 +76,10 @@ struct CalendarView: View {
     @State private var chartRange: ChartRange = .week
     @State private var chartShown = false
     @State private var showAdd = false
+    @State private var showPaywall = false
     /// The log being changed with "Edit", if any.
     @State private var editing: ActivityEntry?
-    @AppStorage(Keys.isPremium) private var isPremium = true
+    @AppStorage(Keys.isPremium) private var isPremium = false
     @State private var showShare = false
     @Namespace private var tabs
     @AppStorage(Keys.selectedFriend) private var friendRaw = Friend.pip.rawValue
@@ -195,6 +196,7 @@ struct CalendarView: View {
                 context.insert(entry)
             }
         }
+        .paywallCover(isPresented: $showPaywall)
         .sheet(isPresented: $showShare) {
             GoalCelebrationView(data: ShareCardData(
                 date: selectedDay,
@@ -403,7 +405,7 @@ struct CalendarView: View {
                         } else if canChange(selectedDay) {
                             chip("Add missed", symbol: "plus") { showAdd = true }
                         } else {
-                            chip("Add missed", symbol: "lock.fill") { Haptics.soft() }
+                            chip("Add missed", symbol: "lock.fill") { Haptics.soft(); showPaywall = true }
                         }
                         if selectedTotal >= goal {
                             chip("Share", symbol: "square.and.arrow.up") { showShare = true }
@@ -431,6 +433,12 @@ struct CalendarView: View {
                                     editing = entry
                                 } label: {
                                     Label("Edit", systemImage: "pencil")
+                                }
+                            } else {
+                                Button {
+                                    showPaywall = true
+                                } label: {
+                                    Label("Edit (Premium)", systemImage: "lock.fill")
                                 }
                             }
                             Button(role: .destructive) {

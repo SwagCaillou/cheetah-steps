@@ -47,6 +47,20 @@ enum ReminderScheduler {
         return try? UNNotificationAttachment(identifier: "pip-icon", url: copy, options: nil)
     }
 
+    /// "We'll remind you before it ends": one note the day before a free trial turns into a paid month.
+    static func scheduleTrialEndingReminder(trialDays: Int) async {
+        let center = UNUserNotificationCenter.current()
+        let granted = (try? await center.requestAuthorization(options: [.alert, .sound, .badge])) ?? false
+        guard granted, trialDays >= 2 else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "Your free trial ends tomorrow"
+        content.body = "Pip hopes you're enjoying Premium! If you'd rather not continue, cancel in Settings › Apple Account › Subscriptions."
+        content.sound = .default
+        let seconds = TimeInterval(trialDays - 1) * 24 * 60 * 60
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: seconds, repeats: false)
+        try? await center.add(UNNotificationRequest(identifier: "trial-ending", content: content, trigger: trigger))
+    }
+
     static func cancel() {
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: slots.map { "pip-\($0.hour)" })
         UserDefaults.standard.set(false, forKey: Keys.remindersOn)

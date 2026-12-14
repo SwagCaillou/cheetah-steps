@@ -18,7 +18,8 @@ struct HomeView: View {
     @State private var revealColors = false
     @State private var revealID = 0
     @State private var showAdd = false
-    @State private var showSettings = false
+    @State private var showSettings = Demo.shot.hasPrefix("settings")
+    @State private var showPaywall = false
     @State private var runBurst = false
     @State private var runBurstID = 0
     @State private var pipBounce = false
@@ -26,7 +27,7 @@ struct HomeView: View {
     @State private var showShareCard = false
     @State private var cheerOnOpen = false
     @State private var showCalendar = false
-    @State private var showFriends = false
+    @State private var showFriends = Demo.shot == "friendsFree"
     /// Unlock screens waiting their turn (new friends and habitats), and the one showing now.
     @State private var revealQueue: [Reveal] = []
     @State private var currentReveal: Reveal?
@@ -36,7 +37,7 @@ struct HomeView: View {
     @AppStorage(Keys.selectedHabitat) private var habitatRaw = ""
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
     @AppStorage(Keys.testStage) private var testStage = 0
-    @AppStorage(Keys.isPremium) private var isPremium = true
+    @AppStorage(Keys.isPremium) private var isPremium = false
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -198,9 +199,10 @@ struct HomeView: View {
                 log(entry)
             }
         }
-        .sheet(isPresented: $showSettings) {
+        .fullScreenCover(isPresented: $showSettings) {
             SettingsView()
         }
+        .paywallCover(isPresented: $showPaywall)
         .sheet(item: $currentReveal, onDismiss: {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
         }) { reveal in
@@ -223,6 +225,11 @@ struct HomeView: View {
                 .presentationDetents([.large])
         }
         .task {
+            dropPremiumPicksIfFree()
+            if Demo.isOn {
+                if Demo.shot == "terryFree" { currentReveal = .friend(.terry) }
+                return
+            }
             await ReminderScheduler.refreshIfEnabled()
             await health.refresh()
             motion.start()
@@ -234,6 +241,7 @@ struct HomeView: View {
             watchSync.send(watchSnapshot)
         }
         .onChange(of: testStage) { _, _ in checkUnlocks() }
+        .onChange(of: isPremium) { _, _ in dropPremiumPicksIfFree() }
         .onChange(of: showSettings) { _, open in
             if !open { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() } }
         }
@@ -243,6 +251,7 @@ struct HomeView: View {
         }
         .animation(.easeInOut(duration: 0.5), value: habitatRaw)
         .onChange(of: scenePhase) { _, phase in
+            guard !Demo.isOn else { return }
             if phase == .active {
                 Task { await health.refresh() }
                 motion.start()
@@ -268,6 +277,17 @@ struct HomeView: View {
             if running { Haptics.tap() }
         }
     }
+
+    /// Friends and habitats are Premium: a free member (or one whose subscription ended) goes back
+    /// to Pip and the plain background. Nothing earned is lost; it comes back with Premium.
+    private func dropPremiumPicksIfFree() {
+        guard !isPremium else { return }
+        if friendRaw != Friend.pip.rawValue { friendRaw = Friend.pip.rawValue }
+        if !habitatRaw.isEmpty { habitatRaw = "" }
+    }
+
+    /// Free members can only log walking.
+    private func isLocked(_ kind: ActivityKind) -> Bool { !isPremium && kind != .walking }
 
     // MARK: Sections
 
@@ -371,6 +391,22 @@ struct HomeView: View {
             .buttonStyle(SquishStyle())
 
             Spacer()
+
+            if !isPremium {
+                Button {
+                    Haptics.soft()
+                    showPaywall = true
+                } label: {
+                    Label("Go Premium", systemImage: "star.fill")
+                        .font(.rounded(14, .heavy))
+                        .foregroundStyle(Theme.sprint)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(Capsule().fill(habitat == nil ? Theme.sprint.opacity(0.12) : Color.white.opacity(0.9)))
+                }
+                .buttonStyle(SquishStyle())
+                Spacer()
+            }
 
             HStack(spacing: 10) {
                 Button { openFriends() } label: {
@@ -505,9 +541,9 @@ struct HomeView: View {
 
             Button {
                 Haptics.tap()
-                showAdd = true
+                if isLocked(selectedKind) { showPaywall = true } else { showAdd = true }
             } label: {
-                Label(selectedKind.verb, systemImage: "plus")
+                Label(selectedKind.verb, systemImage: isLocked(selectedKind) ? "lock.fill" : "plus")
                     .contentTransition(.identity)
             }
             .buttonStyle(PillButtonStyle(color: selectedKind.color, textColor: Theme.ink))
@@ -528,6 +564,9 @@ struct HomeView: View {
                     .frame(width: 50, height: 50)
                     .background(Circle().fill(selected ? kind.color : kind.color.opacity(0.3)))
                     .overlay(Circle().stroke(Theme.ink.opacity(selected ? 0.12 : 0), lineWidth: 2))
+                    .overlay(alignment: .topTrailing) {
+                        if isLocked(kind) { LockBadge(size: 19).offset(x: 3, y: -3) }
+                    }
                 Text(kind.title.uppercased())
                     .font(.rounded(9, .heavy))
                     .foregroundStyle(selected ? Theme.ink : .secondary)
