@@ -447,6 +447,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Cheetah Steps can save the walks and runs you log by hand to Apple Health.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.shahpour.cheetahsteps;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
@@ -480,6 +481,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Cheetah Steps can save the walks and runs you log by hand to Apple Health.";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.shahpour.cheetahsteps;
 				INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp = NO;
@@ -512,6 +514,7 @@
 				INFOPLIST_FILE = "CheetahStepsWatchWidget-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Cheetah Steps can save the walks and runs you log by hand to Apple Health.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -543,6 +546,7 @@
 				INFOPLIST_FILE = "CheetahStepsWatchWidget-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
 				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Cheetah Steps can save the walks and runs you log by hand to Apple Health.";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
