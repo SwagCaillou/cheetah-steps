@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import WidgetKit
 
 struct HomeView: View {
     @Environment(\.modelContext) private var context
@@ -150,6 +151,50 @@ struct HomeView: View {
         watchSync.send(watchSnapshot)
     }
 
+    // MARK: Widgets
+
+    /// Today's numbers for the Home Screen and Lock Screen widgets.
+    private var widgetData: TodayWidgetData {
+        let snapshot = watchSnapshot
+        return TodayWidgetData(day: snapshot.day, goal: goal, healthSteps: health.todaySteps,
+                               manual: snapshot.manual, streak: streak, friend: friendRaw,
+                               habitat: habitat?.rawValue ?? "", isPremium: isPremium, unitRaw: unitRaw)
+    }
+
+    private func updateWidgets(_ data: TodayWidgetData) {
+        guard !Demo.isOn else { return }
+        data.save()
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// Saves activities added with the widget's quick add buttons.
+    private func saveWidgetAdds() {
+        guard !Demo.isOn else { return }
+        let new = WidgetInbox.takeAll()
+        guard !new.isEmpty else { return }
+        for item in new {
+            let entry = ActivityEntry(kind: item.kind, amount: item.amount, unit: item.unit, date: item.date)
+            entry.addedAt = item.date   // added on the widget at that moment, not later
+            context.insert(entry)
+        }
+        try? context.save()
+    }
+
+    /// Links from the widgets: cheetahsteps://add, cheetahsteps://premium, cheetahsteps://home.
+    private func openWidgetLink(_ url: URL) {
+        guard url.scheme == "cheetahsteps" else { return }
+        switch url.host {
+        case "add":
+            showSettings = false
+            showAdd = true
+        case "premium":
+            showSettings = false
+            if !isPremium { showPaywall = true }
+        default:
+            break
+        }
+    }
+
     // MARK: Body
 
     var body: some View {
@@ -238,7 +283,9 @@ struct HomeView: View {
             celebrateIfNeeded()
             checkUnlocks()
             saveWatchEntries()
+            saveWidgetAdds()
             watchSync.send(watchSnapshot)
+            updateWidgets(widgetData)
         }
         .onChange(of: testStage) { _, _ in checkUnlocks() }
         .onChange(of: isPremium) { _, _ in dropPremiumPicksIfFree() }
@@ -253,6 +300,7 @@ struct HomeView: View {
         .onChange(of: scenePhase) { _, phase in
             guard !Demo.isOn else { return }
             if phase == .active {
+                saveWidgetAdds()
                 Task { await health.refresh() }
                 motion.start()
             } else {
@@ -272,6 +320,8 @@ struct HomeView: View {
         }
         .onChange(of: totalSteps) { _, _ in checkUnlocks() }
         .onChange(of: watchSnapshot) { _, snapshot in watchSync.send(snapshot) }
+        .onChange(of: widgetData) { _, data in updateWidgets(data) }
+        .onOpenURL { url in openWidgetLink(url) }
         .onChange(of: watchSync.incoming) { _, _ in saveWatchEntries() }
         .onChange(of: motion.isRunning) { _, running in
             if running { Haptics.tap() }

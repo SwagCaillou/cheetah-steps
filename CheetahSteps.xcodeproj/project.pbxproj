@@ -7,11 +7,19 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C5A30000000000000000000B /* CheetahStepsWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C5A300000000000000000001 /* CheetahStepsWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C5A200000000000000000015 /* CheetahStepsWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = C5A200000000000000000001 /* CheetahStepsWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		C5A200000000000000000017 /* CheetahStepsWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C5A20000000000000000000A /* CheetahStepsWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		C5A30000000000000000000E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C5A10000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C5A300000000000000000004;
+			remoteInfo = CheetahStepsWidget;
+		};
 		C5A200000000000000000019 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = C5A10000000000000000000A /* Project object */;
@@ -29,6 +37,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
+		C5A30000000000000000000C /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C5A30000000000000000000B /* CheetahStepsWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C5A200000000000000000014 /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -54,6 +73,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		C5A300000000000000000001 /* CheetahStepsWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = CheetahStepsWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		C5A100000000000000000001 /* CheetahSteps.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CheetahSteps.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		C5A10000000000000000000C /* CheetahSteps.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CheetahSteps.entitlements; sourceTree = "<group>"; };
 		C5A200000000000000000001 /* CheetahStepsWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CheetahStepsWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -61,6 +81,16 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		C5A300000000000000000002 /* CheetahStepsWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = CheetahStepsWidget;
+			sourceTree = "<group>";
+		};
+		C5A300000000000000000003 /* WidgetShared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = WidgetShared;
+			sourceTree = "<group>";
+		};
 		C5A100000000000000000002 /* CheetahSteps */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CheetahSteps;
@@ -84,6 +114,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		C5A300000000000000000006 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C5A100000000000000000003 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -115,6 +152,8 @@
 				C5A100000000000000000002 /* CheetahSteps */,
 				C5A200000000000000000002 /* CheetahStepsWatch */,
 				C5A20000000000000000000B /* CheetahStepsWatchWidget */,
+				C5A300000000000000000002 /* CheetahStepsWidget */,
+				C5A300000000000000000003 /* WidgetShared */,
 				C5A200000000000000000013 /* Shared */,
 				C5A100000000000000000005 /* Products */,
 			);
@@ -126,6 +165,7 @@
 				C5A100000000000000000001 /* CheetahSteps.app */,
 				C5A200000000000000000001 /* CheetahStepsWatch.app */,
 				C5A20000000000000000000A /* CheetahStepsWatchWidget.appex */,
+				C5A300000000000000000001 /* CheetahStepsWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -133,6 +173,30 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		C5A300000000000000000004 /* CheetahStepsWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C5A300000000000000000008 /* Build configuration list for PBXNativeTarget "CheetahStepsWidget" */;
+			buildPhases = (
+				C5A300000000000000000005 /* Sources */,
+				C5A300000000000000000006 /* Frameworks */,
+				C5A300000000000000000007 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C5A300000000000000000002 /* CheetahStepsWidget */,
+				C5A300000000000000000003 /* WidgetShared */,
+				C5A200000000000000000013 /* Shared */,
+			);
+			name = CheetahStepsWidget;
+			packageProductDependencies = (
+			);
+			productName = CheetahStepsWidget;
+			productReference = C5A300000000000000000001 /* CheetahStepsWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		C5A100000000000000000006 /* CheetahSteps */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = C5A100000000000000000007 /* Build configuration list for PBXNativeTarget "CheetahSteps" */;
@@ -141,15 +205,18 @@
 				C5A100000000000000000003 /* Frameworks */,
 				C5A100000000000000000009 /* Resources */,
 				C5A200000000000000000014 /* Embed Watch Content */,
+				C5A30000000000000000000C /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				C5A200000000000000000018 /* PBXTargetDependency */,
+				C5A30000000000000000000D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				C5A100000000000000000002 /* CheetahSteps */,
 				C5A200000000000000000013 /* Shared */,
+				C5A300000000000000000003 /* WidgetShared */,
 			);
 			name = CheetahSteps;
 			packageProductDependencies = (
@@ -225,6 +292,9 @@
 					C5A20000000000000000000C = {
 						CreatedOnToolsVersion = 16.0;
 					};
+					C5A300000000000000000004 = {
+						CreatedOnToolsVersion = 16.0;
+					};
 				};
 			};
 			buildConfigurationList = C5A10000000000000000000B /* Build configuration list for PBXProject "CheetahSteps" */;
@@ -250,11 +320,19 @@
 				C5A100000000000000000006 /* CheetahSteps */,
 				C5A200000000000000000003 /* CheetahStepsWatch */,
 				C5A20000000000000000000C /* CheetahStepsWatchWidget */,
+				C5A300000000000000000004 /* CheetahStepsWidget */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		C5A300000000000000000007 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C5A100000000000000000009 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -279,6 +357,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		C5A300000000000000000005 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C5A100000000000000000008 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -303,6 +388,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		C5A30000000000000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C5A300000000000000000004 /* CheetahStepsWidget */;
+			targetProxy = C5A30000000000000000000E /* PBXContainerItemProxy */;
+		};
 		C5A200000000000000000018 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = C5A200000000000000000003 /* CheetahStepsWatch */;
@@ -316,6 +406,70 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		C5A300000000000000000009 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CheetahStepsWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "CheetahStepsWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Cheetah Steps can save the walks and runs you log by hand to Apple Health.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shahpour.cheetahsteps.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		C5A30000000000000000000A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = CheetahStepsWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "CheetahStepsWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Cheetah Steps";
+				INFOPLIST_KEY_NSHealthShareUsageDescription = "Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.";
+				INFOPLIST_KEY_NSHealthUpdateUsageDescription = "Cheetah Steps can save the walks and runs you log by hand to Apple Health.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.shahpour.cheetahsteps.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
 		C5A100000000000000000010 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -373,6 +527,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = CheetahSteps.entitlements;
+				INFOPLIST_FILE = "CheetahSteps-Info.plist";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -406,6 +561,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = CheetahSteps.entitlements;
+				INFOPLIST_FILE = "CheetahSteps-Info.plist";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
@@ -568,6 +724,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		C5A300000000000000000008 /* Build configuration list for PBXNativeTarget "CheetahStepsWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C5A300000000000000000009 /* Debug */,
+				C5A30000000000000000000A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		C5A100000000000000000007 /* Build configuration list for PBXNativeTarget "CheetahSteps" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
