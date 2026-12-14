@@ -51,3 +51,22 @@ In the repo, go to **Settings › Secrets and variables › Actions › New repo
 4. On your iPhone, install the **TestFlight** app, accept the invite, and tap **Install**.
 
 Every later update is just step 6.1 again.
+
+## 7. Friend invites (unlocks the Jungle), one time only
+Invites need two things: Apple's free iCloud storage for the app, and a tiny public web page for the invite link.
+Do part A before the next TestFlight run, or that run's signing step can fail.
+
+**A. iCloud (on Apple's websites)**
+1. Go to [developer.apple.com › Identifiers](https://developer.apple.com/account/resources/identifiers/list/cloudContainer). Make sure the menu on the right says **iCloud Containers**, then click **+**.
+2. Choose **iCloud Containers**, click **Continue**. Description: `Cheetah Steps`. Identifier: `iCloud.com.shahpour.cheetahsteps`. Click **Continue**, then **Register**.
+3. Switch the menu on the right to **App IDs** and click `com.shahpour.cheetahsteps`. Tick **iCloud**, choose **Include CloudKit support**, click **Edit** (or **Configure**) next to it, tick the `iCloud.com.shahpour.cheetahsteps` container, then **Continue** and **Save**.
+4. Go to [icloud.developer.apple.com](https://icloud.developer.apple.com) › **CloudKit Database**, and pick `iCloud.com.shahpour.cheetahsteps` at the top.
+5. Under **Schema › Record Types**, click **+**, name it `Invite`, and save. Click it, add a field named `code` of type **String**, and save.
+6. Click **Deploy Schema Changes…** and confirm. This copies `Invite` to Production, which TestFlight and App Store builds use.
+
+**B. The invite web page (on GitHub)**
+1. Go to [github.com/new](https://github.com/new). Repository name: `pip-invite`. Choose **Public**, then click **Create repository**.
+2. Click **uploading an existing file** and drag in `index.html` and `pip.png` from the `invite-page` folder of this repo. Click **Commit changes**.
+3. In the new repo, open **Settings › Pages**. Under **Branch**, pick `main` and click **Save**. After a minute the page is live at `https://swagcaillou.github.io/pip-invite/`.
+
+**Once the app is live on the App Store**, put its Apple ID number (App Store Connect › App Information) into `Invites.appStoreID` in the app and `APP_ID` in `index.html`. Until then, links search the App Store instead.

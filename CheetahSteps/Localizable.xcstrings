@@ -1408,6 +1408,46 @@
     },
     "?": {},
     "???": {},
+    "A friend joins with your invite code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Freund tritt mit deinem Code bei"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un amigo se une con tu código"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un ami s'inscrit avec ton code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちがあなたの招待コードで参加"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Um amigo entra com seu código"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "朋友用你的邀请码加入"
+          }
+        }
+      }
+    },
     "A quick walk before lunch?": {
       "localizations": {
         "de": {
@@ -1804,6 +1844,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "补记"
+          }
+        }
+      }
+    },
+    "Add your first activity": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge deine erste Aktivität hinzu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añade tu primera actividad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoute ta première activité"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "はじめてのアクティビティを追加"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adicione sua primeira atividade"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加你的第一项活动"
           }
         }
       }
@@ -3248,6 +3328,46 @@
         }
       }
     },
+    "Come walk with me and Pip the cheetah in Cheetah Steps! Here's my invite:": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komm mit mir und Pip dem Geparden in Cheetah Steps gehen! Hier ist meine Einladung:"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Ven a caminar conmigo y con Pip el guepardo en Cheetah Steps! Aquí está mi invitación:"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viens marcher avec moi et Pip le guépard dans Cheetah Steps ! Voici mon invitation :"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Stepsでチーターのピップといっしょに歩こう！招待リンクはこちら："
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Venha caminhar comigo e com o Pip, o guepardo, no Cheetah Steps! Aqui está meu convite:"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "来 Cheetah Steps 和我还有猎豹 Pip 一起走路吧！这是我的邀请："
+          }
+        }
+      }
+    },
     "Coming soon": {
       "localizations": {
         "de": {
@@ -3484,6 +3604,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "已连接"
+          }
+        }
+      }
+    },
+    "Couldn't check the code. Make sure you're online and try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Code konnte nicht geprüft werden. Prüfe deine Verbindung und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo comprobar el código. Revisa tu conexión e inténtalo de nuevo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impossible de vérifier le code. Vérifie ta connexion et réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを確認できませんでした。オンラインか確認して、もう一度お試しください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Não foi possível verificar o código. Confira sua conexão e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法验证邀请码。请检查网络后重试。"
           }
         }
       }
@@ -4364,6 +4524,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "编辑你的记录"
+          }
+        }
+      }
+    },
+    "Enjoying Cheetah Steps?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gefällt dir Cheetah Steps?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Te gusta Cheetah Steps?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu aimes Cheetah Steps ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Stepsを楽しんでいますか？"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Está curtindo o Cheetah Steps?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喜欢 Cheetah Steps 吗？"
+          }
+        }
+      }
+    },
+    "Enter invite code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einladungscode eingeben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introducir código de invitación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saisir un code d'invitation"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待コードを入力"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inserir código de convite"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "输入邀请码"
           }
         }
       }
@@ -5328,6 +5568,46 @@
         }
       }
     },
+    "Got an invite code?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hast du einen Einladungscode?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Tienes un código de invitación?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as un code d'invitation ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待コードをお持ちですか？"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tem um código de convite?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有邀请码吗？"
+          }
+        }
+      }
+    },
     "Got it": {
       "localizations": {
         "de": {
@@ -5568,6 +5848,46 @@
         }
       }
     },
+    "Hi! Cheetah Steps is made by one indie developer. If Pip is helping you move more, a quick rating on the App Store helps other people find the app and keeps new friends, habitats and features coming.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hallo! Cheetah Steps wird von einem einzelnen Indie-Entwickler gemacht. Wenn Pip dir hilft, dich mehr zu bewegen, hilft eine kurze Bewertung im App Store anderen, die App zu finden, und sorgt für neue Freunde, Lebensräume und Funktionen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Hola! Cheetah Steps lo hace un solo desarrollador independiente. Si Pip te ayuda a moverte más, una valoración rápida en la App Store ayuda a que más gente encuentre la app y a que sigan llegando nuevos amigos, hábitats y funciones."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salut ! Cheetah Steps est créé par un seul développeur indépendant. Si Pip t'aide à bouger plus, une petite note sur l'App Store aide d'autres personnes à trouver l'app et permet d'ajouter de nouveaux amis, habitats et fonctions."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "こんにちは！Cheetah Stepsはひとりのインディー開発者が作っています。ピップのおかげで前より体を動かせているなら、App Storeでの評価がほかの人にアプリを見つけてもらう助けになり、新しい仲間や場所、機能づくりの励みになります。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oi! O Cheetah Steps é feito por um único desenvolvedor independente. Se o Pip está ajudando você a se mexer mais, uma avaliação rápida na App Store ajuda outras pessoas a encontrar o app e mantém novos amigos, habitats e recursos chegando."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你好！Cheetah Steps 由一位独立开发者制作。如果 Pip 帮助你更多地运动，在 App Store 上给个评分，能让更多人发现这个 App，也让新的伙伴、栖息地和功能不断到来。"
+          }
+        }
+      }
+    },
     "Hump day?\nMore like jump day!": {
       "localizations": {
         "de": {
@@ -5604,6 +5924,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "周三了？\n跳起来吧！"
+          }
+        }
+      }
+    },
+    "Invite a friend": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade einen Freund ein"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invita a un amigo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite un ami"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちを招待"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convide um amigo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邀请朋友"
+          }
+        }
+      }
+    },
+    "Invited by a friend?": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von einem Freund eingeladen?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Te invitó un amigo?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invité par un ami ?"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちに招待された？"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convidado por um amigo?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "是朋友邀请你的吗？"
           }
         }
       }
@@ -7288,6 +7688,46 @@
         }
       }
     },
+    "Paste or type the code from your friend's invite. It unlocks the Jungle habitat for them.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge den Code aus der Einladung deines Freundes ein oder tippe ihn. Er schaltet für ihn den Dschungel frei."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega o escribe el código de la invitación de tu amigo. Desbloquea el hábitat Selva para él."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Colle ou tape le code de l'invitation de ton ami. Il débloque l'habitat Jungle pour lui."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちの招待コードを貼り付けるか入力してね。友だちのジャングルがひらきます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cole ou digite o código do convite do seu amigo. Ele desbloqueia o habitat Selva para ele."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴或输入朋友邀请中的邀请码，可为对方解锁丛林栖息地。"
+          }
+        }
+      }
+    },
     "Pick where you run. Reach milestones to unlock more": {
       "localizations": {
         "de": {
@@ -7804,6 +8244,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pip 的进度"
+          }
+        }
+      }
+    },
+    "Please sign in to iCloud in your iPhone's Settings, then try again.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Melde dich in den iPhone-Einstellungen bei iCloud an und versuche es erneut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inicia sesión en iCloud en los Ajustes del iPhone y vuelve a intentarlo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connecte-toi à iCloud dans les Réglages de ton iPhone, puis réessaie."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhoneの設定でiCloudにサインインしてから、もう一度お試しください。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entre no iCloud nos Ajustes do iPhone e tente de novo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 iPhone 设置中登录 iCloud，然后重试。"
           }
         }
       }
@@ -8364,6 +8844,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "跑步"
+          }
+        }
+      }
+    },
+    "Rate Cheetah Steps": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps bewerten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valorar Cheetah Steps"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noter Cheetah Steps"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Stepsを評価する"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaliar o Cheetah Steps"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为 Cheetah Steps 评分"
+          }
+        }
+      }
+    },
+    "Rate on the App Store": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im App Store bewerten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valorar en la App Store"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noter sur l'App Store"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App Storeで評価"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avaliar na App Store"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 App Store 评分"
           }
         }
       }
@@ -10128,6 +10688,46 @@
         }
       }
     },
+    "Tap to invite a friend": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe, um einen Freund einzuladen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca para invitar a un amigo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touche pour inviter un ami"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "タップして友だちを招待"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toque para convidar um amigo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻点邀请朋友"
+          }
+        }
+      }
+    },
     "Terms": {
       "localizations": {
         "de": {
@@ -10324,6 +10924,126 @@
           "stringUnit": {
             "state": "translated",
             "value": "感谢你帮助 Pip 成长。所有朋友、栖息地和贴士都属于你。"
+          }
+        }
+      }
+    },
+    "Thanks for joining!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke fürs Mitmachen!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gracias por unirte!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci de nous rejoindre !"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参加ありがとう！"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigado por entrar!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "感谢加入！"
+          }
+        }
+      }
+    },
+    "Thanks! Your friend gets the Jungle habitat.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danke! Dein Freund bekommt den Dschungel."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gracias! Tu amigo recibe el hábitat Selva."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merci ! Ton ami reçoit l'habitat Jungle."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ありがとう！友だちにジャングルが届きます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Obrigado! Seu amigo ganha o habitat Selva."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "谢谢！你的朋友将获得丛林栖息地。"
+          }
+        }
+      }
+    },
+    "That's your own code. Send it to a friend instead!": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist dein eigener Code. Schick ihn lieber einem Freund!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ese es tu propio código. ¡Envíaselo a un amigo!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est ton propre code. Envoie-le plutôt à un ami !"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "それはあなたのコードです。友だちに送ってね！"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esse é o seu próprio código. Envie para um amigo!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这是你自己的邀请码，发给朋友吧！"
           }
         }
       }
@@ -11008,6 +11728,46 @@
         }
       }
     },
+    "Unlocks the Jungle when they join": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schaltet den Dschungel frei, wenn er beitritt"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea la Selva cuando se una"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloque la Jungle quand il s'inscrit"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "参加するとジャングルがひらきます"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloqueia a Selva quando ele entrar"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对方加入后解锁丛林"
+          }
+        }
+      }
+    },
     "Use %@": {
       "localizations": {
         "de": {
@@ -11048,6 +11808,46 @@
         }
       }
     },
+    "Use code": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code verwenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar código"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser le code"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "コードを使う"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar código"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用邀请码"
+          }
+        }
+      }
+    },
     "Use recommended: %@": {
       "localizations": {
         "de": {
@@ -11084,6 +11884,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用推荐值：%@"
+          }
+        }
+      }
+    },
+    "Use the add button on the home screen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nutze den Hinzufügen-Knopf auf dem Startbildschirm"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usa el botón de añadir en la pantalla principal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilise le bouton d'ajout sur l'écran d'accueil"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホーム画面の追加ボタンを使おう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use o botão de adicionar na tela inicial"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用主屏幕上的添加按钮"
           }
         }
       }
@@ -12088,6 +12928,46 @@
         }
       }
     },
+    "You've already used an invite code.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast schon einen Einladungscode verwendet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya usaste un código de invitación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu as déjà utilisé un code d'invitation."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "招待コードはすでに使用済みです。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Você já usou um código de convite."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你已经使用过邀请码了。"
+          }
+        }
+      }
+    },
     "You've been still for a while. Stroll time?": {
       "localizations": {
         "de": {
@@ -12324,6 +13204,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "你的免费试用明天结束"
+          }
+        }
+      }
+    },
+    "Your friend's Jungle habitat is on its way.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Dschungel-Lebensraum deines Freundes ist unterwegs."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El hábitat Selva de tu amigo ya está en camino."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'habitat Jungle de ton ami arrive bientôt."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちのジャングルがまもなく届きます。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O habitat Selva do seu amigo está a caminho."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "你朋友的丛林栖息地马上就到。"
           }
         }
       }

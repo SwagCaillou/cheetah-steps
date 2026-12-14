@@ -39,6 +39,11 @@ struct HomeView: View {
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
     @AppStorage(Keys.testStage) private var testStage = 0
     @AppStorage(Keys.isPremium) private var isPremium = false
+    @AppStorage(Keys.askedForReview) private var askedForReview = false
+    @AppStorage(Keys.friendJoined) private var friendJoined = false
+    /// The rating popup waits for its turn after the Pond celebration.
+    @State private var ratingDue = false
+    @State private var showRatingPrompt = false
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -249,7 +254,9 @@ struct HomeView: View {
         }
         .paywallCover(isPresented: $showPaywall)
         .sheet(item: $currentReveal, onDismiss: {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
+            // The rating popup comes about 2 seconds after the Pond celebration closes.
+            let wait = ratingDue && revealQueue.isEmpty ? 2.0 : 0.6
+            DispatchQueue.main.asyncAfter(deadline: .now() + wait) { presentUnlockIfReady() }
         }) { reveal in
             switch reveal {
             case .friend(let newFriend):
@@ -261,6 +268,7 @@ struct HomeView: View {
                 HabitatUnlockView(habitat: newHabitat) { useNow in
                     if useNow { withAnimation(.easeInOut(duration: 0.5)) { habitatRaw = newHabitat.rawValue } }
                     currentReveal = nil
+                    if newHabitat == .pond, !askedForReview, !Demo.isOn { ratingDue = true }
                 }
             }
         }
@@ -286,7 +294,16 @@ struct HomeView: View {
             saveWidgetAdds()
             watchSync.send(watchSnapshot)
             updateWidgets(widgetData)
+            await checkFriendInvite()
         }
+        .sheet(isPresented: $showRatingPrompt, onDismiss: {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
+        }) {
+            RatingPromptView()
+                .presentationDetents([.height(560)])
+                .presentationCornerRadius(34)
+        }
+        .onChange(of: friendJoined) { _, _ in checkUnlocks() }
         .onChange(of: testStage) { _, _ in checkUnlocks() }
         .onChange(of: isPremium) { _, _ in dropPremiumPicksIfFree() }
         .onChange(of: showSettings) { _, open in
@@ -301,7 +318,10 @@ struct HomeView: View {
             guard !Demo.isOn else { return }
             if phase == .active {
                 saveWidgetAdds()
-                Task { await health.refresh() }
+                Task {
+                    await health.refresh()
+                    await checkFriendInvite()
+                }
                 motion.start()
             } else {
                 motion.pauseSensor()
@@ -333,7 +353,8 @@ struct HomeView: View {
     private func dropPremiumPicksIfFree() {
         guard !isPremium else { return }
         if friendRaw != Friend.pip.rawValue { friendRaw = Friend.pip.rawValue }
-        if !habitatRaw.isEmpty { habitatRaw = "" }
+        // Pond and Jungle stay usable for everyone once earned.
+        if !habitatRaw.isEmpty, Habitat(rawValue: habitatRaw)?.freeToUse != true { habitatRaw = "" }
     }
 
     /// Free members can only log walking.
@@ -378,12 +399,16 @@ struct HomeView: View {
     /// Saves today's progress, then unlocks Terry (first goal ever) and any habitat whose milestone is reached.
     private func checkUnlocks() {
         stats = ProgressLog.update(totals: dailyTotals(), goal: goal, earliestLog: entries.last { !$0.isBackfilled }?.date)
+        stats.addedActivity = !entries.isEmpty
+        stats.friendJoined = friendJoined
         // Testing switch in Settings: pretend you already reached the first N milestones.
         for h in Habitat.allCases.prefix(testStage) {
             stats.goalDays = max(stats.goalDays, h.measure == .goalDays ? h.target : 0)
             stats.totalSteps = max(stats.totalSteps, h.measure == .totalSteps ? h.target : 0)
             stats.pipStreak = max(stats.pipStreak, h.measure == .pipStreak ? h.target : 0)
             stats.bestPipStreak = max(stats.bestPipStreak, stats.pipStreak)
+            if h.measure == .firstActivity { stats.addedActivity = true }
+            if h.measure == .friendJoined { stats.friendJoined = true }
         }
         var newOnes: [Reveal] = []
 
@@ -404,11 +429,24 @@ struct HomeView: View {
         }
     }
 
+    /// Jungle: looks in iCloud for a friend who joined with your invite code.
+    private func checkFriendInvite() async {
+        await Invites.retryPending()
+        guard !friendJoined else { return }
+        if await Invites.friendHasJoined() { friendJoined = true }
+    }
+
     /// Shows the next unlock once the share card, calendar, friends screen and settings are out of the way.
     private func presentUnlockIfReady() {
-        guard currentReveal == nil, !revealQueue.isEmpty,
+        guard currentReveal == nil, !showRatingPrompt,
               !showShareCard, !showAdd, !showCalendar, !showFriends, !showSettings else { return }
-        currentReveal = revealQueue.removeFirst()
+        if !revealQueue.isEmpty {
+            currentReveal = revealQueue.removeFirst()
+        } else if ratingDue {
+            ratingDue = false
+            askedForReview = true
+            showRatingPrompt = true
+        }
     }
 
     private func openCalendar() {
@@ -746,6 +784,7 @@ struct HomeView: View {
             runBurst = true
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) {
+            checkUnlocks()   // the first activity ever unlocks the Pond
             guard id == runBurstID else { return }   // a newer add keeps her running
             runBurst = false
             bounce()

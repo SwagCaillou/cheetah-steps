@@ -112,6 +112,8 @@ struct WelcomeView: View {
                 .padding(.top, 20)
 
             Spacer()
+            InvitePasteBanner()
+                .padding(.bottom, 12)
             Button("GET STARTED", action: onNext)
                 .buttonStyle(PillButtonStyle())
                 .padding(.bottom, 30)

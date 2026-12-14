@@ -19,6 +19,7 @@ struct FriendsView: View {
 
     @State private var tab: Tab = .friends
     @State private var showPaywall = false
+    @State private var showShare = false
     @State private var confirmFriend: Friend?
     @Namespace private var tabNS
 
@@ -95,6 +96,7 @@ struct FriendsView: View {
             }
         )
         .paywallCover(isPresented: $showPaywall)
+        .shareAppSheet(isPresented: $showShare)
         .sheet(item: $confirmFriend) { friend in
             FriendConfirmView(friend: friend) { yes in
                 if yes {
@@ -246,13 +248,15 @@ struct FriendsView: View {
 
     private func habitatCard(_ habitat: Habitat) -> some View {
         let earned = unlockedHabitats.contains(habitat.rawValue)
-        // Habitats are earned with milestones, then need Premium to use.
-        let needsPremium = earned && !isPremium
+        // Habitats are earned with milestones, then need Premium to use (except Pond and Jungle).
+        let needsPremium = earned && !isPremium && !habitat.freeToUse
         let unlocked = earned && !needsPremium
         let selected = unlocked && habitatRaw == habitat.rawValue
         let progress = min(Double(habitat.current(stats)) / Double(max(habitat.target, 1)), 1)
         return Button {
             if needsPremium { Haptics.soft(); showPaywall = true; return }
+            // The Jungle unlocks with a friend's invite, so its locked card opens the share sheet.
+            if !earned, habitat.measure == .friendJoined { Haptics.tap(); showShare = true; return }
             guard unlocked else { Haptics.soft(); return }
             Haptics.tap()
             // Tapping the chosen habitat again goes back to the plain background.
@@ -422,10 +426,12 @@ struct HabitatUnlockView: View {
 
                 VStack(spacing: 12) {
                     Button {
-                        // Free members still get the celebration; using the habitat opens the paywall.
-                        if isPremium { onChoose(true) } else { showPaywall = true }
+                        // Free members still get the celebration; using the habitat opens the paywall
+                        // (Pond and Jungle are free to use).
+                        if isPremium || habitat.freeToUse { onChoose(true) } else { showPaywall = true }
                     } label: {
-                        PremiumButtonLabel(title: String(localized: "Use \(habitat.name)"), showBadge: !isPremium)
+                        PremiumButtonLabel(title: String(localized: "Use \(habitat.name)"),
+                                           showBadge: !isPremium && !habitat.freeToUse)
                     }
                     .buttonStyle(PillButtonStyle(color: Theme.sprint))
                     Button { onChoose(false) } label: {
