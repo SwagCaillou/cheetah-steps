@@ -263,13 +263,16 @@ struct HomeView: View {
         var days: [Date: Int] = [:]
         for (day, steps) in health.dailySteps { days[calendar.startOfDay(for: day), default: 0] += steps }
         days[calendar.startOfDay(for: .now)] = health.todaySteps
-        for entry in entries { days[calendar.startOfDay(for: entry.date), default: 0] += entry.steps }
+        // Logs added later for an earlier day never count toward milestones.
+        for entry in entries where !entry.isBackfilled {
+            days[calendar.startOfDay(for: entry.date), default: 0] += entry.steps
+        }
         return days
     }
 
     /// Saves today's progress, then unlocks Terry (first goal ever) and any habitat whose milestone is reached.
     private func checkUnlocks() {
-        stats = ProgressLog.update(totals: dailyTotals(), goal: goal, earliestLog: entries.last?.date)
+        stats = ProgressLog.update(totals: dailyTotals(), goal: goal, earliestLog: entries.last { !$0.isBackfilled }?.date)
         // Testing switch in Settings: pretend you already reached the first N milestones.
         for h in Habitat.allCases.prefix(testStage) {
             stats.goalDays = max(stats.goalDays, h.measure == .goalDays ? h.target : 0)

@@ -76,6 +76,9 @@ struct CalendarView: View {
     @State private var chartRange: ChartRange = .week
     @State private var chartShown = false
     @State private var showAdd = false
+    /// The log being changed with "Edit", if any.
+    @State private var editing: ActivityEntry?
+    @AppStorage(Keys.isPremium) private var isPremium = true
     @State private var showShare = false
     @Namespace private var tabs
     @AppStorage(Keys.selectedFriend) private var friendRaw = Friend.pip.rawValue
@@ -133,6 +136,22 @@ struct CalendarView: View {
     }
 
     private var selectedTotal: Int { total(on: selectedDay) }
+
+    /// Where a log for the selected day lands: right now for today, midday for an earlier day.
+    private var loggedDate: Date {
+        if calendar.isDateInToday(selectedDay) { return .now }
+        return calendar.date(bySettingHour: 12, minute: 0, second: 0, of: selectedDay) ?? selectedDay
+    }
+
+    /// Hand-added steps on that day, for the daily limit.
+    private func addedSteps(on day: Date) -> Int {
+        entries(on: day).reduce(0) { $0 + $1.steps }
+    }
+
+    /// Changing earlier days is a premium feature. Today is always open.
+    private func canChange(_ day: Date) -> Bool {
+        isPremium || calendar.isDateInToday(day)
+    }
     private var selectedPercent: Int { Int((Double(selectedTotal) / Double(max(goal, 1)) * 100).rounded()) }
 
     // MARK: Body
@@ -161,8 +180,18 @@ struct CalendarView: View {
             }
         )
         .fullScreenCover(isPresented: $showAdd) {
-            AddActivityView(kind: .walking, unit: unit,
-                            alreadyAdded: entries.filter { calendar.isDateInToday($0.date) }.reduce(0) { $0 + $1.steps }) { entry in
+            AddActivityView(kind: .walking, unit: unit, date: loggedDate,
+                            alreadyAdded: addedSteps(on: selectedDay)) { entry in
+                context.insert(entry)
+            }
+        }
+        .fullScreenCover(item: $editing) { old in
+            // Editing swaps the old log for a new one on the same day and time.
+            AddActivityView(kind: old.kind, unit: old.isLegacyWalkSteps ? unit : old.unit,
+                            allowKindSwitch: false, date: old.date,
+                            alreadyAdded: addedSteps(on: old.date) - old.steps,
+                            startAmount: old.isLegacyWalkSteps ? nil : old.amount) { entry in
+                context.delete(old)
                 context.insert(entry)
             }
         }
@@ -371,6 +400,10 @@ struct CalendarView: View {
                     HStack(spacing: 8) {
                         if calendar.isDateInToday(selectedDay) {
                             chip("Add activity", symbol: "plus") { showAdd = true }
+                        } else if canChange(selectedDay) {
+                            chip("Add missed", symbol: "plus") { showAdd = true }
+                        } else {
+                            chip("Add missed", symbol: "lock.fill") { Haptics.soft() }
                         }
                         if selectedTotal >= goal {
                             chip("Share", symbol: "square.and.arrow.up") { showShare = true }
@@ -393,6 +426,13 @@ struct CalendarView: View {
                            detail: entry.detailText,
                            trailing: entry.date.formatted(date: .omitted, time: .shortened))
                         .contextMenu {
+                            if canChange(entry.date) {
+                                Button {
+                                    editing = entry
+                                } label: {
+                                    Label("Edit", systemImage: "pencil")
+                                }
+                            }
                             Button(role: .destructive) {
                                 withAnimation { context.delete(entry) }
                             } label: {

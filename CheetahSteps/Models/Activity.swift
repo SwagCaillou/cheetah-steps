@@ -112,9 +112,12 @@ final class ActivityEntry {
     var unitRaw: String
     /// Step-equivalent used for goal progress.
     var steps: Int
+    /// When the log was made. Empty for logs made before this was tracked.
+    var addedAt: Date?
 
     init(kind: ActivityKind, amount: Double, unit: DistanceUnit, date: Date = .now) {
         self.date = date
+        self.addedAt = .now
         self.kindRaw = kind.rawValue
         self.amount = amount
         // Walks are logged in minutes now; "min" also tells them apart from older walks logged in steps.
@@ -123,6 +126,13 @@ final class ActivityEntry {
     }
 
     var kind: ActivityKind { ActivityKind(rawValue: kindRaw) ?? .walking }
+
+    /// Added later for an earlier day from the calendar. These show in the calendar and charts,
+    /// but never count toward milestones (no making progress retroactively).
+    var isBackfilled: Bool {
+        guard let addedAt else { return false }
+        return !Calendar.current.isDate(addedAt, inSameDayAs: date)
+    }
     var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
 
     /// Walks logged before walking switched to minutes hold a step count.

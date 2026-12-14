@@ -10,6 +10,8 @@ struct AddActivityView: View {
     var date: Date = .now
     /// Steps already added by hand on that day (for the daily limit).
     var alreadyAdded: Int = 0
+    /// Amount to start at when editing an existing log.
+    var startAmount: Double? = nil
     var onAdd: (ActivityEntry) -> Void
 
     @Environment(\.dismiss) private var dismiss
@@ -146,7 +148,7 @@ struct AddActivityView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .onAppear {
-            amount = defaultAmount
+            amount = startAmount ?? defaultAmount
             withAnimation(.spring(response: 0.55, dampingFraction: 0.62)) { appeared = true }
         }
         .onChange(of: kind) { _, _ in

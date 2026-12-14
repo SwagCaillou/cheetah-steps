@@ -245,6 +245,10 @@ struct TipDetailView: View {
                     .foregroundStyle(Theme.ink.opacity(0.8))
                     .fixedSize(horizontal: false, vertical: true)
 
+                if let source = tip.source {
+                    sourceRow(source)
+                }
+
                 Button("Got it") { dismiss() }
                     .buttonStyle(PillButtonStyle(color: tip.category.accent))
                     .frame(maxWidth: .infinity)
@@ -256,5 +260,27 @@ struct TipDetailView: View {
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
         .onAppear { readRaw = ReadTips(raw: readRaw).adding(tip) }
+    }
+
+    /// "Source: <study>" line. Opens the study or guideline in Safari when there is a link.
+    @ViewBuilder
+    private func sourceRow(_ source: String) -> some View {
+        let label = HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Image(systemName: "book.closed.fill")
+            Text("Source: \(source)")
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+            if tip.sourceURL != nil {
+                Image(systemName: "arrow.up.right")
+            }
+        }
+        .font(.rounded(13, .semibold))
+        .foregroundStyle(Theme.ink.opacity(0.55))
+
+        if let url = tip.sourceURL {
+            Link(destination: url) { label }
+        } else {
+            label
+        }
     }
 }
