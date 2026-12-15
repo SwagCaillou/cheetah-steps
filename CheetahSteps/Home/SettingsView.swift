@@ -69,7 +69,7 @@ struct SettingsView: View {
                                 trailingText(unit.short)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                         divider
                         menuRow(icon: "speaker.wave.2.fill", tint: ActivityKind.dancing.color, title: String(localized: "Sounds"),
                                 subtitle: String(localized: "Ta-da when you add an activity")) {
@@ -84,21 +84,21 @@ struct SettingsView: View {
                                 trailingText(health.isConnected ? String(localized: "Connected") : String(localized: "Connect"), chevron: !health.isConnected)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                         divider
                         Button { showWatch = true } label: {
                             menuRow(icon: "applewatch", tint: Theme.lilac, title: String(localized: "Apple Watch")) {
                                 trailingText("", chevron: true)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                         divider
                         Button { showLanguage = true } label: {
                             menuRow(icon: "globe", tint: Color(red: 0.62, green: 0.82, blue: 0.95), title: String(localized: "Language")) {
                                 trailingText(AppLanguage.shownName, chevron: true)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                     }
 
                     group {
@@ -108,7 +108,7 @@ struct SettingsView: View {
                                 trailingText("", chevron: true)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                         if store.hasActiveSubscription {
                             divider
                             Button { showManage = true } label: {
@@ -116,7 +116,7 @@ struct SettingsView: View {
                                     trailingText("", chevron: true)
                                 }
                             }
-                            .buttonStyle(.plain)
+                            .buttonStyle(TapAreaStyle())
                         }
                         divider
                         Button { showPrivacy = true } label: {
@@ -124,14 +124,14 @@ struct SettingsView: View {
                                 trailingText("", chevron: true)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                         divider
                         Link(destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!) {
                             menuRow(icon: "doc.text.fill", tint: Theme.gold, title: String(localized: "Terms of use")) {
                                 trailingText("", chevron: true)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                     }
 
                     group {
@@ -140,7 +140,7 @@ struct SettingsView: View {
                                 trailingText("", chevron: true)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                         divider
                         Button { showShare = true } label: {
                             menuRow(icon: "heart.circle.fill", tint: Theme.sprint, title: String(localized: "Invite a friend"),
@@ -148,14 +148,14 @@ struct SettingsView: View {
                                 trailingText(Invites.myCode, chevron: true)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                         divider
                         Button { showInviteCode = true } label: {
                             menuRow(icon: "ticket.fill", tint: ActivityKind.running.color, title: String(localized: "Enter invite code")) {
                                 trailingText("", chevron: true)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                         divider
                         Button {
                             dismiss()
@@ -165,7 +165,7 @@ struct SettingsView: View {
                                 trailingText("", chevron: true)
                             }
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                     }
 
                     // Only in Simulator builds and TestFlight builds made with "Include testing switches".

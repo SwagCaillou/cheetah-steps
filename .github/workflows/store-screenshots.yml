@@ -1,0 +1,76 @@
+# Takes the App Store pictures on the biggest iPhone (6.9", which App Store Connect asks for)
+# and pushes them to the "store-screenshots" branch. The captions and background are added afterwards.
+name: Store screenshots
+
+on:
+  push:
+    paths:
+      - ".github/workflows/store-screenshots.yml"
+      - "CheetahSteps/App/CheetahStepsApp.swift"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screenshots:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Build iPhone app for Simulator
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project CheetahSteps.xcodeproj \
+            -scheme CheetahSteps \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGNING_ALLOWED=NO | tee iphone-build.log | grep -E "error:|BUILD (SUCCEEDED|FAILED)" || true
+          grep -q "BUILD SUCCEEDED" iphone-build.log
+
+      - name: Start the biggest iPhone Simulator
+        run: |
+          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(r[-1]['identifier'])")
+          DEVTYPE=$(xcrun simctl list devicetypes -j | python3 -c "
+          import json,sys,re
+          t=json.load(sys.stdin)['devicetypes']
+          m=[(int(re.search(r'iPhone (\d+)',x['name']).group(1)),x['identifier']) for x in t if re.match(r'iPhone \d+ Pro Max$',x['name'])]
+          print(sorted(m)[-1][1])")
+          echo "Runtime $RUNTIME, device $DEVTYPE"
+          UDID=$(xcrun simctl create "Store iPhone" "$DEVTYPE" "$RUNTIME")
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b || sleep 40
+          xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
+          echo "UDID=$UDID" >> "$GITHUB_ENV"
+
+      - name: Take pictures
+        run: |
+          APP=$(find "$RUNNER_TEMP/dd/Build/Products" -name "CheetahSteps.app" -path "*iphonesimulator*" | head -1)
+          xcrun simctl install "$UDID" "$APP"
+          mkdir -p shots
+          for screen in storeHome storeCalendar storeHabitats storeShare storeTerry; do
+            xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
+            xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen"
+            sleep 10
+            xcrun simctl io "$UDID" screenshot "shots/$screen.png"
+          done
+          ls -la shots
+
+      - name: Publish pictures to the store-screenshots branch
+        run: |
+          SRC_SHA=$(git rev-parse --short HEAD)
+          mkdir "$RUNNER_TEMP/pub" && cp shots/*.png "$RUNNER_TEMP/pub/"
+          cd "$RUNNER_TEMP/pub"
+          git init -q -b store-screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Store screenshots for $SRC_SHA"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" store-screenshots

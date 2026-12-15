@@ -65,13 +65,20 @@ enum Demo {
         let onboardingShots = ["paywall", "paywallTrial", "paywallFeatures", "loading"]
         d.set(!onboardingShots.contains(shot), forKey: Keys.hasOnboarded)
         let premiumShots = ["homePremium", "settingsPremium"]
-        d.set(premiumShots.contains(shot) ? "premium" : "free", forKey: Keys.premiumOverride)
+        d.set(premiumShots.contains(shot) || isStore ? "premium" : "free", forKey: Keys.premiumOverride)
         d.set(8000, forKey: Keys.dailyGoal)
         d.set(true, forKey: Keys.terryUnlocked)
         d.set(true, forKey: Keys.terrySeen)
         d.set(Friend.pip.rawValue, forKey: Keys.selectedFriend)
         d.set(shot == "friendsFree" ? "pond,savanna" : "", forKey: Keys.unlockedHabitats)
         d.set("", forKey: Keys.selectedHabitat)
+        if isStore {
+            // App Store pictures: a Premium member a few weeks in, with habitats earned.
+            d.set("pond,savanna,beach,jungle", forKey: Keys.unlockedHabitats)
+            let habitat = ["storeTerry": "jungle", "storeHabitats": "beach"][shot] ?? "savanna"
+            d.set(habitat, forKey: Keys.selectedHabitat)
+            if shot == "storeTerry" { d.set(Friend.terry.rawValue, forKey: Keys.selectedFriend) }
+        }
         d.set(true, forKey: Keys.askedForReview)
         d.set(false, forKey: Keys.friendJoined)
         d.set(DistanceUnit.miles.rawValue, forKey: Keys.distanceUnit)
@@ -80,12 +87,44 @@ enum Demo {
         d.set("\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)", forKey: Keys.lastCelebratedDay)
     }
 
-    /// In-memory data with one walk so Pip isn't empty.
+    /// Shots for the App Store page ("-shot storeHome" and so on), taken by the Store screenshots workflow.
+    static var isStore: Bool { shot.hasPrefix("store") }
+
+    /// In-memory data with one walk so Pip isn't empty (App Store shots get a few weeks of activity).
     @MainActor static let container: ModelContainer = {
         let config = ModelConfiguration(isStoredInMemoryOnly: true, groupContainer: .none, cloudKitDatabase: .none)
         let container = try! ModelContainer(for: ActivityEntry.self, configurations: config)
-        container.mainContext.insert(ActivityEntry(kind: .walking, amount: 32, unit: .miles,
-                                                   date: Calendar.current.date(byAdding: .hour, value: -1, to: .now) ?? .now))
+        let cal = Calendar.current
+        let hourAgo = cal.date(byAdding: .hour, value: -1, to: .now) ?? .now
+        var count = 0
+        guard isStore else {
+            container.mainContext.insert(ActivityEntry(kind: .walking, amount: 32, unit: .miles, date: hourAgo))
+            return container
+        }
+        @MainActor func add(_ kind: ActivityKind, _ amount: Double, daysAgo: Int) {
+            count += 1
+            // Friendly times of day: 8:10 AM, 12:35 PM, 5:00 PM, 7:25 PM...
+            let day = cal.date(byAdding: .day, value: -daysAgo, to: cal.startOfDay(for: .now)) ?? .now
+            let time = day.addingTimeInterval(Double(8 * 3600 + (count % 4) * 16500 + 600))
+            container.mainContext.insert(ActivityEntry(kind: kind, amount: amount, unit: .miles, date: time))
+        }
+        // Today: a mix of activities, so Pip shows several colored stripes.
+        add(.walking, 35, daysAgo: 0)
+        add(.running, 1.2, daysAgo: 0)
+        add(.cycling, 10, daysAgo: 0)
+        if shot == "storeShare" || shot == "storeTerry" { add(.dancing, 20, daysAgo: 0) }
+        // The weeks before: goal reached most days, with a couple of short days.
+        let mins: [Double] = [62, 88, 75, 95, 84, 82, 90, 70, 86, 78, 92, 66, 84, 79, 88, 35, 80, 91, 73, 85, 87, 94, 60, 83, 90]
+        for (i, m) in mins.enumerated() {
+            let daysAgo = i + 1
+            add(.walking, m, daysAgo: daysAgo)
+            switch daysAgo % 4 {
+            case 0: add(.running, 1.5, daysAgo: daysAgo)
+            case 1: add(.cycling, 15, daysAgo: daysAgo)
+            case 2: add(.swimming, 12, daysAgo: daysAgo)
+            default: add(.dancing, 15, daysAgo: daysAgo)
+            }
+        }
         return container
     }()
 }
@@ -129,6 +168,8 @@ enum Keys {
     static let mainFocus = "mainFocus"
     /// Our "Enjoying Cheetah Steps?" popup has been shown (once, after the Pond celebration).
     static let askedForReview = "askedForReview"
+    /// The "Unlock the Jungle" invite popup has been shown on its own (once, after a couple of goal days).
+    static let askedForInvite = "askedForInvite"
     /// Your own invite code (PIP-XXXX), and whether a friend joined with it (unlocks the Jungle).
     static let inviteCode = "inviteCode"
     static let friendJoined = "friendJoined"

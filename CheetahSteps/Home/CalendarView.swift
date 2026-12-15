@@ -636,7 +636,7 @@ struct CalendarView: View {
                         .font(.rounded(13, .heavy))
                         .foregroundStyle(chartRange == r ? Theme.ink : Theme.ink.opacity(0.4))
                         .frame(maxWidth: .infinity)
-                        .padding(.vertical, 8)
+                        .padding(.vertical, 10)
                         .background {
                             if chartRange == r {
                                 Capsule()
@@ -646,7 +646,7 @@ struct CalendarView: View {
                             }
                         }
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(TapAreaStyle())
             }
         }
         .padding(3)

@@ -45,6 +45,7 @@ struct PillButtonStyle: ButtonStyle {
             .padding(.horizontal, 34)
             .padding(.vertical, 17)
             .background(Capsule().fill(color))
+            .contentShape(Capsule())
             .shadow(color: color.opacity(0.25), radius: 10, y: 6)
             .scaleEffect(configuration.isPressed ? 0.93 : 1)
             .animation(.spring(response: 0.28, dampingFraction: 0.55), value: configuration.isPressed)
@@ -55,8 +56,20 @@ struct PillButtonStyle: ButtonStyle {
 struct SquishStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
+            // The whole button is tappable, padding and see-through parts included, not just its text.
+            .contentShape(Rectangle())
             .scaleEffect(configuration.isPressed ? 0.9 : 1)
             .animation(.spring(response: 0.25, dampingFraction: 0.5), value: configuration.isPressed)
+    }
+}
+
+/// Like `.plain`, but the whole button is tappable (the full pill, row or card), not only the
+/// text or picture inside it. Use it instead of `.plain` everywhere.
+struct TapAreaStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .contentShape(Rectangle())
+            .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
 
