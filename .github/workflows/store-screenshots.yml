@@ -6,6 +6,7 @@ on:
   push:
     paths:
       - ".github/workflows/store-screenshots.yml"
+      - "CheetahSteps/App/CheetahStepsApp.swift"
   workflow_dispatch:
 
 permissions:
