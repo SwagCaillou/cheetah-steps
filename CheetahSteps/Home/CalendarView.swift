@@ -102,7 +102,10 @@ struct CalendarView: View {
     // MARK: Data
 
     private func entries(on day: Date) -> [ActivityEntry] {
-        entries.filter { calendar.isDate($0.date, inSameDayAs: day) }
+        // Plain date comparisons: the year chart asks this for 365 days, so it must stay quick.
+        let start = calendar.startOfDay(for: day)
+        let end = calendar.date(byAdding: .day, value: 1, to: start) ?? start
+        return entries.filter { $0.date >= start && $0.date < end }
     }
 
     private func healthSteps(on day: Date) -> Int {

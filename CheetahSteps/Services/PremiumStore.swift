@@ -111,10 +111,13 @@ final class PremiumStore {
         apply()
     }
 
-    /// Saves the answer for the rest of the app. The beta-only test switch in Settings wins when set.
+    /// Saves the answer for the rest of the app. The beta-only test switch in Settings wins when set,
+    /// but only in builds that have the testing switches (never in an App Store build).
     func apply() {
         let value: Bool
-        switch UserDefaults.standard.string(forKey: Keys.premiumOverride) ?? "" {
+        let override = BuildFlags.testingTools || Demo.isOn
+            ? UserDefaults.standard.string(forKey: Keys.premiumOverride) ?? "" : ""
+        switch override {
         case "premium": value = true
         case "free": value = false
         default: value = ownsPremium

@@ -17,7 +17,7 @@ import StoreKit
 enum Invites {
     /// The app's number on the App Store: App Store Connect › your app › App Information › "Apple ID".
     /// Until it is filled in, links search the App Store for the app instead.
-    static let appStoreID = ""
+    static let appStoreID = "6845755715"
     static let containerID = "iCloud.com.shahpour.cheetahsteps"
     /// Where the invite web page lives (the public "pip-invite" GitHub repo, with Pages turned on).
     static let invitePage = "https://swagcaillou.github.io/pip-invite/"
