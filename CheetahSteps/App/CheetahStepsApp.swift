@@ -100,7 +100,7 @@ enum Demo {
             container.mainContext.insert(ActivityEntry(kind: .walking, amount: 32, unit: .miles, date: hourAgo))
             return container
         }
-        func add(_ kind: ActivityKind, _ amount: Double, daysAgo: Int) {
+        @MainActor func add(_ kind: ActivityKind, _ amount: Double, daysAgo: Int) {
             let day = cal.date(byAdding: .day, value: -daysAgo, to: hourAgo) ?? hourAgo
             container.mainContext.insert(ActivityEntry(kind: kind, amount: amount, unit: .miles, date: day))
         }
