@@ -55,7 +55,7 @@ jobs:
           APP=$(find "$RUNNER_TEMP/dd/Build/Products" -name "CheetahSteps.app" -path "*iphonesimulator*" | head -1)
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for screen in storeHome storeCalendar storeHabitats storeShare storeTerry widgets paywallFeatures; do
+          for screen in storeHome storeCalendar storeHabitats storeShare storeTerry widgets; do
             xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
             xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen"
             sleep 10

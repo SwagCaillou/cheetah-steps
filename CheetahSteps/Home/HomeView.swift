@@ -75,7 +75,8 @@ struct HomeView: View {
             if let last = segs.last, last.kind == entry.kind {
                 segs[segs.count - 1].seg.amount += amount
             } else {
-                segs.append((entry.kind, FillSegment(id: "e\(entry.date.timeIntervalSince1970)", color: entry.kind.color, amount: amount)))
+                // Numbered ids: two logs saved at the same moment must still be two stripes.
+                segs.append((entry.kind, FillSegment(id: "e\(segs.count)", color: entry.kind.color, amount: amount)))
             }
         }
         return segs.map(\.seg)

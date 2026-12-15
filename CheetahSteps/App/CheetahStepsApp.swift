@@ -96,13 +96,16 @@ enum Demo {
         let container = try! ModelContainer(for: ActivityEntry.self, configurations: config)
         let cal = Calendar.current
         let hourAgo = cal.date(byAdding: .hour, value: -1, to: .now) ?? .now
+        var count = 0
         guard isStore else {
             container.mainContext.insert(ActivityEntry(kind: .walking, amount: 32, unit: .miles, date: hourAgo))
             return container
         }
         @MainActor func add(_ kind: ActivityKind, _ amount: Double, daysAgo: Int) {
+            count += 1
             let day = cal.date(byAdding: .day, value: -daysAgo, to: hourAgo) ?? hourAgo
-            container.mainContext.insert(ActivityEntry(kind: kind, amount: amount, unit: .miles, date: day))
+            let time = day.addingTimeInterval(Double(count) * 60)
+            container.mainContext.insert(ActivityEntry(kind: kind, amount: amount, unit: .miles, date: time))
         }
         // Today: a mix of activities, so Pip shows several colored stripes.
         add(.walking, 35, daysAgo: 0)
