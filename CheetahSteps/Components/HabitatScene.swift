@@ -46,7 +46,28 @@ enum SceneMotion {
 struct SceneLayer: Identifiable {
     let asset: String
     let motion: SceneMotion
+    /// Where the cut-out sits on the full 1290 x 2803 picture, in pixels. The files are trimmed to
+    /// just the piece itself so they take far less memory than full-screen see-through pictures.
+    let crop: CGRect
     var id: String { asset }
+
+    static let pictureWidth: Double = 1290
+
+    init(asset: String, motion: SceneMotion) {
+        self.asset = asset
+        self.motion = motion
+        self.crop = Self.crops[asset] ?? CGRect(x: 0, y: 0, width: 1290, height: 2803)
+    }
+
+    private static let crops: [String: CGRect] = [
+        "HabitatBeachBoat": CGRect(x: 944, y: 1528, width: 133, height: 142),
+        "HabitatBeachFronds": CGRect(x: 81, y: 1262, width: 835, height: 580),
+        "HabitatJungleButterfly": CGRect(x: 585, y: 1290, width: 115, height: 82),
+        "HabitatJungleVine1": CGRect(x: 101, y: 276, width: 151, height: 763),
+        "HabitatJungleVine2": CGRect(x: 1064, y: 276, width: 151, height: 935),
+        "HabitatJungleVine3": CGRect(x: 410, y: 284, width: 134, height: 411),
+        "HabitatSavannaGrass": CGRect(x: 0, y: 2368, width: 1290, height: 435)
+    ]
 }
 
 extension Habitat {
@@ -73,10 +94,12 @@ extension Habitat {
 
 /// A habitat with its little moving details: ripples, birds, swaying leaves, snow, twinkling stars.
 /// `animated: false` draws one still moment (used for the share card and the small cards).
+/// `small: true` uses a lighter copy of the background picture, for the little cards.
 struct HabitatScene: View {
     var habitat: Habitat
     var animated: Bool = true
     var focusY: Double = 0.5
+    var small: Bool = false
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -96,7 +119,7 @@ struct HabitatScene: View {
 
     private func frame(map: SceneMap, t: Double) -> some View {
         ZStack(alignment: .topLeading) {
-            Image(habitat.asset)
+            Image(small ? habitat.asset + "Thumb" : habitat.asset)
                 .resizable()
                 .frame(width: map.imageSize.width, height: map.imageSize.height)
                 .position(map.imageCenter)
@@ -113,9 +136,17 @@ struct HabitatScene: View {
 
     @ViewBuilder
     private func layerView(_ layer: SceneLayer, map: SceneMap, t: Double) -> some View {
-        let image = Image(layer.asset)
-            .resizable()
+        // A full-size see-through frame with the trimmed piece put back in its place, so the
+        // motions below turn and lean around the same points as before.
+        let k = map.imageSize.width / SceneLayer.pictureWidth
+        let image = Color.clear
             .frame(width: map.imageSize.width, height: map.imageSize.height)
+            .overlay(alignment: .topLeading) {
+                Image(layer.asset)
+                    .resizable()
+                    .frame(width: layer.crop.width * k, height: layer.crop.height * k)
+                    .offset(x: layer.crop.minX * k, y: layer.crop.minY * k)
+            }
         switch layer.motion {
         case let .sway(x, y, degrees, period):
             image.rotationEffect(.degrees(degrees * sin(t * 2 * .pi / period)), anchor: map.unit(x, y))

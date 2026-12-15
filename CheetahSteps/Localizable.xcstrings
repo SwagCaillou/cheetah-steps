@@ -13767,6 +13767,126 @@
           }
         }
       }
+    },
+    "Friend invites: if you join with a friend's code, only that short code is saved in Apple's iCloud, so your friend's app can unlock their Jungle. It holds no name, email or health data.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einladungen: Wenn du mit dem Code eines Freundes beitrittst, wird nur dieser kurze Code in Apples iCloud gespeichert, damit die App deines Freundes den Dschungel freischalten kann. Er enthält keinen Namen, keine E-Mail und keine Gesundheitsdaten."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitaciones: si te unes con el código de un amigo, solo ese código corto se guarda en iCloud de Apple, para que la app de tu amigo pueda desbloquear su Selva. No incluye nombre, correo ni datos de salud."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invitations : si tu rejoins avec le code d'un ami, seul ce code court est enregistré dans iCloud d'Apple, pour que l'app de ton ami puisse débloquer sa Jungle. Il ne contient ni nom, ni e-mail, ni données de santé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちの招待：友だちのコードで参加すると、その短いコードだけがAppleのiCloudに保存され、友だちのアプリでジャングルが解放されます。名前、メールアドレス、健康データは含まれません。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convites: se você entrar com o código de um amigo, só esse código curto é salvo no iCloud da Apple, para que o app do seu amigo possa desbloquear a Selva dele. Ele não tem nome, e-mail nem dados de saúde."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好友邀请：如果你使用朋友的邀请码加入，只有这个简短的邀请码会保存在 Apple 的 iCloud 中，以便朋友的 App 解锁丛林。它不包含姓名、邮箱或健康数据。"
+          }
+        }
+      }
+    },
+    "Questions? Write to us at cheetahstepsapp@gmail.com": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fragen? Schreib uns an cheetahstepsapp@gmail.com"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Preguntas? Escríbenos a cheetahstepsapp@gmail.com"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des questions ? Écris-nous à cheetahstepsapp@gmail.com"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ご質問は cheetahstepsapp@gmail.com までお寄せください"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dúvidas? Escreva para cheetahstepsapp@gmail.com"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有问题？请发邮件至 cheetahstepsapp@gmail.com"
+          }
+        }
+      }
+    },
+    "Read the full privacy policy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollständige Datenschutzerklärung lesen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer la política de privacidad completa"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lire la politique de confidentialité complète"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "プライバシーポリシー全文を読む"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ler a política de privacidade completa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阅读完整的隐私政策"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

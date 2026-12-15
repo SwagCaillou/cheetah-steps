@@ -270,7 +270,7 @@ struct FriendsView: View {
                     .overlay {
                         // The picture is taller than the card, so it must not take part in touches:
                         // its overflow used to sit on top of the tab buttons above.
-                        HabitatScene(habitat: habitat, animated: false, focusY: 0.62)
+                        HabitatScene(habitat: habitat, animated: false, focusY: 0.62, small: true)
                             .saturation(earned ? 1 : 0)
                             .allowsHitTesting(false)
                     }

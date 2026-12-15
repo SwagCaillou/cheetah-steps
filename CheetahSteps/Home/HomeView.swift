@@ -111,7 +111,10 @@ struct HomeView: View {
     private func total(on day: Date) -> Int {
         let start = calendar.startOfDay(for: day)
         let fromHealth = calendar.isDateInToday(day) ? health.todaySteps : (health.dailySteps[start] ?? 0)
-        let manual = entries.filter { calendar.isDate($0.date, inSameDayAs: day) }.reduce(0) { $0 + $1.steps }
+        // Plain date comparisons: much faster than asking the calendar about every log, which
+        // matters for the streak (up to a year of days) once someone has many logs.
+        let end = calendar.date(byAdding: .day, value: 1, to: start) ?? start
+        let manual = entries.reduce(0) { $1.date >= start && $1.date < end ? $0 + $1.steps : $0 }
         return fromHealth + manual
     }
 
@@ -402,7 +405,7 @@ struct HomeView: View {
         stats.addedActivity = !entries.isEmpty
         stats.friendJoined = friendJoined
         // Testing switch in Settings: pretend you already reached the first N milestones.
-        for h in Habitat.allCases.prefix(testStage) {
+        for h in Habitat.allCases.prefix(BuildFlags.testingTools ? testStage : 0) {
             stats.goalDays = max(stats.goalDays, h.measure == .goalDays ? h.target : 0)
             stats.totalSteps = max(stats.totalSteps, h.measure == .totalSteps ? h.target : 0)
             stats.pipStreak = max(stats.pipStreak, h.measure == .pipStreak ? h.target : 0)
@@ -477,6 +480,8 @@ struct HomeView: View {
             .background(Capsule().fill(habitat == nil ? Theme.sprint.opacity(0.12) : Color.white.opacity(0.9)))
             }
             .buttonStyle(SquishStyle())
+            .accessibilityLabel(Text("Calendar"))
+            .accessibilityValue(Text("\(streak) day streak"))
 
             Spacer()
 
@@ -506,6 +511,7 @@ struct HomeView: View {
                         .background(Circle().fill(Theme.card))
                 }
                 .buttonStyle(SquishStyle())
+                .accessibilityLabel(Text("Friends"))
 
                 Button { showSettings = true } label: {
                     Image(systemName: "line.3.horizontal")
@@ -515,6 +521,7 @@ struct HomeView: View {
                         .background(Circle().fill(Theme.card))
                 }
                 .buttonStyle(SquishStyle())
+                .accessibilityLabel(Text("Settings"))
             }
         }
         .padding(.horizontal, 20)
@@ -577,6 +584,10 @@ struct HomeView: View {
                 .shadow(color: .black.opacity(habitat == nil ? 0.06 : 0.22), radius: 10, y: 6)
                 .scaleEffect(pipBounce ? 1.07 : 1, anchor: .bottom)
                 .contentShape(Rectangle())
+                .accessibilityElement()
+                .accessibilityLabel(Text(friend.name))
+                .accessibilityValue(Text("\(totalSteps.formatted()) steps · \(percent)% of your goal"))
+                .accessibilityAddTraits(.isButton)
                 .onTapGesture {
                     // Show Pip's real colors for 1.5 seconds, then back to the stripes.
                     Haptics.soft()

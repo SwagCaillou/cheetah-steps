@@ -168,7 +168,8 @@ struct SettingsView: View {
                         .buttonStyle(.plain)
                     }
 
-                    testingGroup
+                    // Only in Simulator builds and TestFlight builds made with "Include testing switches".
+                    if BuildFlags.testingTools { testingGroup }
 
                     Text("Cheetah Steps \(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")")
                         .font(.rounded(12, .bold))
@@ -357,7 +358,7 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: Testing (remove before the real App Store release)
+    // MARK: Testing (never shown in App Store builds: see BuildFlags)
 
     private var testingGroup: some View {
         VStack(alignment: .leading, spacing: 8) {

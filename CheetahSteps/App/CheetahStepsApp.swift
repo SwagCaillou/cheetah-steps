@@ -44,8 +44,11 @@ struct CheetahStepsApp: App {
         // sees the app's iCloud and App Group settings and tries to sync to iCloud (which crashes on
         // launch) or moves the log into the App Group (which would hide earlier activities).
         let config = ModelConfiguration(groupContainer: .none, cloudKitDatabase: .none)
-        do { return try ModelContainer(for: ActivityEntry.self, configurations: config) }
-        catch { fatalError("Could not open saved activities: \(error)") }
+        if let container = try? ModelContainer(for: ActivityEntry.self, configurations: config) { return container }
+        // Never crash on launch: if the saved log can't be opened, run with an empty one for now
+        // (the saved file is left untouched, so the next launch tries it again).
+        let fallback = ModelConfiguration(isStoredInMemoryOnly: true, groupContainer: .none, cloudKitDatabase: .none)
+        return try! ModelContainer(for: ActivityEntry.self, configurations: fallback)
     }()
 }
 
@@ -85,6 +88,18 @@ enum Demo {
                                                    date: Calendar.current.date(byAdding: .hour, value: -1, to: .now) ?? .now))
         return container
     }()
+}
+
+/// What kind of build this is.
+enum BuildFlags {
+    /// The "Testing (beta only)" switches in Settings (pretend Premium, pretend habitats).
+    /// On in Simulator (debug) builds, and in TestFlight builds only when the TestFlight workflow is
+    /// run with "Include testing switches" ticked. Off in every build meant for the App Store.
+    #if DEBUG || BETA_TOOLS
+    static let testingTools = true
+    #else
+    static let testingTools = false
+    #endif
 }
 
 /// UserDefaults keys shared across the app.

@@ -46,6 +46,7 @@ In the repo, go to **Settings › Secrets and variables › Actions › New repo
 
 ## 6. Build and install
 1. In the repo, go to **Actions › TestFlight › Run workflow**. A build takes about 10–15 minutes.
+   - The box **Include testing switches** adds the "Testing (beta only)" section to Settings (pretend Premium, pretend habitats). Leave it **unticked** for any build you send to the App Store.
 2. Wait about 10 more minutes while Apple processes the build. You'll see it appear under App Store Connect › your app › **TestFlight**.
 3. In TestFlight, add yourself under **Internal Testing**: click **+** next to the testers group and add your Apple ID email.
 4. On your iPhone, install the **TestFlight** app, accept the invite, and tap **Install**.

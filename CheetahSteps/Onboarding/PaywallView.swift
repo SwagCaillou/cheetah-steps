@@ -502,7 +502,11 @@ struct PrivacyNoteView: View {
                     Text("Your steps and activities stay on your iPhone (and your Apple Watch, if you use one). Cheetah Steps has no account, no ads and no tracking, and doesn't send your health data anywhere.")
                     Text("Apple Health: Cheetah Steps only reads your step count, to fill Pip. You can turn this off any time in the Health app under Sharing › Apps.")
                     Text("Purchases are handled by Apple. We never see your payment details.")
-                    Text("Questions? Contact us through the App Store page.")
+                    Text("Friend invites: if you join with a friend's code, only that short code is saved in Apple's iCloud, so your friend's app can unlock their Jungle. It holds no name, email or health data.")
+                    Text("Questions? Write to us at cheetahstepsapp@gmail.com")
+                    Link("Read the full privacy policy", destination: URL(string: "https://swagcaillou.github.io/privacy.html")!)
+                        .font(.rounded(15, .bold))
+                        .foregroundStyle(Theme.sprint)
                 }
                 .font(.rounded(15, .medium))
                 .foregroundStyle(Theme.ink.opacity(0.8))
