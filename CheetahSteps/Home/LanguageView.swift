@@ -63,7 +63,7 @@ struct LanguageView: View {
                             .padding(.vertical, 12)
                             .contentShape(Rectangle())
                         }
-                        .buttonStyle(.plain)
+                        .buttonStyle(TapAreaStyle())
                         if lang.id != AppLanguage.all.last?.id {
                             Rectangle().fill(Theme.ink.opacity(0.06)).frame(height: 1).padding(.leading, 54)
                         }

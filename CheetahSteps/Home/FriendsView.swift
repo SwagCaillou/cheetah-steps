@@ -20,6 +20,7 @@ struct FriendsView: View {
     @State private var tab: Tab = Demo.shot == "storeHabitats" ? .habitats : .friends
     @State private var showPaywall = false
     @State private var showShare = false
+    @State private var showInvitePrompt = false
     @State private var confirmFriend: Friend?
     @Namespace private var tabNS
 
@@ -97,6 +98,7 @@ struct FriendsView: View {
         )
         .paywallCover(isPresented: $showPaywall)
         .shareAppSheet(isPresented: $showShare)
+        .inviteJunglePrompt(isPresented: $showInvitePrompt)
         .sheet(item: $confirmFriend) { friend in
             FriendConfirmView(friend: friend) { yes in
                 if yes {
@@ -136,7 +138,7 @@ struct FriendsView: View {
                             }
                         }
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(TapAreaStyle())
             }
         }
         .padding(4)
@@ -256,7 +258,7 @@ struct FriendsView: View {
         return Button {
             if needsPremium { Haptics.soft(); showPaywall = true; return }
             // The Jungle unlocks with a friend's invite, so its locked card opens the share sheet.
-            if !earned, habitat.measure == .friendJoined { Haptics.tap(); showShare = true; return }
+            if !earned, habitat.measure == .friendJoined { Haptics.tap(); showInvitePrompt = true; return }
             guard unlocked else { Haptics.soft(); return }
             Haptics.tap()
             // Tapping the chosen habitat again goes back to the plain background.

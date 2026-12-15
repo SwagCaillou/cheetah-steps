@@ -168,6 +168,8 @@ enum Keys {
     static let mainFocus = "mainFocus"
     /// Our "Enjoying Cheetah Steps?" popup has been shown (once, after the Pond celebration).
     static let askedForReview = "askedForReview"
+    /// The "Unlock the Jungle" invite popup has been shown on its own (once, after a couple of goal days).
+    static let askedForInvite = "askedForInvite"
     /// Your own invite code (PIP-XXXX), and whether a friend joined with it (unlocks the Jungle).
     static let inviteCode = "inviteCode"
     static let friendJoined = "friendJoined"

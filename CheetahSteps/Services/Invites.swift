@@ -287,6 +287,80 @@ struct RatingPromptView: View {
     }
 }
 
+/// "Unlock the Jungle": explains the friend invite before the share sheet opens. Shown from the
+/// locked Jungle card, and once on its own after a couple of goal days.
+struct InviteJunglePromptView: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var showShare = false
+
+    var body: some View {
+        VStack(spacing: 12) {
+            HabitatScene(habitat: .jungle, animated: true, focusY: 0.55)
+                .frame(height: 170)
+                .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                .overlay(alignment: .bottomTrailing) {
+                    Image("PipFace")
+                        .resizable().scaledToFit()
+                        .frame(height: 64)
+                        .stickerOutline(.white, width: 3)
+                        .padding(12)
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 28)
+                .allowsHitTesting(false)
+            Text("Unlock the Jungle")
+                .font(.rounded(26, .black))
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+            Text("Invite a friend to Cheetah Steps. When they join with your invite, the Jungle habitat is yours to keep, for free.")
+                .font(.rounded(15, .bold))
+                .foregroundStyle(Theme.ink.opacity(0.62))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 22)
+            Spacer(minLength: 0)
+            Button {
+                Haptics.tap()
+                showShare = true
+            } label: {
+                Label("Invite a friend", systemImage: "square.and.arrow.up")
+            }
+            .buttonStyle(PillButtonStyle(color: Theme.sprint))
+            .padding(.horizontal, 24)
+            Button { dismiss() } label: {
+                Text("Maybe later")
+                    .font(.rounded(16, .bold))
+                    .foregroundStyle(Theme.ink.opacity(0.55))
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 10)
+                    .contentShape(Rectangle())
+            }
+            .padding(.bottom, 10)
+        }
+        .frame(maxWidth: .infinity)
+        .background(Theme.background.ignoresSafeArea())
+        .sheet(isPresented: $showShare) {
+            ShareAppSheet { _ in
+                showShare = false
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { dismiss() }
+            }
+            .presentationDetents([.medium, .large])
+            .ignoresSafeArea()
+        }
+    }
+}
+
+extension View {
+    /// The "Unlock the Jungle" invite popup.
+    func inviteJunglePrompt(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil) -> some View {
+        sheet(isPresented: isPresented, onDismiss: onDismiss) {
+            InviteJunglePromptView()
+                .presentationDetents([.height(540)])
+                .presentationCornerRadius(34)
+        }
+    }
+}
+
 /// On the welcome screen: "Invited by a friend?" with Apple's Paste button. The invite web page copied
 /// the code, so one tap brings it in. The Paste button never shows the "Allow Paste?" question.
 struct InvitePasteBanner: View {

@@ -13887,6 +13887,86 @@
           }
         }
       }
+    },
+    "Unlock the Jungle": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schalte den Dschungel frei"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloquea la Selva"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débloque la Jungle"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ジャングルを解放しよう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desbloqueie a Selva"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "解锁丛林"
+          }
+        }
+      }
+    },
+    "Invite a friend to Cheetah Steps. When they join with your invite, the Jungle habitat is yours to keep, for free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade einen Freund zu Cheetah Steps ein. Wenn er mit deiner Einladung beitritt, gehört der Dschungel-Lebensraum dir, kostenlos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invita a un amigo a Cheetah Steps. Cuando se una con tu invitación, el hábitat de la Selva será tuyo para siempre, gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite un ami sur Cheetah Steps. Quand il rejoint avec ton invitation, l'habitat Jungle est à toi pour toujours, gratuitement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちをCheetah Stepsに招待しよう。あなたの招待で参加すると、ジャングルの生息地が無料でずっとあなたのものに。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convide um amigo para o Cheetah Steps. Quando ele entrar com o seu convite, o habitat da Selva é seu para sempre, de graça."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邀请朋友加入 Cheetah Steps。当朋友通过你的邀请加入后，丛林栖息地就永久免费归你啦。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

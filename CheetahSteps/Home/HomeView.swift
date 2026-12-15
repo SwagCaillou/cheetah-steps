@@ -40,6 +40,10 @@ struct HomeView: View {
     @AppStorage(Keys.testStage) private var testStage = 0
     @AppStorage(Keys.isPremium) private var isPremium = false
     @AppStorage(Keys.askedForReview) private var askedForReview = false
+    @AppStorage(Keys.askedForInvite) private var askedForInvite = false
+    /// The Jungle invite popup waits for its turn, like the rating popup.
+    @State private var inviteDue = false
+    @State private var showInvitePrompt = false
     @AppStorage(Keys.friendJoined) private var friendJoined = false
     /// The rating popup waits for its turn after the Pond celebration.
     @State private var ratingDue = false
@@ -307,6 +311,9 @@ struct HomeView: View {
                 .presentationDetents([.height(560)])
                 .presentationCornerRadius(34)
         }
+        .inviteJunglePrompt(isPresented: $showInvitePrompt) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
+        }
         .onChange(of: friendJoined) { _, _ in checkUnlocks() }
         .onChange(of: testStage) { _, _ in checkUnlocks() }
         .onChange(of: isPremium) { _, _ in dropPremiumPicksIfFree() }
@@ -431,6 +438,12 @@ struct HomeView: View {
             revealQueue.append(contentsOf: newOnes)
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { presentUnlockIfReady() }
         }
+        // Once, after the second goal day (and after the rating popup has had its turn):
+        // invite a friend to unlock the Jungle.
+        if !Demo.isOn, !askedForInvite, !inviteDue, askedForReview, !stats.friendJoined, stats.goalDays >= 2 {
+            inviteDue = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { presentUnlockIfReady() }
+        }
     }
 
     /// Jungle: looks in iCloud for a friend who joined with your invite code.
@@ -442,7 +455,7 @@ struct HomeView: View {
 
     /// Shows the next unlock once the share card, calendar, friends screen and settings are out of the way.
     private func presentUnlockIfReady() {
-        guard currentReveal == nil, !showRatingPrompt,
+        guard currentReveal == nil, !showRatingPrompt, !showInvitePrompt,
               !showShareCard, !showAdd, !showCalendar, !showFriends, !showSettings else { return }
         if !revealQueue.isEmpty {
             currentReveal = revealQueue.removeFirst()
@@ -450,6 +463,10 @@ struct HomeView: View {
             ratingDue = false
             askedForReview = true
             showRatingPrompt = true
+        } else if inviteDue {
+            inviteDue = false
+            askedForInvite = true
+            showInvitePrompt = true
         }
     }
 
@@ -477,7 +494,7 @@ struct HomeView: View {
                     .contentTransition(.numericText())
             }
             .padding(.horizontal, 12)
-            .padding(.vertical, 8)
+            .padding(.vertical, 11)
             .background(Capsule().fill(habitat == nil ? Theme.sprint.opacity(0.12) : Color.white.opacity(0.9)))
             }
             .buttonStyle(SquishStyle())
@@ -495,7 +512,7 @@ struct HomeView: View {
                         .font(.rounded(14, .heavy))
                         .foregroundStyle(Theme.sprint)
                         .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
+                        .padding(.vertical, 11)
                         .background(Capsule().fill(habitat == nil ? Theme.sprint.opacity(0.12) : Color.white.opacity(0.9)))
                 }
                 .buttonStyle(SquishStyle())
@@ -508,7 +525,7 @@ struct HomeView: View {
                         .resizable()
                         .scaledToFit()
                         .padding(7)
-                        .frame(width: 38, height: 38)
+                        .frame(width: 50, height: 50)
                         .background(Circle().fill(Theme.card))
                 }
                 .buttonStyle(SquishStyle())
@@ -516,9 +533,9 @@ struct HomeView: View {
 
                 Button { showSettings = true } label: {
                     Image(systemName: "line.3.horizontal")
-                        .font(.system(size: 17, weight: .bold))
+                        .font(.system(size: 18, weight: .bold))
                         .foregroundStyle(Theme.ink)
-                        .frame(width: 38, height: 38)
+                        .frame(width: 44, height: 44)
                         .background(Circle().fill(Theme.card))
                 }
                 .buttonStyle(SquishStyle())
