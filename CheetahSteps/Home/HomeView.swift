@@ -25,10 +25,10 @@ struct HomeView: View {
     @State private var runBurstID = 0
     @State private var pipBounce = false
     @State private var showConfetti = false
-    @State private var showShareCard = false
+    @State private var showShareCard = Demo.shot == "storeShare"
     @State private var cheerOnOpen = false
-    @State private var showCalendar = false
-    @State private var showFriends = Demo.shot == "friendsFree"
+    @State private var showCalendar = Demo.shot == "storeCalendar"
+    @State private var showFriends = Demo.shot == "friendsFree" || Demo.shot == "storeHabitats"
     /// Unlock screens waiting their turn (new friends and habitats), and the one showing now.
     @State private var revealQueue: [Reveal] = []
     @State private var currentReveal: Reveal?
