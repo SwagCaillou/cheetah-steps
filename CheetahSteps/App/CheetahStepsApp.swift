@@ -103,8 +103,9 @@ enum Demo {
         }
         @MainActor func add(_ kind: ActivityKind, _ amount: Double, daysAgo: Int) {
             count += 1
-            let day = cal.date(byAdding: .day, value: -daysAgo, to: hourAgo) ?? hourAgo
-            let time = day.addingTimeInterval(Double(count) * 60)
+            // Friendly times of day: 8:10 AM, 12:35 PM, 5:00 PM, 7:25 PM...
+            let day = cal.date(byAdding: .day, value: -daysAgo, to: cal.startOfDay(for: .now)) ?? .now
+            let time = day.addingTimeInterval(Double(8 * 3600 + (count % 4) * 16500 + 600))
             container.mainContext.insert(ActivityEntry(kind: kind, amount: amount, unit: .miles, date: time))
         }
         // Today: a mix of activities, so Pip shows several colored stripes.
@@ -113,7 +114,7 @@ enum Demo {
         add(.cycling, 10, daysAgo: 0)
         if shot == "storeShare" || shot == "storeTerry" { add(.dancing, 20, daysAgo: 0) }
         // The weeks before: goal reached most days, with a couple of short days.
-        let mins: [Double] = [62, 88, 75, 95, 40, 82, 90, 70, 86, 78, 92, 66, 84, 79, 88, 35, 80, 91, 73, 85, 87, 94, 60, 83, 90]
+        let mins: [Double] = [62, 88, 75, 95, 84, 82, 90, 70, 86, 78, 92, 66, 84, 79, 88, 35, 80, 91, 73, 85, 87, 94, 60, 83, 90]
         for (i, m) in mins.enumerated() {
             let daysAgo = i + 1
             add(.walking, m, daysAgo: daysAgo)
