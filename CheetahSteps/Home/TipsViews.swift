@@ -263,9 +263,8 @@ struct AllTipsView: View {
                                 .font(.system(size: 17, weight: .heavy))
                                 .foregroundStyle(Theme.ink)
                                 .frame(width: 42, height: 42)
-                                .background(Circle().fill(Theme.card))
                         }
-                        .buttonStyle(SquishStyle())
+                        .buttonStyle(SoftButtonStyle(shape: Circle()))
                         Spacer()
                         Text("Healthy tips")
                             .font(.rounded(22, .heavy))

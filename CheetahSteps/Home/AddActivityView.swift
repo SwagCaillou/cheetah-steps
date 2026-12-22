@@ -344,7 +344,8 @@ struct AddActivityView: View {
             let length = Measurement(value: value, unit: unit == .miles ? UnitLength.miles : UnitLength.kilometers)
             return length.formatted(.measurement(width: .abbreviated, usage: .asProvided))
         case .minutes:
-            return Measurement(value: value / 60, unit: UnitDuration.hours).formatted(.measurement(width: .narrow))
+            return Measurement(value: value / 60, unit: UnitDuration.hours)
+                .formatted(.measurement(width: .narrow, usage: .asProvided))
         }
     }
 
