@@ -265,6 +265,7 @@ struct PipFillView: View {
             }
         } else if running {
             PipRunnerView(palette: palette, speed: 2.8)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)
         } else {
             PipSittingView(palette: palette)
         }

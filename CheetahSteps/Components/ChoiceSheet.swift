@@ -68,12 +68,11 @@ struct CloseButton: View {
     var action: () -> Void
     var body: some View {
         Button(action: action) {
-            Image(systemName: "xmark")
-                .font(.system(size: 13, weight: .heavy))
-                .foregroundStyle(Theme.ink.opacity(0.7))
-                .frame(width: 32, height: 32)
-                .background(Circle().fill(Theme.card))
+            IconView(.close, size: 20)
+                .foregroundStyle(Theme.ink.opacity(0.75))
+                .frame(width: 36, height: 36)
         }
-        .buttonStyle(SquishStyle())
+        .buttonStyle(SoftButtonStyle(shape: Circle()))
+        .accessibilityLabel(Text("Close"))
     }
 }
