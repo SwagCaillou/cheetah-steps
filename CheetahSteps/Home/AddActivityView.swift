@@ -261,7 +261,9 @@ struct AddActivityView: View {
                     .multilineTextAlignment(.trailing)
                     .keyboardType(kind.measure == .distance ? .decimalPad : .numberPad)
                     .focused($typeFocused)
-                    .frame(width: 130)
+                    // Hug the typed number so "45 min" stays centered, and grow as more digits are typed.
+                    .fixedSize(horizontal: true, vertical: false)
+                    .frame(minWidth: 44, alignment: .trailing)
                 Text(unitLabel)
                     .font(.rounded(20, .bold))
                     .foregroundStyle(.secondary)
