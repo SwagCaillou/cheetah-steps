@@ -20,6 +20,10 @@ struct AddActivityView: View {
     @State private var isDragging = false
     @State private var appeared = false
     @State private var showPaywall = false
+    /// Typing the amount by hand (Premium).
+    @State private var typing = false
+    @State private var typedText = ""
+    @FocusState private var typeFocused: Bool
     @AppStorage(Keys.isPremium) private var isPremium = false
 
     /// Free members can only log walking.
@@ -80,6 +84,36 @@ struct AddActivityView: View {
     }
 
     var body: some View {
+        ZStack {
+            content
+                .ignoresSafeArea(.keyboard)
+            if typing {
+                Color.black.opacity(0.28)
+                    .ignoresSafeArea()
+                    .onTapGesture { closeTyping() }
+                    .transition(.opacity)
+                VStack {
+                    Spacer()
+                    typeCard
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 12)
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(response: 0.4, dampingFraction: 0.85), value: typing)
+        .background(Theme.background.ignoresSafeArea())
+        .onAppear {
+            amount = startAmount ?? defaultAmount
+            withAnimation(.spring(response: 0.55, dampingFraction: 0.62)) { appeared = true }
+        }
+        .paywallCover(isPresented: $showPaywall)
+        .onChange(of: kind) { _, _ in
+            withAnimation(.spring) { amount = defaultAmount }
+        }
+    }
+
+    private var content: some View {
         VStack(spacing: 0) {
             HStack {
                 if allowKindSwitch { kindSwitcher }
@@ -107,9 +141,13 @@ struct AddActivityView: View {
                 Text(amountLabel)
                     .font(.rounded(46, .heavy))
                     .contentTransition(.numericText(value: amount))
+                    .onTapGesture { startTyping() }
                 Text(unitLabel)
                     .font(.rounded(22, .bold))
                     .foregroundStyle(.secondary)
+                typeButton
+                    .alignmentGuide(.firstTextBaseline) { d in d[VerticalAlignment.center] + 12 }
+                    .padding(.leading, 4)
             }
             .foregroundStyle(Theme.ink)
             .padding(.top, 8)
@@ -144,22 +182,115 @@ struct AddActivityView: View {
                 onAdd(ActivityEntry(kind: kind, amount: amount, unit: unit, date: date))
                 dismiss()
             } label: {
-                Label("ADD \(kind.verb)", systemImage: "plus")
-                    .labelStyle(.titleAndIcon)
+                HStack(spacing: 8) {
+                    IconView(.plus, size: 18)
+                    Text("ADD \(kind.verb)")
+                }
             }
             .buttonStyle(PillButtonStyle(color: kind.color, textColor: Theme.ink))
             .opacity(overLimit ? 0.4 : 1)
             .padding(.bottom, 30)
         }
-        .background(Theme.background.ignoresSafeArea())
-        .onAppear {
-            amount = startAmount ?? defaultAmount
-            withAnimation(.spring(response: 0.55, dampingFraction: 0.62)) { appeared = true }
+    }
+
+    // MARK: Typing the amount (Premium)
+
+    private var typeButton: some View {
+        Button { startTyping() } label: {
+            Image(systemName: "pencil")
+                .font(.system(size: 15, weight: .bold))
+                .foregroundStyle(Theme.ink.opacity(0.7))
+                .frame(width: 34, height: 34)
+                .overlay(alignment: .topTrailing) {
+                    if !isPremium { LockBadge(size: 17).offset(x: 6, y: -6) }
+                }
         }
-        .paywallCover(isPresented: $showPaywall)
-        .onChange(of: kind) { _, _ in
-            withAnimation(.spring) { amount = defaultAmount }
+        .buttonStyle(SoftButtonStyle(shape: Circle()))
+        .accessibilityLabel(Text("Type the amount"))
+    }
+
+    private var typePrompt: String {
+        switch kind.measure {
+        case .steps: return String(localized: "How many steps?")
+        case .distance: return unit == .miles ? String(localized: "How many miles?") : String(localized: "How many kilometers?")
+        case .minutes: return String(localized: "How many minutes?")
         }
+    }
+
+    private var maxLabel: String {
+        let value = kind.measure == .distance ? maxAmount.formatted() : Int(maxAmount).formatted()
+        return "\(value) \(unitLabel)"
+    }
+
+    private func startTyping() {
+        Haptics.soft()
+        guard isPremium else { showPaywall = true; return }
+        typedText = ""
+        typing = true
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { typeFocused = true }
+    }
+
+    private func closeTyping() {
+        typeFocused = false
+        typing = false
+    }
+
+    /// Reads what was typed (either decimal mark works), keeps it in range, and uses it.
+    private func applyTyped() {
+        let text = typedText.trimmingCharacters(in: .whitespaces)
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        let value = formatter.number(from: text)?.doubleValue
+            ?? Double(text.replacingOccurrences(of: ",", with: "."))
+        guard let value, value > 0 else { Haptics.soft(); closeTyping(); return }
+        let snapped = (value / stepSize).rounded() * stepSize
+        Haptics.tap()
+        withAnimation(.snappy) { amount = min(max(snapped, stepSize), maxAmount) }
+        closeTyping()
+    }
+
+    private var typeCard: some View {
+        VStack(spacing: 12) {
+            Text(typePrompt)
+                .font(.rounded(19, .heavy))
+                .foregroundStyle(Theme.ink)
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                TextField(amountLabel, text: $typedText)
+                    .font(.rounded(44, .heavy))
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .keyboardType(kind.measure == .distance ? .decimalPad : .numberPad)
+                    .focused($typeFocused)
+                    .frame(width: 150)
+                Text(unitLabel)
+                    .font(.rounded(20, .bold))
+                    .foregroundStyle(.secondary)
+            }
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
+            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Theme.background))
+            Text("Up to \(maxLabel)")
+                .font(.rounded(12, .bold))
+                .foregroundStyle(.secondary)
+            HStack(spacing: 12) {
+                Button { closeTyping() } label: {
+                    Text("Cancel")
+                        .font(.rounded(16, .heavy))
+                        .foregroundStyle(Theme.ink.opacity(0.7))
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 50)
+                }
+                .buttonStyle(SoftButtonStyle(shape: Capsule()))
+                Button { applyTyped() } label: {
+                    Text("Done").frame(maxWidth: .infinity)
+                }
+                .buttonStyle(PillButtonStyle(color: kind.color, textColor: Theme.ink))
+            }
+            .padding(.top, 4)
+        }
+        .padding(18)
+        .background(RoundedRectangle(cornerRadius: 30, style: .continuous).fill(Color.white))
+        .shadow(color: Theme.shadow.opacity(0.18), radius: 20, y: 8)
     }
 
     // MARK: Pieces
@@ -176,9 +307,7 @@ struct AddActivityView: View {
                         HStack(spacing: 6) {
                             Image(systemName: k.symbol)
                             if kind == k { Text(k.title) }
-                            if isLocked(k) {
-                                Image(systemName: "lock.fill").font(.system(size: 10, weight: .heavy))
-                            }
+                            if isLocked(k) { LockBadge(size: 16) }
                         }
                         .font(.rounded(14, .bold))
                         .foregroundStyle(kind == k ? Theme.ink : Theme.ink.opacity(0.55))
@@ -192,52 +321,104 @@ struct AddActivityView: View {
                 }
             }
             .padding(4)
-            .background(Capsule().fill(Theme.card))
+            .background(Capsule().fill(Color.white).shadow(color: Theme.shadow.opacity(0.08), radius: 6, y: 3))
+            .padding(.vertical, 6)
+        }
+    }
+
+    /// Ruler marks beside the bar: every 15 minutes (labels every hour), every mile or km
+    /// (labels every 5), or every 1,000 steps (labels every 5,000).
+    private var ticks: (minor: Double, major: Double) {
+        switch kind.measure {
+        case .steps: return (1000, 5000)
+        case .distance: return (1, 5)
+        case .minutes: return (15, 60)
+        }
+    }
+
+    private func tickLabel(_ value: Double) -> String {
+        switch kind.measure {
+        case .steps:
+            return Int(value).formatted(.number.notation(.compactName))
+        case .distance:
+            let length = Measurement(value: value, unit: unit == .miles ? UnitLength.miles : UnitLength.kilometers)
+            return length.formatted(.measurement(width: .abbreviated, usage: .asProvided))
+        case .minutes:
+            return Measurement(value: value / 60, unit: UnitDuration.hours).formatted(.measurement(width: .narrow))
         }
     }
 
     private var meter: some View {
         let shape = RoundedRectangle(cornerRadius: 54, style: .continuous)
-        return ZStack {
-            shape.fill(Theme.card)
-            // A plain bar: flat top edge with a handle, raised and lowered by dragging.
-            GeometryReader { geo in
-                let level = CGFloat(min(max(amount / maxAmount, 0), 1))
-                let h = geo.size.height * level
+        return GeometryReader { geo in
+            let height = geo.size.height
+            let level = CGFloat(min(max(amount / maxAmount, 0), 1))
+            let fill = height * level
+            ZStack {
+                // A plain bar: flat top edge, raised and lowered by dragging (never wavy).
                 VStack(spacing: 0) {
                     Spacer(minLength: 0)
                     ZStack(alignment: .top) {
-                        Rectangle().fill(kind.color)
-                        Capsule()
-                            .fill(.white.opacity(0.9))
-                            .frame(width: 70, height: 6)
-                            .padding(.top, 8)
-                            .opacity(h > 24 ? 1 : 0)
+                        LinearGradient(colors: [kind.color.blended(with: .white, 0.2), kind.color],
+                                       startPoint: .top, endPoint: .bottom)
+                        Rectangle().fill(Color.white.opacity(0.6)).frame(height: 3)
                     }
-                    .frame(height: h)
+                    .frame(height: fill)
                 }
-                .animation(.easeOut(duration: 0.12), value: amount)
+
+                Canvas { ctx, size in
+                    var value = ticks.minor
+                    while value < maxAmount - ticks.minor * 0.25 {
+                        let y = size.height * (1 - value / maxAmount)
+                        let major = value.truncatingRemainder(dividingBy: ticks.major) < 0.001
+                        let length: CGFloat = major ? 16 : 9
+                        var line = Path()
+                        line.move(to: CGPoint(x: size.width - 14 - length, y: y))
+                        line.addLine(to: CGPoint(x: size.width - 14, y: y))
+                        ctx.stroke(line, with: .color(Theme.ink.opacity(major ? 0.28 : 0.16)),
+                                   style: StrokeStyle(lineWidth: 2, lineCap: .round))
+                        if major {
+                            ctx.draw(Text(tickLabel(value)).font(.rounded(11, .heavy))
+                                        .foregroundColor(Theme.ink.opacity(0.45)),
+                                     at: CGPoint(x: size.width - 36, y: y), anchor: .trailing)
+                        }
+                        value += ticks.minor
+                    }
+                }
+                .allowsHitTesting(false)
+
+                // The activity's symbol: tinted above the fill line, white inside the fill.
+                symbol(color: kind.color.blended(with: Theme.ink, 0.3).opacity(0.5))
+                symbol(color: .white)
+                    .mask(alignment: .bottom) { Rectangle().frame(height: fill) }
             }
+            .background(shape.fill(Color.white.shadow(.inner(color: Theme.shadow.opacity(0.14), radius: 8, y: 4))))
             .clipShape(shape)
-
-            Image(systemName: kind.symbol)
-                .font(.system(size: 96, weight: .bold))
-                .foregroundStyle(.white.opacity(0.9))
-                .shadow(color: .black.opacity(0.08), radius: 6, y: 3)
-                .symbolEffect(.bounce, value: kind)
-
-            Image(systemName: "chevron.up.chevron.down")
-                .font(.system(size: 18, weight: .heavy))
-                .foregroundStyle(kind.color)
-                .frame(width: 44, height: 44)
-                .background(Circle().fill(.white))
-                .offset(y: 110)
-                .scaleEffect(isDragging ? 1.15 : 1)
-                .opacity(isDragging ? 1 : 0.85)
+            .overlay(shape.strokeBorder(Theme.ink.opacity(0.05), lineWidth: 1.5))
+            .overlay(alignment: .top) {
+                // The handle rides on the fill line.
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.system(size: 16, weight: .heavy))
+                    .foregroundStyle(kind.color.blended(with: Theme.ink, 0.35))
+                    .frame(width: 42, height: 42)
+                    .background(Circle().fill(Color.white).shadow(color: Theme.shadow.opacity(0.2), radius: 5, y: 2))
+                    .scaleEffect(isDragging ? 1.15 : 1)
+                    .offset(y: min(max(height - fill, 26), height - 26) - 21)
+            }
+            .animation(.easeOut(duration: 0.12), value: amount)
         }
-        .overlay(shape.stroke(Theme.ink.opacity(0.06), lineWidth: 2))
+        .background(shape.fill(Theme.lip).offset(y: 4))
+        .shadow(color: Theme.shadow.opacity(0.12), radius: 16, y: 8)
         .scaleEffect(isDragging ? 1.03 : 1)
         .animation(.spring(response: 0.3, dampingFraction: 0.6), value: isDragging)
+    }
+
+    private func symbol(color: Color) -> some View {
+        Image(systemName: kind.symbol)
+            .font(.system(size: 88, weight: .bold))
+            .foregroundStyle(color)
+            .symbolEffect(.bounce, value: kind)
+            .allowsHitTesting(false)
     }
 
     private var presetRow: some View {
@@ -250,16 +431,18 @@ struct AddActivityView: View {
                         amount = value
                     } label: {
                         Text(presetLabel(value))
-                            .font(.rounded(15, .bold))
+                            .font(.rounded(15, .heavy))
                             .foregroundStyle(Theme.ink)
                             .padding(.horizontal, 16)
                             .padding(.vertical, 10)
-                            .background(Capsule().fill(selected ? kind.color : Theme.card))
                     }
-                    .buttonStyle(SquishStyle())
+                    .buttonStyle(SoftButtonStyle(shape: Capsule(),
+                                                 fill: selected ? kind.color : .white,
+                                                 lip: selected ? kind.color.blended(with: Theme.ink, 0.25) : Theme.lip))
                 }
             }
             .padding(.horizontal, 24)
+            .padding(.vertical, 8)
         }
     }
 

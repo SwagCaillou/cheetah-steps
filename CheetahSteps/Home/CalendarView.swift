@@ -25,22 +25,24 @@ struct StreakSun: View {
             Circle()
                 .fill(LinearGradient(colors: [Color(hex: 0xFFC25A), Theme.sprint],
                                      startPoint: .topLeading, endPoint: .bottomTrailing))
-                .frame(width: 124, height: 124)
+                .overlay(Circle().fill(LinearGradient(colors: [.white.opacity(0.35), .white.opacity(0)],
+                                                      startPoint: .top, endPoint: .center)))
+                .overlay(Circle().strokeBorder(Color.white, lineWidth: 4))
+                .frame(width: 128, height: 128)
                 .shadow(color: Theme.sprint.opacity(0.35), radius: 14, y: 6)
 
-            VStack(spacing: 0) {
-                Image(systemName: "flame.fill")
-                    .font(.system(size: 20, weight: .bold))
+            // Dark text on the orange sun: easy to read (white on orange is too faint).
+            VStack(spacing: -4) {
                 Text("\(streak)")
-                    .font(.rounded(46, .black))
+                    .font(.rounded(50, .black))
                     .contentTransition(.numericText(value: Double(streak)))
-                Text("DAY STREAK")
-                    .font(.rounded(10, .heavy))
-                    .kerning(1)
+                Text("day streak")
+                    .font(.rounded(13, .heavy))
             }
-            .foregroundStyle(.white)
+            .foregroundStyle(Theme.ink)
         }
         .frame(width: 210, height: 210)
+        .accessibilityElement(children: .combine)
         .onAppear { if !reduceMotion { spin = true } }
     }
 }
@@ -162,6 +164,14 @@ struct CalendarView: View {
     private func canChange(_ day: Date) -> Bool {
         isPremium || calendar.isDateInToday(day)
     }
+    /// The line under the sun: how many steps today keep the streak going.
+    private var streakLine: String {
+        let left = max(goal - total(on: .now), 0)
+        if left == 0 { return String(localized: "Streak safe for today!") }
+        if streak > 0 { return String(localized: "\(left.formatted()) more steps today keeps it going!") }
+        return String(localized: "\(left.formatted()) more steps today starts a streak!")
+    }
+
     private var selectedPercent: Int { Int((Double(selectedTotal) / Double(max(goal, 1)) * 100).rounded()) }
 
     // MARK: Body
@@ -173,11 +183,14 @@ struct CalendarView: View {
                 VStack(spacing: 0) {
                     StreakSun(streak: streak)
                         .padding(.top, 2)
-                    monthHeader.padding(.top, 8)
-                    weekdayRow.padding(.top, 12)
-                    monthGrid
-                    legend.padding(.top, 8)
-                    dayCard.padding(.top, 18)
+                    Text(streakLine)
+                        .font(.rounded(14, .heavy))
+                        .foregroundStyle(Theme.ink.opacity(0.6))
+                        .multilineTextAlignment(.center)
+                        .padding(.horizontal, 24)
+                        .padding(.top, -6)
+                    monthCard.padding(.top, 16)
+                    dayCard.padding(.top, 16)
                     chartCard.padding(.top, 16)
                 }
                 .padding(.bottom, 40)
@@ -241,10 +254,9 @@ struct CalendarView: View {
                 Image(systemName: "chevron.right")
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(Theme.ink)
-                    .frame(width: 38, height: 38)
-                    .background(Circle().fill(Theme.card))
+                    .frame(width: 40, height: 40)
             }
-            .buttonStyle(SquishStyle())
+            .buttonStyle(SoftButtonStyle(shape: Circle()))
         }
         .padding(.horizontal, 20)
         .padding(.top, 8)
@@ -258,28 +270,46 @@ struct CalendarView: View {
         return next <= Date.now
     }
 
+    /// The month on its own soft card: header, weekday letters, days, and the key.
+    private var monthCard: some View {
+        VStack(spacing: 0) {
+            monthHeader
+            weekdayRow.padding(.top, 12)
+            monthGrid.padding(.top, 2)
+            legend.padding(.top, 8)
+        }
+        .padding(.vertical, 14)
+        .softCard()
+        .padding(.horizontal, 16)
+    }
+
     private var monthHeader: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 8) {
             Button { changeMonth(by: -1) } label: {
                 Image(systemName: "chevron.left")
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(Theme.ink.opacity(0.45))
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Theme.ink.opacity(0.6))
                     .frame(width: 36, height: 36)
             }
+            .buttonStyle(SoftButtonStyle(shape: Circle(), fill: Theme.background))
+            Spacer(minLength: 0)
             Text(selectedDay.formatted(.dateTime.month(.wide).day().year()))
-                .font(.rounded(21, .heavy))
+                .font(.rounded(20, .heavy))
                 .foregroundStyle(Theme.ink)
                 .contentTransition(.numericText())
-                .frame(minWidth: 200)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 0)
             Button { changeMonth(by: 1) } label: {
                 Image(systemName: "chevron.right")
-                    .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(Theme.ink.opacity(canGoForward ? 0.45 : 0.12))
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Theme.ink.opacity(canGoForward ? 0.6 : 0.15))
                     .frame(width: 36, height: 36)
             }
+            .buttonStyle(SoftButtonStyle(shape: Circle(), fill: Theme.background))
             .disabled(!canGoForward)
         }
-        .buttonStyle(SquishStyle())
+        .padding(.horizontal, 16)
     }
 
     private func changeMonth(by delta: Int) {
@@ -310,7 +340,7 @@ struct CalendarView: View {
                     .frame(maxWidth: .infinity)
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 10)
     }
 
     private var monthCells: [Date?] {
@@ -329,52 +359,69 @@ struct CalendarView: View {
                 dayCell(date)
             }
         }
-        .padding(.horizontal, 16)
+        .padding(.horizontal, 10)
         .padding(.top, 6)
     }
 
     @ViewBuilder
     private func dayCell(_ date: Date?) -> some View {
         if let date {
-            let value = Double(total(on: date)) / Double(max(goal, 1))
-            let met = value >= 1
             let future = date > Date.now
+            let dayParts = future ? [] : parts(on: date)
+            let value = Double(dayParts.reduce(0) { $0 + $1.steps }) / Double(max(goal, 1))
+            let met = value >= 1
+            let isToday = calendar.isDateInToday(date)
             let selected = calendar.isDate(date, inSameDayAs: selectedDay)
             Button {
                 Haptics.soft()
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) { selectedDay = date }
             } label: {
-                ZStack {
-                    if met {
-                        Circle().fill(Theme.sprint)
-                    } else if !future {
-                        Circle().stroke(Theme.silhouette, lineWidth: 3)
-                        if value > 0 {
-                            Circle()
-                                .trim(from: 0, to: min(value, 1))
-                                .stroke(Theme.gold, style: StrokeStyle(lineWidth: 3, lineCap: .round))
-                                .rotationEffect(.degrees(-90))
+                VStack(spacing: 3) {
+                    ZStack {
+                        if met {
+                            Circle().fill(Theme.sprint)
+                                .overlay(Circle().fill(LinearGradient(colors: [.white.opacity(0.3), .white.opacity(0)],
+                                                                      startPoint: .top, endPoint: .center)))
+                        } else if isToday {
+                            // Today's ring shows the colors of the activities done so far.
+                            ActivityRing(segments: segments(on: date), lineWidth: 3)
+                        } else if !future {
+                            Circle().stroke(Theme.track, lineWidth: 3)
+                            if value > 0 {
+                                Circle()
+                                    .trim(from: 0, to: min(value, 1))
+                                    .stroke(Theme.gold, style: StrokeStyle(lineWidth: 3, lineCap: .round))
+                                    .rotationEffect(.degrees(-90))
+                            }
+                        }
+                        Text("\(calendar.component(.day, from: date))")
+                            .font(.rounded(15, .heavy))
+                            .foregroundStyle(Theme.ink.opacity(future ? 0.22 : 1))
+                        if selected {
+                            Circle().stroke(Theme.ink, lineWidth: 2.5).padding(-5)
                         }
                     }
-                    Text("\(calendar.component(.day, from: date))")
-                        .font(.rounded(15, .heavy))
-                        .foregroundStyle(met ? Color.white : Theme.ink.opacity(future ? 0.22 : 1))
-                    if selected {
-                        Circle().stroke(Theme.ink, lineWidth: 2.5).padding(-5)
+                    .frame(width: 36, height: 36)
+
+                    // A little dot for each activity done that day.
+                    HStack(spacing: 2) {
+                        ForEach(dayParts.map { $0.kind }, id: \.self) { kind in
+                            Circle().fill(kind.color).frame(width: 5, height: 5)
+                        }
                     }
+                    .frame(height: 5)
                 }
-                .frame(width: 36, height: 36)
-                .frame(maxWidth: .infinity, minHeight: 46)
+                .frame(maxWidth: .infinity, minHeight: 52)
             }
             .buttonStyle(SquishStyle())
             .disabled(future)
         } else {
-            Color.clear.frame(height: 46)
+            Color.clear.frame(height: 52)
         }
     }
 
     private var legend: some View {
-        HStack(spacing: 18) {
+        HStack(spacing: 14) {
             HStack(spacing: 6) {
                 Circle().fill(Theme.sprint).frame(width: 10, height: 10)
                 Text("Goal reached")
@@ -383,9 +430,16 @@ struct CalendarView: View {
                 Circle().stroke(Theme.gold, lineWidth: 2.5).frame(width: 10, height: 10)
                 Text("Progress")
             }
+            HStack(spacing: 6) {
+                HStack(spacing: 2) {
+                    Circle().fill(ActivityKind.running.color).frame(width: 5, height: 5)
+                    Circle().fill(ActivityKind.cycling.color).frame(width: 5, height: 5)
+                }
+                Text("Activities")
+            }
         }
         .font(.rounded(12, .bold))
-        .foregroundStyle(Theme.ink.opacity(0.45))
+        .foregroundStyle(Theme.ink.opacity(0.55))
     }
 
     // MARK: The tapped day
@@ -410,14 +464,14 @@ struct CalendarView: View {
                         .foregroundStyle(Theme.ink.opacity(0.5))
                     HStack(spacing: 8) {
                         if calendar.isDateInToday(selectedDay) {
-                            chip(String(localized: "Add activity"), symbol: "plus") { showAdd = true }
+                            chip(String(localized: "Add activity"), icon: .plus) { showAdd = true }
                         } else if canChange(selectedDay) {
-                            chip(String(localized: "Add missed"), symbol: "plus") { showAdd = true }
+                            chip(String(localized: "Add missed"), icon: .plus) { showAdd = true }
                         } else {
-                            chip(String(localized: "Add missed"), symbol: "lock.fill") { Haptics.soft(); showPaywall = true }
+                            chip(String(localized: "Add missed"), icon: .lock) { Haptics.soft(); showPaywall = true }
                         }
                         if selectedTotal >= goal {
-                            chip(String(localized: "Share"), symbol: "square.and.arrow.up") { showShare = true }
+                            chip(String(localized: "Share"), icon: .share) { showShare = true }
                         }
                     }
                     .padding(.top, 8)
@@ -466,24 +520,27 @@ struct CalendarView: View {
             }
         }
         .padding(18)
-        .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Theme.card))
+        .softCard()
         .padding(.horizontal, 16)
         .animation(.spring(response: 0.4, dampingFraction: 0.85), value: selectedTotal)
     }
 
-    private func chip(_ title: String, symbol: String, action: @escaping () -> Void) -> some View {
+    private func chip(_ title: String, icon: AppIcon, action: @escaping () -> Void) -> some View {
         Button {
             Haptics.tap()
             action()
         } label: {
-            Label(title, systemImage: symbol)
-                .font(.rounded(12, .heavy))
-                .foregroundStyle(Color(hex: 0xC9661B))
-                .padding(.horizontal, 11)
-                .padding(.vertical, 8)
-                .background(Capsule().fill(Color(hex: 0xFFE7C6)))
+            HStack(spacing: 5) {
+                IconView(icon, size: icon == .lock ? 16 : 14)
+                Text(title)
+            }
+            .font(.rounded(13, .heavy))
+            .foregroundStyle(Theme.brandText)
+            .padding(.horizontal, 12)
+            .frame(height: 34)
         }
-        .buttonStyle(SquishStyle())
+        .buttonStyle(SoftButtonStyle(shape: Capsule(), fill: Theme.brandTint,
+                                     lip: Theme.brandTint.blended(with: Theme.brandText, 0.25)))
     }
 
     private func logRow(kind: ActivityKind, title: String, detail: String, trailing: String) -> some View {
@@ -585,6 +642,15 @@ struct CalendarView: View {
                         p.addLine(to: CGPoint(x: geo.size.width, y: y))
                     }
                     .stroke(Theme.sprint.opacity(0.6), style: StrokeStyle(lineWidth: 2, dash: [5, 5]))
+                    Text("Goal \(goal.formatted())")
+                        .font(.rounded(10, .heavy))
+                        .foregroundStyle(Theme.brandText)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 2)
+                        .background(Capsule().fill(Color.white.opacity(0.9)))
+                        .frame(maxWidth: .infinity, alignment: .trailing)
+                        .position(x: geo.size.width / 2, y: max(h - h * CGFloat(Double(goal) / maxValue) - 11, 8))
+                        .zIndex(1)
 
                     HStack(alignment: .bottom, spacing: gap) {
                         ForEach(bars) { bar in
@@ -621,7 +687,7 @@ struct CalendarView: View {
             .padding(.top, 8)
         }
         .padding(18)
-        .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Theme.card))
+        .softCard()
         .padding(.horizontal, 16)
     }
 
@@ -650,6 +716,6 @@ struct CalendarView: View {
             }
         }
         .padding(3)
-        .background(Capsule().fill(Theme.silhouette.opacity(0.7)))
+        .background(Capsule().fill(Theme.track))
     }
 }

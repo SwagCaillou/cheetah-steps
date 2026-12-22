@@ -48,7 +48,70 @@ struct TipCard: View {
 
 // MARK: Home section
 
-/// "Healthy tips" section on the home screen: today's three tips plus "View all".
+/// One of today's tips as a wide card for the stacked deck: picture, category, title and the
+/// first lines of the tip. Free members see this preview; the full tip is Premium.
+struct DeckTipCard: View {
+    let tip: Tip
+    var isRead = false
+    var isLocked = false
+
+    var body: some View {
+        HStack(alignment: .top, spacing: 14) {
+            Image(tip.art)
+                .resizable()
+                .interpolation(.high)
+                .aspectRatio(270.0 / 236.0, contentMode: .fit)
+                .frame(width: 118)
+                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+                .overlay(alignment: .topLeading) {
+                    if isRead && !isLocked {
+                        IconView(.check, size: 12)
+                            .foregroundStyle(.white)
+                            .frame(width: 24, height: 24)
+                            .background(Circle().fill(tip.category.accent))
+                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                            .padding(6)
+                    }
+                }
+
+            VStack(alignment: .leading, spacing: 5) {
+                Text(tip.category.title.uppercased())
+                    .font(.rounded(10, .black))
+                    .kerning(0.6)
+                    .foregroundStyle(tip.category.accent.blended(with: Theme.ink, 0.35))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(tip.category.tint))
+                    .lineLimit(1)
+                Text(tip.shownTitle)
+                    .font(.rounded(16, .heavy))
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text(tip.shownBody)
+                    .font(.rounded(13, .medium))
+                    .foregroundStyle(Theme.ink.opacity(0.6))
+                    .lineLimit(isLocked ? 2 : 3)
+                Spacer(minLength: 0)
+                if isLocked {
+                    HStack(spacing: 5) {
+                        IconView(.crown, size: 16)
+                        Text("Premium")
+                    }
+                    .font(.rounded(12, .heavy))
+                    .foregroundStyle(Theme.brandText)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .padding(12)
+        .frame(height: 158)
+        .softCard(radius: 24)
+    }
+}
+
+/// "Healthy tips" section on the home screen: today's three tips as a stacked deck you swipe
+/// through, plus "View all". Opening a tip is Premium; everyone sees the previews.
 struct DailyTipsSection: View {
     var onPanel: Bool
     @AppStorage(Keys.readTips) private var readRaw = ""
@@ -56,6 +119,9 @@ struct DailyTipsSection: View {
     @State private var openTip: Tip?
     @State private var showAll = false
     @State private var showPaywall = false
+    /// Which of today's tips is on top of the deck.
+    @State private var front = 0
+    @State private var dragX: CGFloat = 0
 
     private var read: ReadTips { ReadTips(raw: readRaw) }
     private var tips: [Tip] { Tip.daily() }
@@ -76,33 +142,19 @@ struct DailyTipsSection: View {
                     if isPremium { showAll = true } else { Haptics.soft(); showPaywall = true }
                 } label: {
                     HStack(spacing: 4) {
-                        if !isPremium { Image(systemName: "lock.fill") }
+                        if !isPremium { IconView(.lock, size: 17) }
                         Text("View all")
                         Image(systemName: "chevron.right")
                     }
                     .font(.rounded(14, .heavy))
-                    .foregroundStyle(Theme.sprint)
+                    .foregroundStyle(Theme.brandText)
                 }
                 .buttonStyle(SquishStyle())
             }
             .padding(.horizontal, 4)
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 12) {
-                    ForEach(Array(tips.enumerated()), id: \.element.id) { _, tip in
-                        let locked = !isPremium
-                        Button {
-                            if locked { Haptics.soft(); showPaywall = true } else { openTip = tip }
-                        } label: {
-                            TipCard(tip: tip, width: 168, isRead: read.contains(tip), isLocked: locked)
-                        }
-                        .buttonStyle(SquishStyle())
-                    }
-                }
-                .padding(.horizontal, 4)
-                .padding(.vertical, 6)
-            }
-            .scrollClipDisabled()
+            deck
+            dots
         }
         .padding(onPanel ? 12 : 0)
         .background {
@@ -119,6 +171,74 @@ struct DailyTipsSection: View {
             AllTipsView { showAll = false }
         }
         .paywallCover(isPresented: $showPaywall)
+    }
+
+    private func open(_ tip: Tip) {
+        Haptics.soft()
+        if isPremium { openTip = tip } else { showPaywall = true }
+    }
+
+    /// The three cards stacked: the top one in full, the other two peeking out underneath.
+    private var deck: some View {
+        let list = tips
+        let count = max(list.count, 1)
+        return ZStack(alignment: .top) {
+            ForEach(Array(list.enumerated()), id: \.element.id) { index, tip in
+                let rank = (index - front + count) % count
+                DeckTipCard(tip: tip, isRead: read.contains(tip), isLocked: !isPremium)
+                    .brightness(rank == 0 ? 0 : -0.025 * Double(rank))
+                    .scaleEffect(1 - CGFloat(rank) * 0.05, anchor: .top)
+                    .offset(x: rank == 0 ? dragX : 0, y: CGFloat(rank) * 13)
+                    .rotationEffect(.degrees(rank == 0 ? Double(dragX / 28) : 0), anchor: .bottom)
+                    .zIndex(Double(count - rank))
+                    .allowsHitTesting(rank == 0)
+                    .onTapGesture { open(tip) }
+                    .accessibilityHidden(rank != 0)
+                    .accessibilityAddTraits(.isButton)
+            }
+        }
+        .padding(.bottom, 26)
+        .simultaneousGesture(swipe(count: count))
+    }
+
+    /// Swipe the top card left for the next tip, right for the previous one.
+    private func swipe(count: Int) -> some Gesture {
+        DragGesture(minimumDistance: 12)
+            .onChanged { value in
+                guard abs(value.translation.width) > abs(value.translation.height) else { return }
+                dragX = value.translation.width
+            }
+            .onEnded { value in
+                let dx = value.translation.width
+                if abs(dx) > abs(value.translation.height), abs(dx) > 70 {
+                    Haptics.soft()
+                    withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) {
+                        front = dx < 0 ? (front + 1) % count : (front + count - 1) % count
+                        dragX = 0
+                    }
+                } else {
+                    withAnimation(.spring(response: 0.35, dampingFraction: 0.7)) { dragX = 0 }
+                }
+            }
+    }
+
+    private var dots: some View {
+        HStack(spacing: 0) {
+            ForEach(0..<tips.count, id: \.self) { i in
+                Capsule()
+                    .fill(Theme.ink.opacity(i == front ? 0.65 : 0.18))
+                    .frame(width: i == front ? 18 : 7, height: 7)
+                    .frame(width: 26, height: 22)
+                    .contentShape(Rectangle())
+                    .onTapGesture {
+                        Haptics.soft()
+                        withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) { front = i }
+                    }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, -6)
+        .accessibilityHidden(true)
     }
 }
 
