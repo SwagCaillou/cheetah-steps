@@ -57,7 +57,7 @@ jobs:
           echo "App: $APP"
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for screen in paywall paywallTrial paywallFeatures loading homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock; do
+          for screen in paywall paywallTrial paywallFeatures loading homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock polishHome polishGoal polishAdd polishType polishCalendar polishHabitats polishTips; do
             xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
             xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen"
             sleep 8
@@ -65,7 +65,7 @@ jobs:
           done
           # A few screens in each language, to check the translations fit.
           for lang in es fr de pt-BR ja zh-Hans; do
-            for screen in paywall paywallFeatures homePremium settings; do
+            for screen in paywall paywallFeatures homePremium settings polishHome polishAdd polishCalendar; do
               xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
               xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen" -AppleLanguages "($lang)"
               sleep 8

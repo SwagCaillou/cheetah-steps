@@ -18,7 +18,7 @@ struct HomeView: View {
     @State private var carouselKind: ActivityKind? = .walking
     @State private var revealColors = false
     @State private var revealID = 0
-    @State private var showAdd = false
+    @State private var showAdd = Demo.shot == "polishAdd" || Demo.shot == "polishType"
     @State private var showSettings = Demo.shot.hasPrefix("settings")
     @State private var showPaywall = false
     @State private var runBurst = false
@@ -27,8 +27,8 @@ struct HomeView: View {
     @State private var showConfetti = false
     @State private var showShareCard = Demo.shot == "storeShare"
     @State private var cheerOnOpen = false
-    @State private var showCalendar = Demo.shot == "storeCalendar"
-    @State private var showFriends = Demo.shot == "friendsFree" || Demo.shot == "storeHabitats"
+    @State private var showCalendar = Demo.shot == "storeCalendar" || Demo.shot == "polishCalendar"
+    @State private var showFriends = Demo.shot == "friendsFree" || Demo.shot == "storeHabitats" || Demo.shot == "polishHabitats"
     /// Unlock screens waiting their turn (new friends and habitats), and the one showing now.
     @State private var revealQueue: [Reveal] = []
     @State private var currentReveal: Reveal?
@@ -226,17 +226,24 @@ struct HomeView: View {
                     .transition(.opacity)
             }
 
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 0) {
-                    topBar.simultaneousGesture(swipeNav())
-                    header.padding(.top, 6).simultaneousGesture(swipeNav())
-                    hero.simultaneousGesture(swipeNav())
-                    addControls.padding(.top, 10)
-                    weekStrip.padding(.top, 34).simultaneousGesture(swipeNav())
-                    todayLog.padding(.top, 18).simultaneousGesture(swipeNav())
-                    DailyTipsSection(onPanel: habitat != nil).padding(.top, 28)
+            ScrollViewReader { proxy in
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        topBar.simultaneousGesture(swipeNav())
+                        header.padding(.top, 10).simultaneousGesture(swipeNav())
+                        hero.simultaneousGesture(swipeNav())
+                        addControls.padding(.top, 4)
+                        weekStrip.padding(.top, 30).simultaneousGesture(swipeNav())
+                        todayLog.padding(.top, 18).simultaneousGesture(swipeNav())
+                        DailyTipsSection(onPanel: habitat != nil).padding(.top, 28).id("tips")
+                    }
+                    .padding(.bottom, 40)
                 }
-                .padding(.bottom, 40)
+                .onAppear {
+                    if Demo.shot == "polishTips" {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { proxy.scrollTo("tips", anchor: .bottom) }
+                    }
+                }
             }
 
             if showCalendar {

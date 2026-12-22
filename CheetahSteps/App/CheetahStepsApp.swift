@@ -65,14 +65,14 @@ enum Demo {
         let onboardingShots = ["paywall", "paywallTrial", "paywallFeatures", "loading"]
         d.set(!onboardingShots.contains(shot), forKey: Keys.hasOnboarded)
         let premiumShots = ["homePremium", "settingsPremium"]
-        d.set(premiumShots.contains(shot) || isStore ? "premium" : "free", forKey: Keys.premiumOverride)
+        d.set(premiumShots.contains(shot) || isStore || isPolish ? "premium" : "free", forKey: Keys.premiumOverride)
         d.set(8000, forKey: Keys.dailyGoal)
         d.set(true, forKey: Keys.terryUnlocked)
         d.set(true, forKey: Keys.terrySeen)
         d.set(Friend.pip.rawValue, forKey: Keys.selectedFriend)
         d.set(shot == "friendsFree" ? "pond,savanna" : "", forKey: Keys.unlockedHabitats)
         d.set("", forKey: Keys.selectedHabitat)
-        if isStore {
+        if isStore || isPolish {
             // App Store pictures: a Premium member a few weeks in, with habitats earned.
             d.set("pond,savanna,beach,jungle", forKey: Keys.unlockedHabitats)
             let habitat = ["storeTerry": "jungle", "storeHabitats": "beach"][shot] ?? "savanna"
@@ -89,6 +89,8 @@ enum Demo {
 
     /// Shots for the App Store page ("-shot storeHome" and so on), taken by the Store screenshots workflow.
     static var isStore: Bool { shot.hasPrefix("store") }
+    /// Design check shots ("-shot polishHome" and so on): the same Premium member as the store shots.
+    static var isPolish: Bool { shot.hasPrefix("polish") }
 
     /// In-memory data with one walk so Pip isn't empty (App Store shots get a few weeks of activity).
     @MainActor static let container: ModelContainer = {
@@ -97,7 +99,7 @@ enum Demo {
         let cal = Calendar.current
         let hourAgo = cal.date(byAdding: .hour, value: -1, to: .now) ?? .now
         var count = 0
-        guard isStore else {
+        guard isStore || isPolish else {
             container.mainContext.insert(ActivityEntry(kind: .walking, amount: 32, unit: .miles, date: hourAgo))
             return container
         }
@@ -112,7 +114,7 @@ enum Demo {
         add(.walking, 35, daysAgo: 0)
         add(.running, 1.2, daysAgo: 0)
         add(.cycling, 10, daysAgo: 0)
-        if shot == "storeShare" || shot == "storeTerry" { add(.dancing, 20, daysAgo: 0) }
+        if shot == "storeShare" || shot == "storeTerry" || shot == "polishGoal" { add(.dancing, 20, daysAgo: 0) }
         // The weeks before: goal reached most days, with a couple of short days.
         let mins: [Double] = [62, 88, 75, 95, 84, 82, 90, 70, 86, 78, 92, 66, 84, 79, 88, 35, 80, 91, 73, 85, 87, 94, 60, 83, 90]
         for (i, m) in mins.enumerated() {

@@ -21,8 +21,8 @@ struct AddActivityView: View {
     @State private var appeared = false
     @State private var showPaywall = false
     /// Typing the amount by hand (Premium).
-    @State private var typing = false
-    @State private var typedText = ""
+    @State private var typing = Demo.shot == "polishType"
+    @State private var typedText = Demo.shot == "polishType" ? "45" : ""
     @FocusState private var typeFocused: Bool
     @AppStorage(Keys.isPremium) private var isPremium = false
 

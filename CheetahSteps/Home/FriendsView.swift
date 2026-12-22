@@ -17,7 +17,7 @@ struct FriendsView: View {
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
     @AppStorage(Keys.isPremium) private var isPremium = false
 
-    @State private var tab: Tab = Demo.shot == "storeHabitats" ? .habitats : .friends
+    @State private var tab: Tab = Demo.shot == "storeHabitats" || Demo.shot == "polishHabitats" ? .habitats : .friends
     @State private var showPaywall = false
     @State private var showShare = false
     @State private var showInvitePrompt = false
