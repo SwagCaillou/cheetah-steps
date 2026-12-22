@@ -258,10 +258,10 @@ struct AddActivityView: View {
                 TextField(amountLabel, text: $typedText)
                     .font(.rounded(44, .heavy))
                     .foregroundStyle(Theme.ink)
-                    .multilineTextAlignment(.center)
+                    .multilineTextAlignment(.trailing)
                     .keyboardType(kind.measure == .distance ? .decimalPad : .numberPad)
                     .focused($typeFocused)
-                    .frame(width: 150)
+                    .frame(width: 130)
                 Text(unitLabel)
                     .font(.rounded(20, .bold))
                     .foregroundStyle(.secondary)
@@ -389,8 +389,9 @@ struct AddActivityView: View {
                 .allowsHitTesting(false)
 
                 // The activity's symbol: tinted above the fill line, white inside the fill.
-                symbol(color: kind.color.blended(with: Theme.ink, 0.3).opacity(0.5))
+                symbol(color: kind.color.blended(with: Theme.ink, 0.3).opacity(0.55))
                 symbol(color: .white)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .mask(alignment: .bottom) { Rectangle().frame(height: fill) }
             }
             .background(shape.fill(Color.white.shadow(.inner(color: Theme.shadow.opacity(0.14), radius: 8, y: 4))))

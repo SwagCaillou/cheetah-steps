@@ -187,8 +187,8 @@ struct DailyTipsSection: View {
                 let rank = (index - front + count) % count
                 DeckTipCard(tip: tip, isRead: read.contains(tip), isLocked: !isPremium)
                     .brightness(rank == 0 ? 0 : -0.025 * Double(rank))
-                    .scaleEffect(1 - CGFloat(rank) * 0.05, anchor: .top)
-                    .offset(x: rank == 0 ? dragX : 0, y: CGFloat(rank) * 13)
+                    .scaleEffect(1 - CGFloat(rank) * 0.05, anchor: .bottom)
+                    .offset(x: rank == 0 ? dragX : 0, y: CGFloat(rank) * 11)
                     .rotationEffect(.degrees(rank == 0 ? Double(dragX / 28) : 0), anchor: .bottom)
                     .zIndex(Double(count - rank))
                     .allowsHitTesting(rank == 0)
@@ -197,7 +197,7 @@ struct DailyTipsSection: View {
                     .accessibilityAddTraits(.isButton)
             }
         }
-        .padding(.bottom, 26)
+        .padding(.bottom, 22)
         .simultaneousGesture(swipe(count: count))
     }
 

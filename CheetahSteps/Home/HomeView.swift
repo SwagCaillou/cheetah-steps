@@ -489,7 +489,7 @@ struct HomeView: View {
     }
 
     private var topBar: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 0) {
             Button { openCalendar() } label: {
                 HStack(spacing: 6) {
                     IconView(.flame, size: 22)
@@ -508,25 +508,26 @@ struct HomeView: View {
             .accessibilityLabel(Text("Calendar"))
             .accessibilityValue(Text("\(streak) day streak"))
 
-            Spacer(minLength: 0)
+            Spacer(minLength: 8)
 
             if !isPremium {
                 Button {
                     Haptics.soft()
                     showPaywall = true
                 } label: {
-                    HStack(spacing: 6) {
-                        IconView(.crown, size: 20)
+                    HStack(spacing: 5) {
+                        IconView(.crown, size: 18)
                         Text("Go Premium")
                             .lineLimit(1)
+                            .minimumScaleFactor(0.75)
                     }
                     .font(.rounded(14, .heavy))
                     .foregroundStyle(Theme.brandText)
-                    .padding(.horizontal, 13)
+                    .padding(.horizontal, 12)
                     .frame(height: 44)
                 }
                 .buttonStyle(SoftButtonStyle(shape: Capsule()))
-                Spacer(minLength: 0)
+                Spacer(minLength: 8)
             }
 
             HStack(spacing: 10) {
