@@ -40,6 +40,8 @@ struct OnboardingFlow: View {
         if let following = OnboardingStep(rawValue: step.rawValue + 1) {
             step = following
         } else {
+            // The activity logged on the way here was practice: only later ones unlock the Pond.
+            UserDefaults.standard.set(Date.now.timeIntervalSince1970, forKey: Keys.onboardedAt)
             hasOnboarded = true
         }
     }

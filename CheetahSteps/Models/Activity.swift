@@ -33,6 +33,12 @@ final class ActivityEntry {
         guard let addedAt else { return false }
         return !Calendar.current.isDate(addedAt, inSameDayAs: date)
     }
+
+    /// Added after onboarding was finished. The practice activity from onboarding isn't.
+    /// With no finish time saved (people who onboarded on an older version), every activity counts.
+    func isAdded(afterOnboardingAt onboardedAt: Double) -> Bool {
+        (addedAt ?? date).timeIntervalSince1970 > onboardedAt
+    }
     var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
 
     /// Walks logged before walking switched to minutes hold a step count.

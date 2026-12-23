@@ -18,6 +18,9 @@ struct SettingsView: View {
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitats = ""
     @AppStorage(Keys.selectedHabitat) private var selectedHabitat = ""
     @AppStorage(Keys.friendJoined) private var friendJoined = false
+    @AppStorage(Keys.onboardedAt) private var onboardedAt = 0.0
+    @AppStorage(Keys.askedForReview) private var askedForReview = false
+    @AppStorage(Keys.askedForInvite) private var askedForInvite = false
     @Environment(\.requestReview) private var requestReview
     @Environment(\.openURL) private var openURL
 
@@ -60,6 +63,7 @@ struct SettingsView: View {
                 VStack(spacing: 14) {
                     premiumCard
                     goalCard
+                    if showsJungleCard { jungleCard }
                     remindersCard
 
                     group {
@@ -282,6 +286,57 @@ struct SettingsView: View {
         .buttonStyle(SquishStyle())
     }
 
+    /// The Jungle card stays until the Jungle is unlocked (by a friend joining, for free or Premium members alike).
+    private var showsJungleCard: Bool {
+        !friendJoined && !unlockedHabitats.split(separator: ",").contains(Substring(Habitat.jungle.rawValue))
+    }
+
+    /// A reminder that inviting a friend unlocks the Jungle. Tapping it opens the share sheet with the invite link.
+    private var jungleCard: some View {
+        Button { showShare = true } label: {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Unlock the Jungle")
+                    .font(.rounded(20, .heavy))
+                    .foregroundStyle(.white)
+                Text("Invite a friend. When they join, it's yours to keep for free.")
+                    .font(.rounded(12.5, .bold))
+                    .foregroundStyle(.white.opacity(0.92))
+                    .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 8)
+                HStack(spacing: 7) {
+                    IconView(.share, size: 17)
+                    Text("Invite a friend")
+                        .font(.rounded(14, .heavy))
+                }
+                .foregroundStyle(Self.jungleGreen)
+                .padding(.horizontal, 15)
+                .padding(.vertical, 9)
+                .background {
+                    Capsule().fill(Self.jungleLip).offset(y: 2.5)
+                    Capsule().fill(.white)
+                }
+                .padding(.bottom, 2.5)
+            }
+            .multilineTextAlignment(.leading)
+            // Leaves room for Pip peeking out on the right.
+            .frame(maxWidth: 190, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.top, 21)
+            .padding(.bottom, 15)
+            .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
+            .background(alignment: .bottomTrailing) {
+                Image("JungleCard")
+                    .resizable()
+                    .scaledToFill()
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+        }
+        .buttonStyle(SquishStyle())
+    }
+
+    private static let jungleGreen = Color(red: 0.12, green: 0.42, blue: 0.24)
+    private static let jungleLip = Color(red: 0.81, green: 0.89, blue: 0.81)
+
     private var remindersCard: some View {
         HStack {
             VStack(alignment: .leading, spacing: 4) {
@@ -391,8 +446,12 @@ struct SettingsView: View {
                     testStage = 0
                     unlockedHabitats = ""
                     selectedHabitat = ""
-                    // Pond comes back with the next activity; the Jungle with the next friend check.
+                    // Pond comes back with the next activity you add; the Jungle with the next friend check.
+                    onboardedAt = Date.now.timeIntervalSince1970
                     friendJoined = false
+                    // And the rating and invite popups can show again.
+                    askedForReview = false
+                    askedForInvite = false
                 }
                 .font(.rounded(14, .bold))
                 .foregroundStyle(Theme.sprint)

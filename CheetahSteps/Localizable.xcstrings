@@ -13968,6 +13968,46 @@
         }
       }
     },
+    "Invite a friend. When they join, it's yours to keep for free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade einen Freund ein. Wenn er beitritt, gehört der Dschungel dir, kostenlos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invita a un amigo. Cuando se una, la Selva será tuya, gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite un ami. Quand il rejoint l'app, la Jungle est à toi, gratuitement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちを招待しよう。参加すると、ジャングルが無料でずっとあなたのものに。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convide um amigo. Quando ele entrar, a Selva é sua para sempre, de graça."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邀请朋友。朋友加入后，丛林就永久免费归你啦。"
+          }
+        }
+      }
+    },
     "day streak": {
       "localizations": {
         "es": {
