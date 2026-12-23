@@ -1,16 +1,24 @@
 import SwiftUI
 
-// MARK: - 7. Your day with Pip
+// MARK: - 7. Move a little, all day long
 
-/// Why moving is worth it: Pip runs from sunrise to moonrise, with one good reason to move for each
-/// part of the day. The sun, the moon and the three cards light up one after another.
+/// Why moving is worth it: Pip runs in under the title, and the paw prints left behind lead down past
+/// three good reasons to move.
 struct BenefitsView: View {
     var onNext: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    /// Parts of the day that are lit: 1 = morning, 2 = afternoon too, 3 = and evening.
-    @State private var lit = 0
-    @State private var path: CGFloat = 0
-    @State private var pipIn = false
+    @State private var shown = false
+
+    private var animated: Bool { !reduceMotion && !Demo.isOn }
+
+    private var stops: [TrailStop] {
+        [TrailStop(symbol: "sun.max.fill", color: ActivityKind.walking.color, ink: Color(red: 0.54, green: 0.29, blue: 0.04),
+                   title: String(localized: "More energy"), text: String(localized: "A brisk walk beats the afternoon slump")),
+         TrailStop(symbol: "face.smiling", color: ActivityKind.running.color, ink: Color(red: 0.14, green: 0.36, blue: 0.18),
+                   title: String(localized: "A brighter mood"), text: String(localized: "Moving more can lift how you feel")),
+         TrailStop(symbol: "moon.stars.fill", color: ActivityKind.cycling.color, ink: Color(red: 0.12, green: 0.31, blue: 0.47),
+                   title: String(localized: "Deeper sleep"), text: String(localized: "Active days help you sleep more soundly"))]
+    }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -20,36 +28,21 @@ struct BenefitsView: View {
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 24)
-                .padding(.top, 40)
+                .padding(.top, 32)
             Text("Short walks add up to a better day")
                 .font(.rounded(15, .bold))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.ink.opacity(0.55))
                 .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 30)
-                .padding(.top, 8)
+                .padding(.top, 6)
 
-            DayScene(lit: lit, path: path, pipIn: pipIn)
-                .frame(minHeight: 150, maxHeight: 262)
-                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
-                .shadow(color: Theme.shadow.opacity(0.14), radius: 12, y: 8)
-                .padding(.horizontal, 20)
-                .padding(.top, 22)
-                .layoutPriority(1)   // full size when there's room, a little shorter on small iPhones
+            PawTrail(stops: stops, shown: shown, animated: animated)
+                .frame(minHeight: 330, maxHeight: 560)
+                .padding(.top, 10)
+                .layoutPriority(1)   // full size when there's room, a little tighter on small iPhones
 
-            HStack(alignment: .top, spacing: 11) {
-                part(1, symbol: "sunrise.fill", ink: Color(red: 0.70, green: 0.38, blue: 0.04), circle: Color(red: 1.0, green: 0.84, blue: 0.60),
-                     fill: Color(red: 1.0, green: 0.94, blue: 0.85), name: String(localized: "Morning"), reason: String(localized: "Wake up your body"))
-                part(2, symbol: "sun.max.fill", ink: Color(red: 0.11, green: 0.42, blue: 0.61), circle: Color(red: 0.75, green: 0.88, blue: 0.95),
-                     fill: Color(red: 0.89, green: 0.95, blue: 0.98), name: String(localized: "Afternoon"), reason: String(localized: "Beat the slump"))
-                part(3, symbol: "moon.fill", ink: Color(red: 0.36, green: 0.33, blue: 0.69), circle: Color(red: 0.82, green: 0.80, blue: 0.95),
-                     fill: Color(red: 0.93, green: 0.91, blue: 0.98), name: String(localized: "Evening"), reason: String(localized: "Sleep more soundly"))
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            .padding(.horizontal, 20)
-            .padding(.top, 16)
-
-            Spacer(minLength: 14)
+            Spacer(minLength: 4)
 
             Button("Let's move!", action: onNext)
                 .buttonStyle(PillButtonStyle())
@@ -60,52 +53,17 @@ struct BenefitsView: View {
         .task { await play() }
     }
 
-    private func part(_ number: Int, symbol: String, ink: Color, circle: Color, fill: Color, name: String, reason: String) -> some View {
-        VStack(spacing: 3) {
-            Image(systemName: symbol)
-                .font(.system(size: 19, weight: .bold))
-                .foregroundStyle(ink)
-                .frame(width: 44, height: 44)
-                .background(Circle().fill(circle))
-                .padding(.bottom, 6)
-            Text(name)
-                .font(.rounded(15, .black))
-                .foregroundStyle(Theme.ink)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            Text(reason)
-                .font(.rounded(12.5, .bold))
-                .foregroundStyle(Theme.ink.opacity(0.6))
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-        }
-        .padding(.horizontal, 7)
-        .padding(.top, 14)
-        .padding(.bottom, 13)
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(fill))
-        .scaleEffect(lit >= number ? 1 : 0.8)
-        .opacity(lit >= number ? 1 : 0)
-        .offset(y: lit >= number ? 0 : 14)
-    }
-
-    /// Pip runs in, then each part of the day lights up as the sun moves along its path.
+    /// Pip runs in, the trail appears behind, and each stop pops in with a soft tap.
     private func play() async {
-        guard !reduceMotion, !Demo.isOn else {
-            lit = 3
-            path = 1
-            pipIn = true
-            return
-        }
-        withAnimation(.easeOut(duration: 1.3)) { pipIn = true }
-        for next in 1...3 {
-            try? await Task.sleep(for: .milliseconds(next == 1 ? 250 : 700))
-            withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) { lit = next }
+        guard !shown else { return }
+        shown = true
+        guard animated else { return }
+        var waited = 0.0
+        for delay in PawTrail.stopDelays {
+            try? await Task.sleep(for: .seconds(delay - waited))
+            waited = delay
+            if Task.isCancelled { return }
             Haptics.soft()
-            if next < 3 {
-                withAnimation(.easeInOut(duration: 0.75).delay(0.1)) { path = CGFloat(next) / 2 }
-            }
         }
     }
 }
