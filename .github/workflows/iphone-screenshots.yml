@@ -57,7 +57,7 @@ jobs:
           echo "App: $APP"
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for screen in benefits paywall paywallTrial paywallFeatures loading homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock polishHome polishGoal polishAdd polishType polishCalendar polishHabitats polishTips; do
+          for screen in welcome firstSteps health reminders goalCalculator benefits loading paywall paywallTrial paywallFeatures homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock polishHome polishGoal polishAdd polishType polishCalendar polishHabitats polishTips; do
             xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
             xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen"
             sleep 8
@@ -86,7 +86,9 @@ jobs:
           xcrun simctl bootstatus "$SMALL" -b || sleep 40
           xcrun simctl status_bar "$SMALL" override --time "9:41" --batteryState charged --batteryLevel 100 || true
           xcrun simctl install "$SMALL" "$APP"
-          for shot in benefits:en benefits:de paywall:en homeFree:en settings:en; do
+          # German has the longest texts, so it shows best whether a page still fits.
+          for shot in welcome:de firstSteps:de health:de reminders:de goalCalculator:de benefits:en benefits:de loading:de paywall:en \
+                      homeFree:en homeFree:de polishHome:en polishGoal:en polishAdd:en polishType:en polishCalendar:en polishHabitats:en settings:en; do
             screen=${shot%%:*}; lang=${shot##*:}
             xcrun simctl terminate "$SMALL" com.shahpour.cheetahsteps 2>/dev/null || true
             xcrun simctl launch "$SMALL" com.shahpour.cheetahsteps -shot "$screen" -AppleLanguages "($lang)"
