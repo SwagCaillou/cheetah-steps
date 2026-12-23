@@ -1,7 +1,7 @@
 # Builds a signed release and uploads it to TestFlight. Run it from the Actions tab.
 # Needs four repository secrets (see README): APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8.
-# Signing is fully automatic: Xcode uses the App Store Connect API key to create the
-# certificates and provisioning profiles (including HealthKit) on Apple's side.
+# Signing is fully automatic: Xcode uses the App Store Connect API key to get the App Store
+# certificate and provisioning profiles (including HealthKit) from Apple's side.
 name: TestFlight
 
 on:
@@ -43,6 +43,9 @@ jobs:
           printf '%s\n' "$ASC_KEY_P8" > "$KEY_PATH"
           echo "KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
 
+      # Not signed here on purpose. Signing the archive makes Xcode create a new Apple Development
+      # certificate on every run, and Apple only allows a few of those per account ("reached the
+      # maximum number of certificates"). Only the App Store signature below is needed.
       - name: Archive
         env:
           TESTING_SWITCHES: ${{ inputs.testing_switches }}
@@ -59,19 +62,45 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/CheetahSteps.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$KEY_PATH" \
-            -authenticationKeyID "$ASC_KEY_ID" \
-            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
             DEVELOPMENT_TEAM="$APPLE_TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic \
+            CODE_SIGNING_ALLOWED=NO \
             CURRENT_PROJECT_VERSION=${{ github.run_number }} \
             "${EXTRA[@]}" | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
           grep -q "ARCHIVE SUCCEEDED" archive.log
 
-      - name: Export and upload to TestFlight
+      # The App Store signature copies each part's permissions (Apple Health, App Group, iCloud) from
+      # the archive, so write them in with a local signature that needs no certificate. The inner
+      # parts go first, because signing a part seals everything inside it.
+      - name: Write permissions into the archive
+        run: |
+          APP="$RUNNER_TEMP/CheetahSteps.xcarchive/Products/Applications/CheetahSteps.app"
+          WATCH="$APP/Watch/CheetahStepsWatch.app"
+          add_permissions() {
+            codesign --force --sign - --generate-entitlement-der --entitlements "$1" "$2"
+          }
+          add_permissions CheetahStepsWatchWidget.entitlements "$WATCH/PlugIns/CheetahStepsWatchWidget.appex"
+          add_permissions CheetahStepsWatch.entitlements "$WATCH"
+          add_permissions CheetahStepsWidget.entitlements "$APP/PlugIns/CheetahStepsWidget.appex"
+          add_permissions CheetahSteps.entitlements "$APP"
+
+      - name: Sign for the App Store and check nothing was lost
         run: |
           sed "s/__TEAM_ID__/$APPLE_TEAM_ID/" ci/ExportOptions.plist > "$RUNNER_TEMP/ExportOptions.plist"
+          cp "$RUNNER_TEMP/ExportOptions.plist" "$RUNNER_TEMP/CheckOptions.plist"
+          plutil -replace destination -string export "$RUNNER_TEMP/CheckOptions.plist"
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/CheetahSteps.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/CheckOptions.plist" \
+            -exportPath "$RUNNER_TEMP/check" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          unzip -q "$RUNNER_TEMP"/check/*.ipa -d "$RUNNER_TEMP/check"
+          ci/check_entitlements.py "$RUNNER_TEMP/check/Payload/CheetahSteps.app"
+
+      - name: Upload to TestFlight
+        run: |
           xcodebuild -exportArchive \
             -archivePath "$RUNNER_TEMP/CheetahSteps.xcarchive" \
             -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
