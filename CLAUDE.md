@@ -16,7 +16,7 @@ Replace the example lines with your own, or delete them.
 
 ## How it gets built (no Mac)
 - The owner works on **Windows only, in a browser**. There is no Mac and no local Xcode. Keep instructions simple and browser-based.
-- GitHub Actions on `macos-26` with the newest Xcode (Apple requires the iOS 26 SDK, and the iOS 27 SDK from April 2027):
+- GitHub Actions with the newest Xcode (Apple requires the iOS 26 SDK, and the iOS 27 SDK from April 2027). Build, Appetize and TestFlight run on Intel Macs (`macos-26-intel`), because GitHub is often out of Apple silicon ones (`macos-26`):
   - `Build`: Simulator compile check on every push. Must stay green.
   - `Appetize preview`: uploads a Simulator build to Appetize.io on every push to main.
   - `TestFlight`: run by hand. It signs automatically with the App Store Connect API key and uploads to TestFlight.
