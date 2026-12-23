@@ -1,31 +1,31 @@
 # Builds the iPhone app for the Simulator and takes pictures of chosen screens (paywall, settings,
 # free-member home and so on), so new screens can be checked without an iPhone.
+# Run it by hand: Actions tab, "iPhone screenshots", "Run workflow", then pick the branch.
 # Pictures are pushed to the "iphone-screenshots" branch and saved on the run's page.
 name: iPhone screenshots
 
 on:
-  push:
-    paths:
-      - "CheetahSteps/**"
-      - "Shared/**"
-      - "WidgetShared/**"
-      - "CheetahStepsWidget/**"
-      - ".github/workflows/iphone-screenshots.yml"
   workflow_dispatch:
     inputs:
       mac:
         description: "Kind of Mac that takes the pictures. If a run stops after 15 minutes with \"not acquired\", GitHub has none of that kind free: run it again with the other one."
         type: choice
-        options: [macos-26, macos-26-intel]
-        default: macos-26
+        options: [macos-26-intel, macos-26]
+        default: macos-26-intel
 
 permissions:
   contents: write
 
 jobs:
-  screenshots:
-    runs-on: ${{ inputs.mac || 'macos-26' }}
+  # Three Macs at the same time: one after the other would take more than an hour on an Intel Mac.
+  pictures:
+    name: Pictures (${{ matrix.set }})
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [english, languages, small-iphone]
     env:
       # Seconds to wait before each picture: the Simulator is slower on an Intel Mac.
       WAIT: ${{ inputs.mac == 'macos-26-intel' && 14 || 8 }}
@@ -52,7 +52,12 @@ jobs:
       - name: Start an iPhone Simulator
         run: |
           RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(r[-1]['identifier'])")
-          DEVTYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; t=json.load(sys.stdin)['devicetypes']; p=[x['identifier'] for x in t if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']]; a=[x['identifier'] for x in t if x['name'].startswith('iPhone')]; print((p or a)[-1])")
+          if [ "${{ matrix.set }}" = small-iphone ]; then
+            # The smallest iPhone that runs the app, to check that tall screens still fit.
+            DEVTYPE="iPhone SE (3rd generation)"
+          else
+            DEVTYPE=$(xcrun simctl list devicetypes -j | python3 -c "import json,sys; t=json.load(sys.stdin)['devicetypes']; p=[x['identifier'] for x in t if x['name'].startswith('iPhone') and 'Pro' in x['name'] and 'Max' not in x['name']]; a=[x['identifier'] for x in t if x['name'].startswith('iPhone')]; print((p or a)[-1])")
+          fi
           echo "Runtime $RUNTIME, device $DEVTYPE"
           UDID=$(xcrun simctl create "Shot iPhone" "$DEVTYPE" "$RUNTIME")
           xcrun simctl boot "$UDID"
@@ -66,62 +71,64 @@ jobs:
           echo "App: $APP"
           xcrun simctl install "$UDID" "$APP"
           mkdir -p shots
-          for screen in welcome firstSteps health reminders goalCalculator benefits loading paywall paywallTrial paywallFeatures homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock polishHome polishGoal polishAdd polishType polishCalendar polishHabitats polishTips; do
+          # shoot <screen> <language> <picture name>
+          shoot() {
             xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
-            xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen"
+            xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$1" -AppleLanguages "($2)"
             sleep "$WAIT"
-            xcrun simctl io "$UDID" screenshot "shots/$screen.png"
-          done
-          # A few screens in each language, to check the translations fit.
-          for lang in es fr de pt-BR ja zh-Hans; do
-            for screen in benefits paywall paywallFeatures homePremium settings polishHome polishAdd polishCalendar; do
-              xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
-              xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$screen" -AppleLanguages "($lang)"
-              sleep "$WAIT"
-              xcrun simctl io "$UDID" screenshot "shots/$lang-$screen.png"
-            done
-          done
+            xcrun simctl io "$UDID" screenshot "shots/$3.png"
+          }
+          case "${{ matrix.set }}" in
+            english)
+              for screen in welcome firstSteps health reminders goalCalculator benefits loading paywall paywallTrial paywallFeatures homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock polishHome polishGoal polishAdd polishType polishCalendar polishHabitats polishTips; do
+                shoot "$screen" en "$screen"
+              done
+              ;;
+            languages)
+              # A few screens in each language, to check the translations fit.
+              for lang in es fr de pt-BR ja zh-Hans; do
+                for screen in benefits paywall paywallFeatures homePremium settings polishHome polishAdd polishCalendar; do
+                  shoot "$screen" "$lang" "$lang-$screen"
+                done
+              done
+              ;;
+            small-iphone)
+              # German has the longest texts, so it shows best whether a page still fits.
+              for screen in welcome firstSteps health reminders goalCalculator benefits loading homeFree; do
+                shoot "$screen" de "small-de-$screen"
+              done
+              for screen in benefits paywall homeFree polishHome polishGoal polishAdd polishType polishCalendar polishHabitats settings; do
+                shoot "$screen" en "small-en-$screen"
+              done
+              ;;
+          esac
           ls -la shots
-
-      # The smallest iPhone (SE), to check that tall screens still fit. Skipped if the SE isn't available.
-      - name: Take a few pictures on a small iPhone
-        continue-on-error: true
-        run: |
-          APP=$(find "$RUNNER_TEMP/dd/Build/Products" -name "CheetahSteps.app" -path "*iphonesimulator*" | head -1)
-          RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(r[-1]['identifier'])")
-          SMALL=$(xcrun simctl create "Small iPhone" "iPhone SE (3rd generation)" "$RUNTIME")
-          xcrun simctl shutdown "$UDID" || true
-          xcrun simctl boot "$SMALL"
-          xcrun simctl bootstatus "$SMALL" -b || sleep 40
-          xcrun simctl status_bar "$SMALL" override --time "9:41" --batteryState charged --batteryLevel 100 || true
-          xcrun simctl install "$SMALL" "$APP"
-          # German has the longest texts, so it shows best whether a page still fits.
-          for shot in welcome:de firstSteps:de health:de reminders:de goalCalculator:de benefits:en benefits:de loading:de paywall:en \
-                      homeFree:en homeFree:de polishHome:en polishGoal:en polishAdd:en polishType:en polishCalendar:en polishHabitats:en settings:en; do
-            screen=${shot%%:*}; lang=${shot##*:}
-            xcrun simctl terminate "$SMALL" com.shahpour.cheetahsteps 2>/dev/null || true
-            xcrun simctl launch "$SMALL" com.shahpour.cheetahsteps -shot "$screen" -AppleLanguages "($lang)"
-            sleep "$WAIT"
-            xcrun simctl io "$SMALL" screenshot "shots/small-$lang-$screen.png"
-          done
-
-      - name: Publish pictures to the iphone-screenshots branch
-        run: |
-          SRC_SHA=$(git rev-parse --short HEAD)
-          mkdir "$RUNNER_TEMP/pub" && cp shots/*.png "$RUNNER_TEMP/pub/"
-          cd "$RUNNER_TEMP/pub"
-          git init -q -b iphone-screenshots
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add -A
-          git commit -q -m "iPhone screenshots for $SRC_SHA"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-screenshots
 
       - name: Save pictures
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: iphone-screenshots
-          path: |
-            shots/*.png
-            *.log
+          name: iphone-pictures-${{ matrix.set }}
+          path: shots/*.png
+
+  publish:
+    name: Publish pictures
+    needs: pictures
+    # Also when one of the three Macs had a problem: the other pictures are still useful.
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: iphone-pictures-*
+          merge-multiple: true
+          path: pictures
+      - name: Publish pictures to the iphone-screenshots branch
+        run: |
+          cd pictures
+          git init -q -b iphone-screenshots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "iPhone screenshots for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-screenshots

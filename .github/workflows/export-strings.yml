@@ -14,7 +14,8 @@ permissions:
 
 jobs:
   export:
-    runs-on: macos-26
+    # An Intel Mac: GitHub is often out of Apple silicon ones (macos-26) and then drops the run.
+    runs-on: macos-26-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
