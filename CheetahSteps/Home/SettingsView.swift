@@ -298,15 +298,21 @@ struct SettingsView: View {
                 Text("Unlock the Jungle")
                     .font(.rounded(20, .heavy))
                     .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .frame(maxWidth: 226, alignment: .leading)
+                // Narrower than the title: Pip peeks out on the right from here down.
                 Text("Invite a friend. When they join, it's yours to keep for free.")
                     .font(.rounded(12.5, .bold))
                     .foregroundStyle(.white.opacity(0.92))
                     .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: 190, alignment: .leading)
                 Spacer(minLength: 8)
                 HStack(spacing: 7) {
                     IconView(.share, size: 17)
                     Text("Invite a friend")
                         .font(.rounded(14, .heavy))
+                        .lineLimit(1)
                 }
                 .foregroundStyle(Self.jungleGreen)
                 .padding(.horizontal, 15)
@@ -318,18 +324,26 @@ struct SettingsView: View {
                 .padding(.bottom, 2.5)
             }
             .multilineTextAlignment(.leading)
-            // Leaves room for Pip peeking out on the right.
-            .frame(maxWidth: 190, alignment: .leading)
             .padding(.horizontal, 20)
             .padding(.top, 21)
             .padding(.bottom, 15)
             .frame(maxWidth: .infinity, minHeight: 150, alignment: .topLeading)
-            .background(alignment: .bottomTrailing) {
-                Image("JungleCard")
-                    .resizable()
-                    .scaledToFill()
+            .background {
+                // The canopy and Pip keep their size when longer words make the card taller.
+                LinearGradient(stops: [.init(color: Color(red: 0.11, green: 0.43, blue: 0.25), location: 0),
+                                       .init(color: Color(red: 0.14, green: 0.51, blue: 0.29), location: 0.5),
+                                       .init(color: Color(red: 0.34, green: 0.72, blue: 0.48), location: 1)],
+                               startPoint: UnitPoint(x: 0, y: 0.4), endPoint: UnitPoint(x: 1, y: 0.6))
+                    .overlay(alignment: .bottomTrailing) {
+                        Image("JungleCardPip").resizable().frame(width: 165, height: 162)
+                    }
+                    .overlay(alignment: .topTrailing) {
+                        Image("JungleCardTop").resizable().frame(width: 430, height: 60)
+                    }
+                    .allowsHitTesting(false)   // the pictures reach past the card's edges; taps shouldn't
             }
             .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         }
         .buttonStyle(SquishStyle())
     }

@@ -27,8 +27,8 @@ struct PawTrail: View {
         CGPoint(x: 126, y: 111), CGPoint(x: 90, y: 121), CGPoint(x: 78, y: 144), CGPoint(x: 80, y: 186),
         CGPoint(x: 92, y: 226), CGPoint(x: 130, y: 243), CGPoint(x: 252, y: 245), CGPoint(x: 290, y: 266),
         CGPoint(x: 295, y: 304), CGPoint(x: 284, y: 344), CGPoint(x: 240, y: 361), CGPoint(x: 116, y: 363),
-        CGPoint(x: 84, y: 384), CGPoint(x: 80, y: 422), CGPoint(x: 86, y: 460), CGPoint(x: 116, y: 482),
-        CGPoint(x: 210, y: 488), CGPoint(x: 330, y: 490), CGPoint(x: 410, y: 498)
+        CGPoint(x: 84, y: 384), CGPoint(x: 80, y: 422), CGPoint(x: 86, y: 458), CGPoint(x: 116, y: 475),
+        CGPoint(x: 210, y: 479), CGPoint(x: 330, y: 480), CGPoint(x: 410, y: 486)
     ]
 
     var body: some View {
@@ -36,10 +36,12 @@ struct PawTrail: View {
             let sx = geo.size.width / Self.board.width
             let sy = geo.size.height / Self.board.height
             let spots = Self.stopSpots.map { CGPoint(x: $0.x * sx, y: $0.y * sy) }
-            let paws = Self.pawPrints(along: Self.route.map { CGPoint(x: $0.x * sx, y: $0.y * sy) }, around: spots)
+            let pawScale = min(1, max(0.8, sy))   // a touch smaller on small iPhones, to stay clear of the words
+            let paws = Self.pawPrints(along: Self.route.map { CGPoint(x: $0.x * sx, y: $0.y * sy) }, around: spots,
+                                      stepOut: 6 * pawScale)
             ZStack {
                 ForEach(paws) { paw in
-                    IconView(.paw, size: 16)
+                    IconView(.paw, size: 16 * pawScale)
                         .foregroundStyle(Color(red: 0.87, green: 0.73, blue: 0.55).opacity(1 - 0.5 * paw.distance))
                         .rotationEffect(paw.angle)
                         .scaleEffect(shown ? 1 : 0.3)
@@ -147,9 +149,9 @@ struct PawTrail: View {
         var distance: Double
     }
 
-    /// Paw prints every 24 points along a smooth curve through `route`, stepping left and right, with the
-    /// toes pointing toward Pip. None land on the badges.
-    private static func pawPrints(along route: [CGPoint], around stops: [CGPoint]) -> [PawPrint] {
+    /// Paw prints every 24 points along a smooth curve through `route`, stepping `stepOut` to the left and
+    /// right in turns, with the toes pointing toward Pip. None touch the badges.
+    private static func pawPrints(along route: [CGPoint], around stops: [CGPoint], stepOut: CGFloat) -> [PawPrint] {
         var curve: [CGPoint] = []
         for i in 0..<(route.count - 1) {
             let before = route[max(0, i - 1)]
@@ -176,11 +178,10 @@ struct PawTrail: View {
             guard sinceLast >= 24 else { continue }
             sinceLast = 0
             count += 1
-            // Step a little to the left or right of the line, in turns.
-            let side: CGFloat = count.isMultiple(of: 2) ? 6 : -6
+            let side: CGFloat = count.isMultiple(of: 2) ? stepOut : -stepOut
             let heading = atan2(dy, dx)
             let spot = CGPoint(x: curve[i].x + cos(heading + .pi / 2) * side, y: curve[i].y + sin(heading + .pi / 2) * side)
-            guard stops.allSatisfy({ hypot(spot.x - $0.x, spot.y - $0.y) > 47 }) else { continue }
+            guard stops.allSatisfy({ hypot(spot.x - $0.x, spot.y - $0.y) > 51 }) else { continue }
             prints.append(PawPrint(id: count, point: spot, angle: .radians(Double(heading) - .pi / 2),
                                    distance: Double(walked / max(length, 1))))
         }

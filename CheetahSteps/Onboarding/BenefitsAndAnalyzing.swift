@@ -42,7 +42,7 @@ struct BenefitsView: View {
                 .padding(.top, 10)
                 .layoutPriority(1)   // full size when there's room, a little tighter on small iPhones
 
-            Spacer(minLength: 4)
+            Spacer(minLength: 10)
 
             Button("Let's move!", action: onNext)
                 .buttonStyle(PillButtonStyle())
