@@ -33,7 +33,7 @@ enum Habitat: String, CaseIterable, Identifiable {
 
     // MARK: Milestones (change the numbers here)
 
-    /// firstActivity: Pond, for adding your first activity.
+    /// firstActivity: Pond, for the first activity you add after onboarding.
     /// friendJoined: Jungle, when a friend installs the app and enters your invite code.
     enum Measure { case goalDays, pipStreak, totalSteps, firstActivity, friendJoined }
 
@@ -113,7 +113,7 @@ struct MilestoneStats: Equatable {
     var pipStreak = 0
     /// The longest such run ever.
     var bestPipStreak = 0
-    /// Pond: at least one activity was added by hand.
+    /// Pond: an activity was added by hand after onboarding (the practice one there doesn't count).
     var addedActivity = false
     /// Jungle: a friend entered your invite code in their own app.
     var friendJoined = false

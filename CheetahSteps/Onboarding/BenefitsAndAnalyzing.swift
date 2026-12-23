@@ -1,36 +1,48 @@
 import SwiftUI
 
-// MARK: - 7. Benefits
+// MARK: - 7. Move a little, all day long
 
+/// Why moving is worth it: Pip runs in under the title, and the paw prints left behind lead down past
+/// three good reasons to move.
 struct BenefitsView: View {
     var onNext: () -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var shown = false
+
+    private var animated: Bool { !reduceMotion && !Demo.isOn }
+
+    private var stops: [TrailStop] {
+        [TrailStop(symbol: "sun.max.fill", color: ActivityKind.walking.color, ink: Color(red: 0.54, green: 0.29, blue: 0.04),
+                   title: String(localized: "More energy"), text: String(localized: "A brisk walk beats the afternoon slump")),
+         TrailStop(symbol: "face.smiling", color: ActivityKind.running.color, ink: Color(red: 0.14, green: 0.36, blue: 0.18),
+                   title: String(localized: "A brighter mood"), text: String(localized: "Moving more can lift how you feel")),
+         TrailStop(symbol: "moon.stars.fill", color: ActivityKind.cycling.color, ink: Color(red: 0.12, green: 0.31, blue: 0.47),
+                   title: String(localized: "Deeper sleep"), text: String(localized: "Active days help you sleep more soundly"))]
+    }
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Feel your best\nevery day")
+            Text("Move a little,\nall day long")
                 .font(.rounded(30, .heavy))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.ink)
-                .padding(.top, 40)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 24)
+                .padding(.top, 32)
+            Text("Short walks add up to a better day")
+                .font(.rounded(15, .bold))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Theme.ink.opacity(0.55))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 30)
+                .padding(.top, 6)
 
-            HStack(alignment: .top, spacing: -14) {
-                card(title: String(localized: "When sitting still"),
-                     items: [String(localized: "Afternoon energy crash"), String(localized: "Stiff back and neck"), String(localized: "Restless sleep")],
-                     good: false, color: Theme.lilac)
-                    .rotationEffect(.degrees(shown ? -4 : -12))
-                    .offset(x: shown ? 0 : -260, y: 18)
-                card(title: String(localized: "When moving with Pip"),
-                     items: [String(localized: "Steady energy all day"), String(localized: "Better mood and focus"), String(localized: "Deeper, easier sleep")],
-                     good: true, color: Theme.sprint)
-                    .rotationEffect(.degrees(shown ? 3 : 12))
-                    .offset(x: shown ? 0 : 260)
-                    .zIndex(1)
-            }
-            .padding(.horizontal, 18)
-            .padding(.top, 30)
+            PawTrail(stops: stops, shown: shown, animated: animated)
+                .frame(minHeight: 330, maxHeight: 560)
+                .padding(.top, 10)
+                .layoutPriority(1)   // full size when there's room, a little tighter on small iPhones
 
-            Spacer()
+            Spacer(minLength: 10)
 
             Button("Let's move!", action: onNext)
                 .buttonStyle(PillButtonStyle())
@@ -38,44 +50,21 @@ struct BenefitsView: View {
         }
         .frame(maxWidth: .infinity)
         .background(Theme.background.ignoresSafeArea())
-        .onAppear {
-            withAnimation(.spring(response: 0.7, dampingFraction: 0.72).delay(0.15)) { shown = true }
-        }
+        .task { await play() }
     }
 
-    private func card(title: String, items: [String], good: Bool, color: Color) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(title)
-                .font(.rounded(18, .heavy))
-                .foregroundStyle(.white)
-                .fixedSize(horizontal: false, vertical: true)
-            ForEach(items, id: \.self) { item in
-                HStack(alignment: .top, spacing: 6) {
-                    Image(systemName: good ? "checkmark.circle.fill" : "xmark")
-                        .font(.system(size: 12, weight: .heavy))
-                        .foregroundStyle(good ? Color.white : Color.white.opacity(0.7))
-                        .padding(.top, 2)
-                    Text(item)
-                        .font(.rounded(13, .semibold))
-                        .foregroundStyle(.white.opacity(0.95))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            Spacer(minLength: 0)
-            Group {
-                if good {
-                    PipRunnerView(speed: 2.4)
-                } else {
-                    PipSittingView(palette: .silhouette(.white.opacity(0.55)))
-                }
-            }
-            .frame(height: 110)
-            .frame(maxWidth: .infinity)
+    /// Pip runs in, the trail appears behind, and each stop pops in with a soft tap.
+    private func play() async {
+        guard !shown else { return }
+        shown = true
+        guard animated else { return }
+        var waited = 0.0
+        for delay in PawTrail.stopDelays {
+            try? await Task.sleep(for: .seconds(delay - waited))
+            waited = delay
+            if Task.isCancelled { return }
+            Haptics.soft()
         }
-        .padding(16)
-        .frame(width: 172, height: 330)
-        .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(color))
-        .shadow(color: color.opacity(0.35), radius: 14, y: 8)
     }
 }
 

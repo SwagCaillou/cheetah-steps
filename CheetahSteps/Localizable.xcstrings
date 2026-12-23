@@ -1408,6 +1408,86 @@
     },
     "?": {},
     "???": {},
+    "A brighter mood": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bessere Laune"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mejor ánimo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meilleure humeur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "気分も明るく"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais bom humor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "心情更明朗"
+          }
+        }
+      }
+    },
+    "A brisk walk beats the afternoon slump": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein flotter Spaziergang vertreibt das Nachmittagstief"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una caminata rápida vence el bajón de la tarde"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une marche rapide chasse le coup de barre de l'après-midi"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "早歩きで午後の眠気をふきとばそう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uma caminhada rápida espanta o cansaço da tarde"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快走一会儿，赶走午后困意"
+          }
+        }
+      }
+    },
     "A friend joins with your invite code": {
       "localizations": {
         "de": {
@@ -1484,6 +1564,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "午饭前快走一会儿？"
+          }
+        }
+      }
+    },
+    "Active days help you sleep more soundly": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktive Tage lassen dich besser schlafen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los días activos te ayudan a dormir mejor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une journée active aide à mieux dormir"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "よく動いた日は、よく眠れる"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dias ativos ajudam você a dormir melhor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "白天多活动，晚上睡得更香"
           }
         }
       }
@@ -2008,46 +2128,6 @@
         }
       }
     },
-    "Afternoon energy crash": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energietief am Nachmittag"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bajón de energía por la tarde"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coup de barre de l’après-midi"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "午後のエネルギー切れ"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Queda de energia à tarde"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下午犯困没精神"
-          }
-        }
-      }
-    },
     "Afternoon slump? A 10 minute stroll gets Pip's tail wagging.": {
       "localizations": {
         "de": {
@@ -2524,46 +2604,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "成为 Pip 小队的领头者！"
-          }
-        }
-      }
-    },
-    "Better mood and focus": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bessere Laune und Konzentration"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mejor ánimo y concentración"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Meilleure humeur, meilleure concentration"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "気分と集中力アップ"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mais humor e foco"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "心情更好，更专注"
           }
         }
       }
@@ -4128,46 +4168,6 @@
         }
       }
     },
-    "Deeper, easier sleep": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tieferer, leichterer Schlaf"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sueño más profundo y fácil"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un sommeil plus profond"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "深く、寝つきのよい睡眠"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sono mais profundo e fácil"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "睡得更深、更容易入睡"
-          }
-        }
-      }
-    },
     "Delete": {
       "localizations": {
         "de": {
@@ -4924,46 +4924,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "感觉更健康"
-          }
-        }
-      }
-    },
-    "Feel your best\nevery day": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fühl dich jeden Tag\nrichtig gut"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siéntete genial\ntodos los días"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sentez-vous au top\nchaque jour"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "毎日を\n最高の気分で"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sinta-se bem\ntodos os dias"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每天都\n状态满满"
           }
         }
       }
@@ -5933,7 +5893,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lade einen Freund ein"
+            "value": "Freund einladen"
           }
         },
         "es": {
@@ -6928,6 +6888,46 @@
         }
       }
     },
+    "More energy": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr Energie"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más energía"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plus d'énergie"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "もっと元気に"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mais energia"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更有活力"
+          }
+        }
+      }
+    },
     "More energy, better sleep": {
       "localizations": {
         "de": {
@@ -7004,6 +7004,86 @@
           "stringUnit": {
             "state": "translated",
             "value": "大多坐着"
+          }
+        }
+      }
+    },
+    "Move a little,\nall day long": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Immer ein bisschen\nin Bewegung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muévete un poco,\ntodo el día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bouge un peu,\ntoute la journée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "少しずつ、\n一日中動こう"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mexa-se um pouco,\no dia todo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每天动一动，\n从早到晚"
+          }
+        }
+      }
+    },
+    "Moving more can lift how you feel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehr Bewegung kann deine Stimmung heben"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moverte más puede animarte el día"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bouger plus peut te remonter le moral"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "体を動かすと気分が上がる"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mexer-se mais pode melhorar seu dia"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多动一动，心情会更好"
           }
         }
       }
@@ -9288,46 +9368,6 @@
         }
       }
     },
-    "Restless sleep": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unruhiger Schlaf"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sueño inquieto"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sommeil agité"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "眠りが浅い"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sono agitado"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "睡不安稳"
-          }
-        }
-      }
-    },
     "Restore": {
       "localizations": {
         "de": {
@@ -9808,6 +9848,46 @@
         }
       }
     },
+    "Short walks add up to a better day": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurze Spaziergänge machen den Tag besser"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los paseos cortos suman para un día mejor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les petites marches font une meilleure journée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "短い散歩の積み重ねが、いい一日をつくる"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pequenas caminhadas somam um dia melhor"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "短短的散步，积累成更好的一天"
+          }
+        }
+      }
+    },
     "Sleep & energy": {
       "localizations": {
         "de": {
@@ -10168,46 +10248,6 @@
         }
       }
     },
-    "Steady energy all day": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gleichmäßige Energie den ganzen Tag"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energía estable todo el día"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une énergie stable toute la journée"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "一日中安定したエネルギー"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Energia estável o dia todo"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全天精力稳定"
-          }
-        }
-      }
-    },
     "Steps": {
       "localizations": {
         "de": {
@@ -10324,46 +10364,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "今日步数"
-          }
-        }
-      }
-    },
-    "Stiff back and neck": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Steifer Rücken und Nacken"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Espalda y cuello rígidos"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dos et nuque raides"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "背中と首のこわばり"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Costas e pescoço travados"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "腰背和脖子僵硬"
           }
         }
       }
@@ -12568,86 +12568,6 @@
         }
       }
     },
-    "When moving with Pip": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn du dich mit Pip bewegst"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al moverte con Pip"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quand vous bougez avec Pip"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pipといっしょに動くとき"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ao se mexer com o Pip"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "和 Pip 一起活动时"
-          }
-        }
-      }
-    },
-    "When sitting still": {
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wenn du stillsitzt"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Al estar quieto"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quand vous êtes immobile"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "じっとしているとき"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quando você está parado"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "静止不动时"
-          }
-        }
-      }
-    },
     "Wild Wednesday!": {
       "localizations": {
         "de": {
@@ -13968,6 +13888,46 @@
         }
       }
     },
+    "Invite a friend. When they join, it's yours to keep for free.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lade einen Freund ein. Wenn er beitritt, gehört der Dschungel dir, kostenlos."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invita a un amigo. Cuando se una, la Selva será tuya, gratis."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Invite un ami. Quand il rejoint l'app, la Jungle est à toi, gratuitement."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "友だちを招待しよう。参加すると、ジャングルが無料でずっとあなたのものに。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Convide um amigo. Quando ele entrar, a Selva é sua para sempre, de graça."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "邀请朋友。朋友加入后，丛林就永久免费归你啦。"
+          }
+        }
+      }
+    },
     "day streak": {
       "localizations": {
         "es": {
@@ -14004,6 +13964,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "天连续"
+          }
+        }
+      }
+    },
+    "Deeper sleep": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tieferer Schlaf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sueño más profundo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sommeil plus profond"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ぐっすり眠れる"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sono mais profundo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "睡得更深"
           }
         }
       }

@@ -29,9 +29,11 @@ struct HomeView: View {
     @State private var cheerOnOpen = false
     @State private var showCalendar = Demo.shot == "storeCalendar" || Demo.shot == "polishCalendar"
     @State private var showFriends = Demo.shot == "friendsFree" || Demo.shot == "storeHabitats" || Demo.shot == "polishHabitats"
-    /// Unlock screens waiting their turn (new friends and habitats), and the one showing now.
+    /// Unlock screens waiting their turn (new friends and habitats), the one showing now, and the
+    /// one that was showing last (so closing it with a button or a swipe counts the same).
     @State private var revealQueue: [Reveal] = []
     @State private var currentReveal: Reveal?
+    @State private var lastReveal: Reveal?
     @State private var stats = MilestoneStats()
     @AppStorage(Keys.selectedFriend) private var friendRaw = Friend.pip.rawValue
     @AppStorage(Keys.terryUnlocked) private var terryUnlocked = false
@@ -45,9 +47,13 @@ struct HomeView: View {
     @State private var inviteDue = false
     @State private var showInvitePrompt = false
     @AppStorage(Keys.friendJoined) private var friendJoined = false
+    /// When onboarding was finished: only activities added after it unlock the Pond.
+    @AppStorage(Keys.onboardedAt) private var onboardedAt = 0.0
     /// The rating popup waits for its turn after the Pond celebration.
     @State private var ratingDue = false
     @State private var showRatingPrompt = false
+    /// The rating popup showed during this visit, so the invite popup waits for the next one.
+    @State private var askedThisVisit = false
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -269,7 +275,10 @@ struct HomeView: View {
         }
         .paywallCover(isPresented: $showPaywall)
         .sheet(item: $currentReveal, onDismiss: {
-            // The rating popup comes about 2 seconds after the Pond celebration closes.
+            // The rating popup comes about 2 seconds after the Pond celebration closes, whether it
+            // was closed with a button or swiped away.
+            if lastReveal == .habitat(.pond), !askedForReview, !Demo.isOn { ratingDue = true }
+            lastReveal = nil
             let wait = ratingDue && revealQueue.isEmpty ? 2.0 : 0.6
             DispatchQueue.main.asyncAfter(deadline: .now() + wait) { presentUnlockIfReady() }
         }) { reveal in
@@ -283,7 +292,6 @@ struct HomeView: View {
                 HabitatUnlockView(habitat: newHabitat) { useNow in
                     if useNow { withAnimation(.easeInOut(duration: 0.5)) { habitatRaw = newHabitat.rawValue } }
                     currentReveal = nil
-                    if newHabitat == .pond, !askedForReview, !Demo.isOn { ratingDue = true }
                 }
             }
         }
@@ -309,6 +317,11 @@ struct HomeView: View {
             saveWidgetAdds()
             watchSync.send(watchSnapshot)
             updateWidgets(widgetData)
+            // The app was closed before the rating popup got its turn after the Pond: now it does.
+            if !askedForReview, revealQueue.isEmpty, unlockedHabitats.contains(Habitat.pond.rawValue) {
+                ratingDue = true
+                DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { presentUnlockIfReady() }
+            }
             await checkFriendInvite()
         }
         .sheet(isPresented: $showRatingPrompt, onDismiss: {
@@ -343,6 +356,7 @@ struct HomeView: View {
                 motion.start()
             } else {
                 motion.pauseSensor()
+                if phase == .background { askedThisVisit = false }
             }
         }
         .onChange(of: goalReached) { _, reached in
@@ -417,7 +431,7 @@ struct HomeView: View {
     /// Saves today's progress, then unlocks Terry (first goal ever) and any habitat whose milestone is reached.
     private func checkUnlocks() {
         stats = ProgressLog.update(totals: dailyTotals(), goal: goal, earliestLog: entries.last { !$0.isBackfilled }?.date)
-        stats.addedActivity = !entries.isEmpty
+        stats.addedActivity = entries.contains { $0.isAdded(afterOnboardingAt: onboardedAt) }
         stats.friendJoined = friendJoined
         // Testing switch in Settings: pretend you already reached the first N milestones.
         for h in Habitat.allCases.prefix(BuildFlags.testingTools ? testStage : 0) {
@@ -445,9 +459,11 @@ struct HomeView: View {
             revealQueue.append(contentsOf: newOnes)
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { presentUnlockIfReady() }
         }
-        // Once, after the second goal day (and after the rating popup has had its turn):
-        // invite a friend to unlock the Jungle.
-        if !Demo.isOn, !askedForInvite, !inviteDue, askedForReview, !stats.friendJoined, stats.goalDays >= 2 {
+        // Once, after the second goal day: invite a friend to unlock the Jungle. The rating popup goes
+        // first, unless the Pond is still locked and it has nothing to follow. Never both in one visit.
+        let ratingHadItsTurn = askedForReview || !unlocked.contains(Habitat.pond.rawValue)
+        if !Demo.isOn, !askedForInvite, !inviteDue, ratingHadItsTurn, !askedThisVisit,
+           !stats.friendJoined, stats.goalDays >= 2 {
             inviteDue = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { presentUnlockIfReady() }
         }
@@ -465,12 +481,15 @@ struct HomeView: View {
         guard currentReveal == nil, !showRatingPrompt, !showInvitePrompt,
               !showShareCard, !showAdd, !showCalendar, !showFriends, !showSettings else { return }
         if !revealQueue.isEmpty {
-            currentReveal = revealQueue.removeFirst()
+            let next = revealQueue.removeFirst()
+            currentReveal = next
+            lastReveal = next
         } else if ratingDue {
             ratingDue = false
             askedForReview = true
+            askedThisVisit = true
             showRatingPrompt = true
-        } else if inviteDue {
+        } else if inviteDue, !askedThisVisit {
             inviteDue = false
             askedForInvite = true
             showInvitePrompt = true
@@ -885,7 +904,7 @@ struct HomeView: View {
             runBurst = true
         }
         DispatchQueue.main.asyncAfter(deadline: .now() + 2.8) {
-            checkUnlocks()   // the first activity ever unlocks the Pond
+            checkUnlocks()   // the first activity after onboarding unlocks the Pond
             guard id == runBurstID else { return }   // a newer add keeps her running
             runBurst = false
             bounce()

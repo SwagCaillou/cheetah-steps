@@ -7,8 +7,16 @@ enum OnboardingStep: Int, CaseIterable {
 /// Drives the onboarding pages in order, sliding each new page in from the right.
 struct OnboardingFlow: View {
     @AppStorage(Keys.hasOnboarded) private var hasOnboarded = false
-    @State private var step: OnboardingStep = Demo.shot.hasPrefix("paywall") ? .paywall
-        : (Demo.shot == "loading" ? .analyzing : .splash)
+    @State private var step: OnboardingStep = OnboardingFlow.firstStep
+
+    /// The splash, or the page the screenshot robot asked for.
+    private static var firstStep: OnboardingStep {
+        switch Demo.shot {
+        case "benefits": .benefits
+        case "loading": .analyzing
+        default: Demo.shot.hasPrefix("paywall") ? .paywall : .splash
+        }
+    }
 
     var body: some View {
         ZStack {
@@ -40,6 +48,8 @@ struct OnboardingFlow: View {
         if let following = OnboardingStep(rawValue: step.rawValue + 1) {
             step = following
         } else {
+            // The activity logged on the way here was practice: only later ones unlock the Pond.
+            UserDefaults.standard.set(Date.now.timeIntervalSince1970, forKey: Keys.onboardedAt)
             hasOnboarded = true
         }
     }

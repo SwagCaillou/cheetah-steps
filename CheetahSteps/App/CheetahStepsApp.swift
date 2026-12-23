@@ -62,7 +62,7 @@ enum Demo {
     static func prepare() {
         guard isOn else { return }
         let d = UserDefaults.standard
-        let onboardingShots = ["paywall", "paywallTrial", "paywallFeatures", "loading"]
+        let onboardingShots = ["benefits", "paywall", "paywallTrial", "paywallFeatures", "loading"]
         d.set(!onboardingShots.contains(shot), forKey: Keys.hasOnboarded)
         let premiumShots = ["homePremium", "settingsPremium"]
         d.set(premiumShots.contains(shot) || isStore || isPolish ? "premium" : "free", forKey: Keys.premiumOverride)
@@ -146,6 +146,9 @@ enum BuildFlags {
 /// UserDefaults keys shared across the app.
 enum Keys {
     static let hasOnboarded = "hasOnboarded"
+    /// When onboarding was last finished (seconds since 1970). The practice activity logged during
+    /// onboarding doesn't count for the Pond; only activities added after this moment do.
+    static let onboardedAt = "onboardedAt"
     static let dailyGoal = "dailyGoal"
     static let distanceUnit = "distanceUnit"
     static let healthConnected = "healthConnected"
@@ -168,7 +171,8 @@ enum Keys {
     static let ageGroup = "ageGroup"
     static let activityLevel = "activityLevel"
     static let mainFocus = "mainFocus"
-    /// Our "Enjoying Cheetah Steps?" popup has been shown (once, after the Pond celebration).
+    /// Our "Enjoying Cheetah Steps?" popup has been shown (once, after the Pond celebration closes,
+    /// or on the next visit if the app was closed before it could show).
     static let askedForReview = "askedForReview"
     /// The "Unlock the Jungle" invite popup has been shown on its own (once, after a couple of goal days).
     static let askedForInvite = "askedForInvite"
