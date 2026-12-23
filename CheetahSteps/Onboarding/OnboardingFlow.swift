@@ -7,8 +7,16 @@ enum OnboardingStep: Int, CaseIterable {
 /// Drives the onboarding pages in order, sliding each new page in from the right.
 struct OnboardingFlow: View {
     @AppStorage(Keys.hasOnboarded) private var hasOnboarded = false
-    @State private var step: OnboardingStep = Demo.shot.hasPrefix("paywall") ? .paywall
-        : (Demo.shot == "loading" ? .analyzing : .splash)
+    @State private var step: OnboardingStep = OnboardingFlow.firstStep
+
+    /// The splash, or the page the screenshot robot asked for.
+    private static var firstStep: OnboardingStep {
+        switch Demo.shot {
+        case "benefits": .benefits
+        case "loading": .analyzing
+        default: Demo.shot.hasPrefix("paywall") ? .paywall : .splash
+        }
+    }
 
     var body: some View {
         ZStack {

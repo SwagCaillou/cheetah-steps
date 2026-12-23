@@ -1,36 +1,55 @@
 import SwiftUI
 
-// MARK: - 7. Benefits
+// MARK: - 7. Your day with Pip
 
+/// Why moving is worth it: Pip runs from sunrise to moonrise, with one good reason to move for each
+/// part of the day. The sun, the moon and the three cards light up one after another.
 struct BenefitsView: View {
     var onNext: () -> Void
-    @State private var shown = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    /// Parts of the day that are lit: 1 = morning, 2 = afternoon too, 3 = and evening.
+    @State private var lit = 0
+    @State private var path: CGFloat = 0
+    @State private var pipIn = false
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Feel your best\nevery day")
+            Text("Move a little,\nall day long")
                 .font(.rounded(30, .heavy))
                 .multilineTextAlignment(.center)
                 .foregroundStyle(Theme.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 24)
                 .padding(.top, 40)
+            Text("Short walks add up to a better day")
+                .font(.rounded(15, .bold))
+                .multilineTextAlignment(.center)
+                .foregroundStyle(Theme.ink.opacity(0.55))
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 30)
+                .padding(.top, 8)
 
-            HStack(alignment: .top, spacing: -14) {
-                card(title: String(localized: "When sitting still"),
-                     items: [String(localized: "Afternoon energy crash"), String(localized: "Stiff back and neck"), String(localized: "Restless sleep")],
-                     good: false, color: Theme.lilac)
-                    .rotationEffect(.degrees(shown ? -4 : -12))
-                    .offset(x: shown ? 0 : -260, y: 18)
-                card(title: String(localized: "When moving with Pip"),
-                     items: [String(localized: "Steady energy all day"), String(localized: "Better mood and focus"), String(localized: "Deeper, easier sleep")],
-                     good: true, color: Theme.sprint)
-                    .rotationEffect(.degrees(shown ? 3 : 12))
-                    .offset(x: shown ? 0 : 260)
-                    .zIndex(1)
+            DayScene(lit: lit, path: path, pipIn: pipIn)
+                .frame(minHeight: 150, maxHeight: 262)
+                .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                .shadow(color: Theme.shadow.opacity(0.14), radius: 12, y: 8)
+                .padding(.horizontal, 20)
+                .padding(.top, 22)
+                .layoutPriority(1)   // full size when there's room, a little shorter on small iPhones
+
+            HStack(alignment: .top, spacing: 11) {
+                part(1, symbol: "sunrise.fill", ink: Color(red: 0.70, green: 0.38, blue: 0.04), circle: Color(red: 1.0, green: 0.84, blue: 0.60),
+                     fill: Color(red: 1.0, green: 0.94, blue: 0.85), name: String(localized: "Morning"), reason: String(localized: "Wake up your body"))
+                part(2, symbol: "sun.max.fill", ink: Color(red: 0.11, green: 0.42, blue: 0.61), circle: Color(red: 0.75, green: 0.88, blue: 0.95),
+                     fill: Color(red: 0.89, green: 0.95, blue: 0.98), name: String(localized: "Afternoon"), reason: String(localized: "Beat the slump"))
+                part(3, symbol: "moon.fill", ink: Color(red: 0.36, green: 0.33, blue: 0.69), circle: Color(red: 0.82, green: 0.80, blue: 0.95),
+                     fill: Color(red: 0.93, green: 0.91, blue: 0.98), name: String(localized: "Evening"), reason: String(localized: "Sleep more soundly"))
             }
-            .padding(.horizontal, 18)
-            .padding(.top, 30)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.horizontal, 20)
+            .padding(.top, 16)
 
-            Spacer()
+            Spacer(minLength: 14)
 
             Button("Let's move!", action: onNext)
                 .buttonStyle(PillButtonStyle())
@@ -38,44 +57,56 @@ struct BenefitsView: View {
         }
         .frame(maxWidth: .infinity)
         .background(Theme.background.ignoresSafeArea())
-        .onAppear {
-            withAnimation(.spring(response: 0.7, dampingFraction: 0.72).delay(0.15)) { shown = true }
-        }
+        .task { await play() }
     }
 
-    private func card(title: String, items: [String], good: Bool, color: Color) -> some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(title)
-                .font(.rounded(18, .heavy))
-                .foregroundStyle(.white)
+    private func part(_ number: Int, symbol: String, ink: Color, circle: Color, fill: Color, name: String, reason: String) -> some View {
+        VStack(spacing: 3) {
+            Image(systemName: symbol)
+                .font(.system(size: 19, weight: .bold))
+                .foregroundStyle(ink)
+                .frame(width: 44, height: 44)
+                .background(Circle().fill(circle))
+                .padding(.bottom, 6)
+            Text(name)
+                .font(.rounded(15, .black))
+                .foregroundStyle(Theme.ink)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+            Text(reason)
+                .font(.rounded(12.5, .bold))
+                .foregroundStyle(Theme.ink.opacity(0.6))
+                .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-            ForEach(items, id: \.self) { item in
-                HStack(alignment: .top, spacing: 6) {
-                    Image(systemName: good ? "checkmark.circle.fill" : "xmark")
-                        .font(.system(size: 12, weight: .heavy))
-                        .foregroundStyle(good ? Color.white : Color.white.opacity(0.7))
-                        .padding(.top, 2)
-                    Text(item)
-                        .font(.rounded(13, .semibold))
-                        .foregroundStyle(.white.opacity(0.95))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
             Spacer(minLength: 0)
-            Group {
-                if good {
-                    PipRunnerView(speed: 2.4)
-                } else {
-                    PipSittingView(palette: .silhouette(.white.opacity(0.55)))
-                }
-            }
-            .frame(height: 110)
-            .frame(maxWidth: .infinity)
         }
-        .padding(16)
-        .frame(width: 172, height: 330)
-        .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(color))
-        .shadow(color: color.opacity(0.35), radius: 14, y: 8)
+        .padding(.horizontal, 7)
+        .padding(.top, 14)
+        .padding(.bottom, 13)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(fill))
+        .scaleEffect(lit >= number ? 1 : 0.8)
+        .opacity(lit >= number ? 1 : 0)
+        .offset(y: lit >= number ? 0 : 14)
+    }
+
+    /// Pip runs in, then each part of the day lights up as the sun moves along its path.
+    private func play() async {
+        guard !reduceMotion, !Demo.isOn else {
+            lit = 3
+            path = 1
+            pipIn = true
+            return
+        }
+        withAnimation(.easeOut(duration: 1.3)) { pipIn = true }
+        for next in 1...3 {
+            try? await Task.sleep(for: .milliseconds(next == 1 ? 250 : 700))
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) { lit = next }
+            Haptics.soft()
+            if next < 3 {
+                withAnimation(.easeInOut(duration: 0.75).delay(0.1)) { path = CGFloat(next) / 2 }
+            }
+        }
     }
 }
 

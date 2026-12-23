@@ -62,7 +62,7 @@ enum Demo {
     static func prepare() {
         guard isOn else { return }
         let d = UserDefaults.standard
-        let onboardingShots = ["paywall", "paywallTrial", "paywallFeatures", "loading"]
+        let onboardingShots = ["benefits", "paywall", "paywallTrial", "paywallFeatures", "loading"]
         d.set(!onboardingShots.contains(shot), forKey: Keys.hasOnboarded)
         let premiumShots = ["homePremium", "settingsPremium"]
         d.set(premiumShots.contains(shot) || isStore || isPolish ? "premium" : "free", forKey: Keys.premiumOverride)
