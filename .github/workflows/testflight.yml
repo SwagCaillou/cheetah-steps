@@ -11,10 +11,15 @@ on:
         description: "Include testing switches in Settings (pretend Premium / habitats). Leave unticked for a build you send to the App Store."
         type: boolean
         default: false
+      mac:
+        description: "Kind of Mac that builds it (the app comes out the same). If a run stops after 15 minutes with \"not acquired\", GitHub has none of that kind free: run it again with the other one."
+        type: choice
+        options: [macos-26, macos-26-intel]
+        default: macos-26
 
 jobs:
   testflight:
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 45
     env:
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
