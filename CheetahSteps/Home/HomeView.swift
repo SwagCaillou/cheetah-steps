@@ -18,7 +18,7 @@ struct HomeView: View {
     @State private var carouselKind: ActivityKind? = .walking
     @State private var revealColors = false
     @State private var revealID = 0
-    @State private var showAdd = false
+    @State private var showAdd = Demo.shot == "polishAdd" || Demo.shot == "polishType"
     @State private var showSettings = Demo.shot.hasPrefix("settings")
     @State private var showPaywall = false
     @State private var runBurst = false
@@ -27,8 +27,8 @@ struct HomeView: View {
     @State private var showConfetti = false
     @State private var showShareCard = Demo.shot == "storeShare"
     @State private var cheerOnOpen = false
-    @State private var showCalendar = Demo.shot == "storeCalendar"
-    @State private var showFriends = Demo.shot == "friendsFree" || Demo.shot == "storeHabitats"
+    @State private var showCalendar = Demo.shot == "storeCalendar" || Demo.shot == "polishCalendar"
+    @State private var showFriends = Demo.shot == "friendsFree" || Demo.shot == "storeHabitats" || Demo.shot == "polishHabitats"
     /// Unlock screens waiting their turn (new friends and habitats), and the one showing now.
     @State private var revealQueue: [Reveal] = []
     @State private var currentReveal: Reveal?
@@ -226,17 +226,24 @@ struct HomeView: View {
                     .transition(.opacity)
             }
 
-            ScrollView(showsIndicators: false) {
-                VStack(spacing: 0) {
-                    topBar.simultaneousGesture(swipeNav())
-                    header.padding(.top, 6).simultaneousGesture(swipeNav())
-                    hero.simultaneousGesture(swipeNav())
-                    addControls.padding(.top, 10)
-                    weekStrip.padding(.top, 34).simultaneousGesture(swipeNav())
-                    todayLog.padding(.top, 18).simultaneousGesture(swipeNav())
-                    DailyTipsSection(onPanel: habitat != nil).padding(.top, 28)
+            ScrollViewReader { proxy in
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        topBar.simultaneousGesture(swipeNav())
+                        header.padding(.top, 10).simultaneousGesture(swipeNav())
+                        hero.simultaneousGesture(swipeNav())
+                        addControls.padding(.top, 4)
+                        weekStrip.padding(.top, 30).simultaneousGesture(swipeNav())
+                        todayLog.padding(.top, 18).simultaneousGesture(swipeNav())
+                        DailyTipsSection(onPanel: habitat != nil).padding(.top, 28).id("tips")
+                    }
+                    .padding(.bottom, 40)
                 }
-                .padding(.bottom, 40)
+                .onAppear {
+                    if Demo.shot == "polishTips" {
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { proxy.scrollTo("tips", anchor: .bottom) }
+                    }
+                }
             }
 
             if showCalendar {
@@ -482,41 +489,45 @@ struct HomeView: View {
     }
 
     private var topBar: some View {
-        HStack {
+        HStack(spacing: 0) {
             Button { openCalendar() } label: {
-            HStack(spacing: 5) {
-                Image(systemName: "flame.fill")
-                    .foregroundStyle(streak > 0 ? Theme.sprint : Theme.ink.opacity(0.3))
-                    .symbolEffect(.bounce, value: streak)
-                Text("\(streak)")
-                    .font(.rounded(15, .heavy))
-                    .foregroundStyle(Theme.ink)
-                    .contentTransition(.numericText())
+                HStack(spacing: 6) {
+                    IconView(.flame, size: 22)
+                        .saturation(streak > 0 ? 1 : 0)
+                        .opacity(streak > 0 ? 1 : 0.45)
+                    Text("\(streak)")
+                        .font(.rounded(16, .black))
+                        .foregroundStyle(Theme.ink)
+                        .contentTransition(.numericText())
+                }
+                .padding(.leading, 12)
+                .padding(.trailing, 15)
+                .frame(height: 44)
             }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 11)
-            .background(Capsule().fill(habitat == nil ? Theme.sprint.opacity(0.12) : Color.white.opacity(0.9)))
-            }
-            .buttonStyle(SquishStyle())
+            .buttonStyle(SoftButtonStyle(shape: Capsule()))
             .accessibilityLabel(Text("Calendar"))
             .accessibilityValue(Text("\(streak) day streak"))
 
-            Spacer()
+            Spacer(minLength: 8)
 
             if !isPremium {
                 Button {
                     Haptics.soft()
                     showPaywall = true
                 } label: {
-                    Label("Go Premium", systemImage: "star.fill")
-                        .font(.rounded(14, .heavy))
-                        .foregroundStyle(Theme.sprint)
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 11)
-                        .background(Capsule().fill(habitat == nil ? Theme.sprint.opacity(0.12) : Color.white.opacity(0.9)))
+                    HStack(spacing: 5) {
+                        IconView(.crown, size: 18)
+                        Text("Go Premium")
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                    }
+                    .font(.rounded(14, .heavy))
+                    .foregroundStyle(Theme.brandText)
+                    .padding(.horizontal, 12)
+                    .frame(height: 44)
                 }
-                .buttonStyle(SquishStyle())
-                Spacer()
+                .buttonStyle(SoftButtonStyle(shape: Capsule()))
+                Spacer(minLength: 8)
             }
 
             HStack(spacing: 10) {
@@ -526,19 +537,16 @@ struct HomeView: View {
                         .scaledToFit()
                         .padding(7)
                         .frame(width: 50, height: 50)
-                        .background(Circle().fill(Theme.card))
                 }
-                .buttonStyle(SquishStyle())
+                .buttonStyle(SoftButtonStyle(shape: Circle()))
                 .accessibilityLabel(Text("Friends"))
 
                 Button { showSettings = true } label: {
-                    Image(systemName: "line.3.horizontal")
-                        .font(.system(size: 18, weight: .bold))
+                    IconView(.menu, size: 26)
                         .foregroundStyle(Theme.ink)
-                        .frame(width: 44, height: 44)
-                        .background(Circle().fill(Theme.card))
+                        .frame(width: 46, height: 46)
                 }
-                .buttonStyle(SquishStyle())
+                .buttonStyle(SoftButtonStyle(shape: Circle()))
                 .accessibilityLabel(Text("Settings"))
             }
         }
@@ -546,60 +554,105 @@ struct HomeView: View {
         .padding(.top, 8)
     }
 
+    /// The steps card: today's total, the goal, and a bar made of each activity's color.
+    /// Kept small and see-through so the habitat behind it stays in view.
     private var header: some View {
-        VStack(spacing: 4) {
+        VStack(alignment: .leading, spacing: 9) {
             if goalReached {
-                Text(Self.cheer(for: .now))
-                    .font(.rounded(34, .heavy))
-                    .foregroundStyle(Theme.sprint)
-                    .transition(.scale.combined(with: .opacity))
-                Text("\(totalSteps.formatted()) steps · \(percent)% of your goal")
-                    .font(.rounded(14, .semibold))
-                    .foregroundStyle(.secondary)
-                Button { showShareCard = true } label: {
-                    Label("Share my day", systemImage: "square.and.arrow.up")
-                        .font(.rounded(14, .heavy))
-                        .foregroundStyle(Theme.sprint)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 7)
-                        .background(Capsule().fill(Theme.sprint.opacity(0.12)))
+                HStack(spacing: 8) {
+                    Text(Self.cheer(for: .now))
+                        .font(.rounded(22, .black))
+                        .foregroundStyle(Theme.brandText)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                        .transition(.scale.combined(with: .opacity))
+                    Spacer(minLength: 0)
+                    Button { showShareCard = true } label: {
+                        HStack(spacing: 5) {
+                            IconView(.share, size: 15)
+                            Text("Share")
+                        }
+                        .font(.rounded(13, .heavy))
+                        .foregroundStyle(Theme.brandText)
+                        .padding(.horizontal, 11)
+                        .frame(height: 30)
+                        .background(Capsule().fill(Theme.brandTint))
+                    }
+                    .buttonStyle(SquishStyle())
+                    .accessibilityLabel(Text("Share my day"))
                 }
-                .buttonStyle(SquishStyle())
-                .padding(.top, 4)
+                HStack(spacing: 10) {
+                    StepsBar(segments: fillSegments)
+                    Text("\(totalSteps.formatted()) steps")
+                        .font(.rounded(12, .heavy))
+                        .foregroundStyle(Theme.ink.opacity(0.6))
+                        .fixedSize()
+                }
             } else {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     Text(totalSteps.formatted())
-                        .font(.rounded(40, .heavy))
+                        .font(.rounded(30, .black))
+                        .foregroundStyle(Theme.ink)
                         .contentTransition(.numericText(value: Double(totalSteps)))
-                    Text("steps")
-                        .font(.rounded(20, .bold))
+                    Text("of \(goal.formatted()) steps")
+                        .font(.rounded(13, .bold))
+                        .foregroundStyle(Theme.ink.opacity(0.6))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    Spacer(minLength: 6)
+                    Text((Double(percent) / 100).formatted(.percent.precision(.fractionLength(0))))
+                        .font(.rounded(13, .black))
+                        .foregroundStyle(Theme.brandText)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 4)
+                        .background(Capsule().fill(Theme.brandTint))
+                        .contentTransition(.numericText())
                 }
-                .foregroundStyle(Theme.sprint)
-                Text("Activity · \(percent)% of your \(goal.formatted()) goal")
-                    .font(.rounded(14, .semibold))
-                    .foregroundStyle(.secondary)
-                    .contentTransition(.numericText())
+                HStack(spacing: 10) {
+                    StepsBar(segments: fillSegments)
+                    Text("\(max(goal - totalSteps, 0).formatted()) to go")
+                        .font(.rounded(12, .heavy))
+                        .foregroundStyle(Theme.ink.opacity(0.6))
+                        .fixedSize()
+                        .contentTransition(.numericText())
+                }
             }
         }
-        .padding(.horizontal, habitat == nil ? 0 : 20)
-        .padding(.vertical, habitat == nil ? 0 : 10)
-        .background {
-            if habitat != nil {
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .fill(Color.white.opacity(0.82))
-            }
-        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .frame(maxWidth: 300)
+        .background { stepsCardBackground }
+        .padding(.horizontal, 20)
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: totalSteps)
         .animation(.spring(response: 0.5, dampingFraction: 0.7), value: goalReached)
     }
 
+    @ViewBuilder
+    private var stepsCardBackground: some View {
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        if habitat != nil {
+            // Frosted glass: the habitat shows through, softened, so the text stays easy to read.
+            shape.fill(.ultraThinMaterial)
+                .overlay(shape.fill(Color.white.opacity(0.36)))
+                .overlay(shape.strokeBorder(Color.white.opacity(0.6), lineWidth: 1))
+                .shadow(color: Theme.shadow.opacity(0.12), radius: 10, y: 5)
+        } else {
+            shape.fill(Color.white)
+                .shadow(color: Theme.shadow.opacity(0.08), radius: 10, y: 5)
+        }
+    }
+
     private var hero: some View {
         ZStack(alignment: .bottom) {
+            // A soft shadow on the ground under the feet, so the friend stands in the scene.
+            GroundShadow(strong: habitat != nil)
+                .frame(width: 236, height: 30)
+                .offset(y: 11)
             if pipRunning { SpeedLines().frame(height: 60).offset(y: -40) }
             PipFillView(segments: fillSegments, isRunning: pipRunning, revealColors: revealColors)
-                .frame(height: 330)
+                .frame(height: 348)
                 .stickerOutline(Theme.outline.opacity(0.9), width: 2.2)
-                .shadow(color: .black.opacity(habitat == nil ? 0.06 : 0.22), radius: 10, y: 6)
+                .shadow(color: .black.opacity(habitat == nil ? 0.04 : 0.12), radius: 6, y: 3)
                 .scaleEffect(pipBounce ? 1.07 : 1, anchor: .bottom)
                 .contentShape(Rectangle())
                 .accessibilityElement()
@@ -619,7 +672,7 @@ struct HomeView: View {
                 }
         }
         .padding(.horizontal, 30)
-        .padding(.top, 14)
+        .padding(.top, 20)
         .overlay(alignment: .top) {
             if motion.isRunning {
                 Label("\(friend.name) is running with you!", systemImage: "bolt.fill")
@@ -660,8 +713,11 @@ struct HomeView: View {
                 Haptics.tap()
                 if isLocked(selectedKind) { showPaywall = true } else { showAdd = true }
             } label: {
-                Label(selectedKind.verb, systemImage: isLocked(selectedKind) ? "lock.fill" : "plus")
-                    .contentTransition(.identity)
+                HStack(spacing: 8) {
+                    if isLocked(selectedKind) { IconView(.lock, size: 21) } else { IconView(.plus, size: 18) }
+                    Text(selectedKind.verb)
+                }
+                .contentTransition(.identity)
             }
             .buttonStyle(PillButtonStyle(color: selectedKind.color, textColor: Theme.ink))
         }
@@ -677,12 +733,17 @@ struct HomeView: View {
             VStack(spacing: 5) {
                 Image(systemName: kind.symbol)
                     .font(.system(size: 21, weight: .bold))
-                    .foregroundStyle(Theme.ink.opacity(selected ? 0.85 : 0.55))
+                    .foregroundStyle(Theme.ink.opacity(selected ? 0.85 : 0.6))
                     .frame(width: 50, height: 50)
-                    .background(Circle().fill(selected ? kind.color : kind.color.opacity(0.3)))
-                    .overlay(Circle().stroke(Theme.ink.opacity(selected ? 0.12 : 0), lineWidth: 2))
+                    .background(Circle().fill(selected ? kind.color : kind.color.blended(with: .white, 0.4)))
+                    // A white ring around each button, with a soft shadow, so it reads on any habitat.
+                    .background(
+                        Circle().fill(Color.white).padding(-3.5)
+                            .shadow(color: Theme.shadow.opacity(selected ? 0.22 : 0.12),
+                                    radius: selected ? 6 : 4, y: selected ? 4 : 2)
+                    )
                     .overlay(alignment: .topTrailing) {
-                        if isLocked(kind) { LockBadge(size: 19).offset(x: 3, y: -3) }
+                        if isLocked(kind) { LockBadge(size: 20).offset(x: 6, y: -6) }
                     }
                 Text(kind.title.uppercased())
                     .font(.rounded(9, .heavy))
@@ -692,7 +753,7 @@ struct HomeView: View {
                     .background(Capsule().fill(Color.white.opacity(habitat == nil ? 0 : 0.85)))
             }
             .scaleEffect(selected ? 1.12 : 0.88)
-            .opacity(selected ? 1 : 0.8)
+            .opacity(selected ? 1 : 0.88)
             .padding(.vertical, 8)
         }
         .buttonStyle(SquishStyle())
@@ -709,14 +770,18 @@ struct HomeView: View {
                         .font(.rounded(12, .bold))
                         .foregroundStyle(isToday ? Theme.ink : .secondary)
                     ZStack {
-                        Circle().stroke(Theme.silhouette, lineWidth: 5)
-                        Circle()
-                            .trim(from: 0, to: min(value, 1))
-                            .stroke(Theme.sprint, style: StrokeStyle(lineWidth: 5, lineCap: .round))
-                            .rotationEffect(.degrees(-90))
+                        if isToday {
+                            // Today's ring is split into the colors of the activities done so far.
+                            ActivityRing(segments: fillSegments, lineWidth: 5)
+                        } else {
+                            Circle().stroke(Theme.track, lineWidth: 5)
+                            Circle()
+                                .trim(from: 0, to: min(value, 1))
+                                .stroke(Theme.sprint, style: StrokeStyle(lineWidth: 5, lineCap: .round))
+                                .rotationEffect(.degrees(-90))
+                        }
                         if value >= 1 {
-                            Image(systemName: "pawprint.fill")
-                                .font(.system(size: 12, weight: .bold))
+                            IconView(.paw, size: 15)
                                 .foregroundStyle(Theme.sprint)
                         }
                     }
@@ -728,7 +793,7 @@ struct HomeView: View {
         }
         .padding(.vertical, 16)
         .padding(.horizontal, 10)
-        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Theme.card))
+        .softCard(radius: 24)
         .padding(.horizontal, 20)
     }
 
@@ -740,13 +805,13 @@ struct HomeView: View {
                 .padding(.horizontal, 4)
 
             if health.isConnected {
-                logRow(symbol: "heart.fill", color: .pink, title: String(localized: "Apple Health"),
+                logRow(icon: .heart, color: .white, title: String(localized: "Apple Health"),
                        detail: String(localized: "\(health.todaySteps.formatted()) steps"), trailing: String(localized: "Auto"))
             } else {
                 Button {
                     Task { await health.requestAuthorization() }
                 } label: {
-                    logRow(symbol: "heart.fill", color: .pink, title: String(localized: "Connect Apple Health"),
+                    logRow(icon: .heart, color: .white, title: String(localized: "Connect Apple Health"),
                            detail: String(localized: "Count your steps automatically"), trailing: "›")
                 }
                 .buttonStyle(SquishStyle())
@@ -784,13 +849,20 @@ struct HomeView: View {
         .animation(.spring(response: 0.45, dampingFraction: 0.8), value: todayEntries.count)
     }
 
-    private func logRow(symbol: String, color: Color, title: String, detail: String, trailing: String) -> some View {
+    private func logRow(symbol: String = "", icon: AppIcon? = nil, color: Color, title: String, detail: String, trailing: String) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: symbol)
-                .font(.system(size: 16, weight: .bold))
-                .foregroundStyle(Theme.ink.opacity(0.75))
-                .frame(width: 38, height: 38)
-                .background(Circle().fill(color.opacity(0.6)))
+            Group {
+                if let icon {
+                    IconView(icon, size: 24)
+                } else {
+                    Image(systemName: symbol)
+                        .font(.system(size: 16, weight: .bold))
+                        .foregroundStyle(Theme.ink.opacity(0.75))
+                }
+            }
+            .frame(width: 38, height: 38)
+            .background(Circle().fill(icon == nil ? color.opacity(0.6) : color))
+            .overlay(Circle().stroke(Theme.lip, lineWidth: icon == nil ? 0 : 1))
             VStack(alignment: .leading, spacing: 2) {
                 Text(title).font(.rounded(15, .bold)).foregroundStyle(Theme.ink)
                 Text(detail).font(.rounded(13, .medium)).foregroundStyle(.secondary)
@@ -799,7 +871,7 @@ struct HomeView: View {
             Text(trailing).font(.rounded(13, .semibold)).foregroundStyle(.secondary)
         }
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.card))
+        .softCard(radius: 18)
     }
 
     // MARK: Actions

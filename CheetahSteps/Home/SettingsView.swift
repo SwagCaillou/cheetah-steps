@@ -41,10 +41,9 @@ struct SettingsView: View {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(Theme.ink)
-                        .frame(width: 38, height: 38)
-                        .background(Circle().fill(Theme.card))
+                        .frame(width: 40, height: 40)
                 }
-                .buttonStyle(SquishStyle())
+                .buttonStyle(SoftButtonStyle(shape: Circle()))
                 .accessibilityLabel("Back")
                 Spacer()
                 Text("Settings")

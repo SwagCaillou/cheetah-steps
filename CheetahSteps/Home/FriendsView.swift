@@ -17,7 +17,7 @@ struct FriendsView: View {
     @AppStorage(Keys.unlockedHabitats) private var unlockedHabitatsRaw = ""
     @AppStorage(Keys.isPremium) private var isPremium = false
 
-    @State private var tab: Tab = Demo.shot == "storeHabitats" ? .habitats : .friends
+    @State private var tab: Tab = Demo.shot == "storeHabitats" || Demo.shot == "polishHabitats" ? .habitats : .friends
     @State private var showPaywall = false
     @State private var showShare = false
     @State private var showInvitePrompt = false
@@ -44,10 +44,9 @@ struct FriendsView: View {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 16, weight: .bold))
                         .foregroundStyle(Theme.ink)
-                        .frame(width: 38, height: 38)
-                        .background(Circle().fill(Theme.card))
+                        .frame(width: 40, height: 40)
                 }
-                .buttonStyle(SquishStyle())
+                .buttonStyle(SoftButtonStyle(shape: Circle()))
                 Spacer()
             }
             .padding(.horizontal, 20)
@@ -142,7 +141,7 @@ struct FriendsView: View {
             }
         }
         .padding(4)
-        .background(Capsule().fill(Theme.card))
+        .background(Capsule().fill(Theme.track))
         .zIndex(1)
     }
 
@@ -190,10 +189,7 @@ struct FriendsView: View {
             .padding(.vertical, 16)
             .padding(.horizontal, 8)
             .frame(maxWidth: .infinity)
-            .background(
-                RoundedRectangle(cornerRadius: 26, style: .continuous)
-                    .fill(selected ? Theme.sprint.opacity(0.12) : Theme.card)
-            )
+            .softCard(fill: selected ? Theme.brandTint : .white)
             .overlay(
                 RoundedRectangle(cornerRadius: 26, style: .continuous)
                     .stroke(Theme.sprint, lineWidth: selected ? 3 : 0)
@@ -202,10 +198,9 @@ struct FriendsView: View {
                 if needsPremium {
                     LockBadge(size: 26).padding(10)
                 } else if !unlocked {
-                    Image(systemName: "lock.fill")
-                        .font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(Theme.ink.opacity(0.3))
-                        .padding(14)
+                    IconView(.lock, size: 22)
+                        .opacity(0.55)
+                        .padding(12)
                 } else if friend == .terry && !terrySeen {
                     Text("NEW")
                         .font(.rounded(11, .black))
@@ -237,17 +232,18 @@ struct FriendsView: View {
         .padding(.vertical, 16)
         .padding(.horizontal, 8)
         .frame(maxWidth: .infinity)
-        .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Theme.card))
+        .softCard()
         .overlay(alignment: .topTrailing) {
-            Image(systemName: "lock.fill")
-                .font(.system(size: 15, weight: .bold))
-                .foregroundStyle(Theme.ink.opacity(0.3))
-                .padding(14)
+            IconView(.lock, size: 22)
+                .opacity(0.55)
+                .padding(12)
         }
     }
 
     // MARK: Habitats
 
+    /// A habitat as a little postcard: the picture fills the card, with its name and status on
+    /// a soft dark fade at the bottom. Locked ones are grey with a lock and a progress bar.
     private func habitatCard(_ habitat: Habitat) -> some View {
         let earned = unlockedHabitats.contains(habitat.rawValue)
         // Habitats are earned with milestones, then need Premium to use (except Pond and Jungle).
@@ -255,6 +251,8 @@ struct FriendsView: View {
         let unlocked = earned && !needsPremium
         let selected = unlocked && habitatRaw == habitat.rawValue
         let progress = min(Double(habitat.current(stats)) / Double(max(habitat.target, 1)), 1)
+        let shape = RoundedRectangle(cornerRadius: 26, style: .continuous)
+        let fade = Color(red: 0.18, green: 0.09, blue: 0.03)
         return Button {
             if needsPremium { Haptics.soft(); showPaywall = true; return }
             // The Jungle unlocks with a friend's invite, so its locked card opens the share sheet.
@@ -266,82 +264,90 @@ struct FriendsView: View {
                 habitatRaw = selected ? "" : habitat.rawValue
             }
         } label: {
-            VStack(alignment: .leading, spacing: 0) {
-                Color.clear
-                    .frame(height: 128)
-                    .overlay {
-                        // The picture is taller than the card, so it must not take part in touches:
-                        // its overflow used to sit on top of the tab buttons above.
-                        HabitatScene(habitat: habitat, animated: false, focusY: 0.62, small: true)
-                            .saturation(earned ? 1 : 0)
-                            .allowsHitTesting(false)
-                    }
-                    .overlay {
-                        if !earned { Color(red: 0.9, green: 0.9, blue: 0.91).opacity(0.85) }
-                    }
-                    .clipShape(Rectangle())
-                    .contentShape(Rectangle())
-                    .overlay(alignment: .topTrailing) {
-                        if needsPremium {
-                            LockBadge(size: 26).padding(10)
-                        } else if !unlocked {
-                            Image(systemName: "lock.fill")
-                                .font(.system(size: 15, weight: .bold))
-                                .foregroundStyle(Theme.ink.opacity(0.35))
-                                .padding(12)
-                        } else if selected {
-                            Image(systemName: "checkmark.circle.fill")
-                                .font(.system(size: 22, weight: .bold))
-                                .foregroundStyle(.white, Theme.sprint)
-                                .padding(10)
-                        }
-                    }
-
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(habitat.name)
-                        .font(.rounded(17, .black))
-                        .foregroundStyle(earned ? Theme.ink : Theme.ink.opacity(0.4))
-                    if needsPremium {
-                        Text("Earned · Premium")
-                            .font(.rounded(12, .bold))
-                            .foregroundStyle(Theme.sprint)
-                    } else if unlocked {
-                        Text(selected ? String(localized: "Tap again to remove") : String(localized: "Unlocked"))
-                            .font(.rounded(12, .bold))
-                            .foregroundStyle(selected ? Theme.sprint : Theme.ink.opacity(0.5))
-                    } else {
-                        Text(habitat.milestone)
-                            .font(.rounded(12, .bold))
-                            .foregroundStyle(Theme.ink.opacity(0.5))
-                            .fixedSize(horizontal: false, vertical: true)
-                        GeometryReader { geo in
-                            ZStack(alignment: .leading) {
-                                Capsule().fill(Theme.ink.opacity(0.08))
-                                Capsule().fill(Theme.sprint)
-                                    .frame(width: max(geo.size.width * progress, progress > 0 ? 6 : 0))
-                            }
-                        }
-                        .frame(height: 6)
-                        .padding(.top, 5)
-                        Text(habitat.progressText(stats))
-                            .font(.rounded(11, .heavy))
-                            .foregroundStyle(Theme.ink.opacity(0.4))
-                            .fixedSize(horizontal: false, vertical: true)
+            Color.clear
+                .frame(height: 232)
+                .overlay {
+                    // The picture is taller than the card, so it must not take part in touches:
+                    // its overflow used to sit on top of the tab buttons above.
+                    HabitatScene(habitat: habitat, animated: false, focusY: 0.62, small: true)
+                        .saturation(earned ? 1 : 0)
+                        .allowsHitTesting(false)
+                }
+                .overlay {
+                    if !earned { Color(red: 0.16, green: 0.13, blue: 0.11).opacity(0.35) }
+                }
+                .overlay {
+                    LinearGradient(stops: [.init(color: fade.opacity(0.84), location: 0),
+                                           .init(color: fade.opacity(0.5), location: 0.3),
+                                           .init(color: fade.opacity(0), location: 0.6)],
+                                   startPoint: .bottom, endPoint: .top)
+                }
+                .overlay {
+                    if !earned {
+                        IconView(.lock, size: 26)
+                            .frame(width: 50, height: 50)
+                            .background(Circle().fill(Color.white.opacity(0.92)))
+                            .shadow(color: .black.opacity(0.2), radius: 6, y: 3)
+                            .offset(y: -30)
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: 92, alignment: .topLeading)
-                .padding(.horizontal, 12)
-                .padding(.vertical, 10)
-            }
-            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Theme.card))
-            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
-            .overlay(
-                RoundedRectangle(cornerRadius: 24, style: .continuous)
-                    .stroke(Theme.sprint, lineWidth: selected ? 3 : 0)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+                .overlay(alignment: .bottomLeading) {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(habitat.name)
+                            .font(.rounded(18, .black))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.75)
+                        if needsPremium {
+                            Text("Earned · Premium")
+                                .font(.rounded(12, .heavy))
+                        } else if unlocked {
+                            Text(selected ? String(localized: "In use") : String(localized: "Unlocked"))
+                                .font(.rounded(12, .heavy))
+                        } else {
+                            Text(habitat.milestone)
+                                .font(.rounded(12, .heavy))
+                                .fixedSize(horizontal: false, vertical: true)
+                            GeometryReader { geo in
+                                ZStack(alignment: .leading) {
+                                    Capsule().fill(Color.white.opacity(0.3))
+                                    Capsule().fill(Color.white)
+                                        .frame(width: max(geo.size.width * progress, progress > 0 ? 6 : 0))
+                                }
+                            }
+                            .frame(height: 6)
+                            .padding(.top, 4)
+                            Text(habitat.progressText(stats))
+                                .font(.rounded(11, .heavy))
+                                .opacity(0.85)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+                    .foregroundStyle(.white)
+                    .shadow(color: .black.opacity(0.35), radius: 3, y: 1)
+                    .padding(.horizontal, 13)
+                    .padding(.bottom, 12)
+                }
+                .overlay(alignment: .topTrailing) {
+                    if needsPremium {
+                        LockBadge(size: 28).padding(10)
+                    } else if selected {
+                        IconView(.check, size: 16)
+                            .foregroundStyle(.white)
+                            .frame(width: 30, height: 30)
+                            .background(Circle().fill(Theme.sprint))
+                            .overlay(Circle().stroke(Color.white, lineWidth: 2))
+                            .padding(10)
+                    }
+                }
+                .clipShape(shape)
+                .overlay(shape.strokeBorder(selected ? Theme.sprint : Color.white.opacity(0.5),
+                                            lineWidth: selected ? 3 : 1))
+                .shadow(color: Theme.shadow.opacity(0.14), radius: 10, y: 6)
+                .contentShape(shape)
         }
         .buttonStyle(SquishStyle())
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 }
 

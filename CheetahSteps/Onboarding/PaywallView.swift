@@ -539,11 +539,11 @@ struct LockBadge: View {
     var size: CGFloat = 20
 
     var body: some View {
-        Image(systemName: "lock.fill")
-            .font(.system(size: size * 0.5, weight: .bold))
-            .foregroundStyle(.white)
+        IconView(.lock, size: size * 0.74)
             .frame(width: size, height: size)
-            .background(Circle().fill(Theme.ink))
-            .overlay(Circle().stroke(.white, lineWidth: 1.5))
+            .background(Circle().fill(Color.white))
+            .overlay(Circle().stroke(Theme.lip, lineWidth: 1))
+            .shadow(color: Theme.shadow.opacity(0.2), radius: 3, y: 1.5)
+            .accessibilityLabel(Text("Premium"))
     }
 }
