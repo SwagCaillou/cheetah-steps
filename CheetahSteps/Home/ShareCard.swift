@@ -211,6 +211,7 @@ struct ShareCardView: View {
                     .interpolation(.high)
                     .scaledToFit()
                     .frame(height: 50)
+                    .layoutPriority(1)   // next to long texts the letters get smaller, not the friend
                 VStack(alignment: .leading, spacing: 1) {
                     HStack(alignment: .firstTextBaseline, spacing: 1) {
                         Text("\(data.percent)")
@@ -230,8 +231,8 @@ struct ShareCardView: View {
                     }
                 }
                 .lineLimit(1)
-                .fixedSize()
-                Spacer(minLength: 4)
+                .minimumScaleFactor(0.7)
+                Spacer(minLength: 0)
                 smallActivityIcons
             }
             .padding(.vertical, 10)
