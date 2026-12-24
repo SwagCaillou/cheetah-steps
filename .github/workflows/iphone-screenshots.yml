@@ -113,6 +113,10 @@ jobs:
             sleep $((WAIT + 30))
             sim io "$UDID" screenshot "shots/$1.png"
           }
+          # The first start after installing is by far the slowest: its picture would be taken before
+          # everything has faded in. So that one doesn't count.
+          ONLY="" shoot welcome en first-start
+          rm -f shots/first-start.png
           case "${{ matrix.set }}" in
             english)
               for screen in welcome firstSteps health reminders goalCalculator benefits loading paywall paywallTrial paywallFeatures homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock polishHome polishGoal polishAdd polishType polishCalendar polishHabitats polishTips polishShare shareFree polishStory sale saleFull; do
