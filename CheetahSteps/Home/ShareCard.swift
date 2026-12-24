@@ -37,6 +37,18 @@ struct ShareCardView: View {
     private var habitat: Habitat? { data.habitat }
     private var dark: Bool { data.habitat?.isDark ?? false }
 
+    /// Gold on the plain card. On a habitat's colorful sky that can't be read, so there it's dark (or white at night).
+    private var dateColor: Color {
+        guard let habitat else { return Theme.goldDeep }
+        return habitat.isDark ? .white.opacity(0.85) : Theme.ink.opacity(0.75)
+    }
+
+    /// The app's name at the bottom, readable on light and dark ground.
+    private var footerColor: Color {
+        guard let habitat else { return Theme.ink.opacity(0.55) }
+        return habitat.hasDarkGround ? .white.opacity(0.95) : Theme.ink.opacity(0.75)
+    }
+
     private struct TightLabelStyle: LabelStyle {
         func makeBody(configuration: Configuration) -> some View {
             HStack(spacing: 3) { configuration.icon; configuration.title }
@@ -63,7 +75,7 @@ struct ShareCardView: View {
             Text(data.date.formatted(.dateTime.weekday(.wide).month(.abbreviated).day()).uppercased())
                 .font(.rounded(13, .heavy))
                 .kerning(1.5)
-                .foregroundStyle(dark ? Color.white.opacity(0.85) : Theme.goldDeep)
+                .foregroundStyle(dateColor)
             Text(ShareCardData.phrase(for: data.date))
                 .font(.rounded(25, .black))
                 .multilineTextAlignment(.center)
@@ -78,7 +90,7 @@ struct ShareCardView: View {
         Text("CHEETAH STEPS")
             .font(.rounded(11, .heavy))
             .kerning(1)
-            .foregroundStyle(dark ? Color.white.opacity(0.9) : Theme.ink.opacity(0.35))
+            .foregroundStyle(footerColor)
             .padding(.bottom, 18)
     }
 

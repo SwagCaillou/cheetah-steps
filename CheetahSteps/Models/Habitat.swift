@@ -30,6 +30,8 @@ enum Habitat: String, CaseIterable, Identifiable {
 
     /// Dark skies need light text on top.
     var isDark: Bool { self == .night }
+    /// Dark ground needs light text at the bottom.
+    var hasDarkGround: Bool { self == .savanna || self == .jungle || self == .night }
 
     // MARK: Milestones (change the numbers here)
 
