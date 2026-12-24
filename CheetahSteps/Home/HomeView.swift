@@ -358,6 +358,13 @@ struct HomeView: View {
             // After Pip's little run, and after anything the new activity unlocked.
             if !open { DispatchQueue.main.asyncAfter(deadline: .now() + 4) { presentUnlockIfReady() } }
         }
+        .onChange(of: showPaywall) { _, open in
+            if open {
+                popupThisVisit = true   // Pip's deal doesn't chase someone who has just closed the paywall.
+            } else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
+            }
+        }
         .onChange(of: friendRaw) { _, _ in
             ProgressLog.recordFriend(friend)
             checkUnlocks()
