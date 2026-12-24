@@ -1,0 +1,117 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "/ %@" : {
+
+    },
+    "%@ steps" : {
+
+    },
+    "%@ to go" : {
+
+    },
+    "%lld%% · %@ steps" : {
+
+    },
+    "%lld%% of %@" : {
+
+    },
+    "+1 km" : {
+
+    },
+    "+1 mi" : {
+
+    },
+    "+10 min" : {
+
+    },
+    "Activity" : {
+
+    },
+    "Add a short walk, run or dance without opening the app." : {
+
+    },
+    "Adds a short activity to today's steps." : {
+
+    },
+    "Cheetah Steps" : {
+
+    },
+    "CYCLE" : {
+
+    },
+    "Cycling" : {
+
+    },
+    "DANCE" : {
+
+    },
+    "Dancing" : {
+
+    },
+    "Goal reached!" : {
+
+    },
+    "Kilometers (km)" : {
+
+    },
+    "Miles (mi)" : {
+
+    },
+    "More" : {
+
+    },
+    "of %@ steps" : {
+
+    },
+    "Pip at home" : {
+
+    },
+    "Pip in your habitat with today's steps and streak." : {
+
+    },
+    "Pip's progress" : {
+
+    },
+    "Premium" : {
+
+    },
+    "Quick add" : {
+
+    },
+    "Quick add activity" : {
+
+    },
+    "RUN" : {
+
+    },
+    "Running" : {
+
+    },
+    "Steps" : {
+      "extractionState" : "stale"
+    },
+    "SWIM" : {
+
+    },
+    "Swimming" : {
+
+    },
+    "Today" : {
+
+    },
+    "Today's steps and how close you are to your goal." : {
+
+    },
+    "Unlock this widget with Premium" : {
+
+    },
+    "WALK" : {
+
+    },
+    "Walking" : {
+
+    }
+  },
+  "version" : "1.0"
+}

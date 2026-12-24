@@ -1,0 +1,66 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ steps" : {
+
+    },
+    "%lld%% · %@ steps" : {
+
+    },
+    "%lld%% of %@" : {
+
+    },
+    "Cheetah Steps" : {
+
+    },
+    "CYCLE" : {
+
+    },
+    "Cycling" : {
+
+    },
+    "DANCE" : {
+
+    },
+    "Dancing" : {
+
+    },
+    "Kilometers (km)" : {
+
+    },
+    "Miles (mi)" : {
+
+    },
+    "Pip's progress" : {
+
+    },
+    "Premium" : {
+
+    },
+    "RUN" : {
+
+    },
+    "Running" : {
+
+    },
+    "Steps" : {
+
+    },
+    "SWIM" : {
+
+    },
+    "Swimming" : {
+
+    },
+    "Today's steps and how close you are to your goal." : {
+
+    },
+    "WALK" : {
+
+    },
+    "Walking" : {
+
+    }
+  },
+  "version" : "1.0"
+}

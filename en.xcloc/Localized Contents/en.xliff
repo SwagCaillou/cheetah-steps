@@ -1,0 +1,3114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.2" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 http://docs.oasis-open.org/xliff/v1.2/os/xliff-core-1.2-strict.xsd">
+  <file original="CheetahSteps/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Cheetah Steps</source>
+        <target state="new">Cheetah Steps</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>CheetahSteps</source>
+        <target state="new">CheetahSteps</target>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NSHealthShareUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.</source>
+        <target state="new">Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.</target>
+        <note>Privacy - Health Share Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthUpdateUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps can save the walks and runs you log by hand to Apple Health.</source>
+        <target state="new">Cheetah Steps can save the walks and runs you log by hand to Apple Health.</target>
+        <note>Privacy - Health Update Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSMotionUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps uses motion activity to notice when you are running, so Pip can run with you.</source>
+        <target state="new">Cheetah Steps uses motion activity to notice when you are running, so Pip can run with you.</target>
+        <note>Privacy - Motion Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSPhotoLibraryAddUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps saves your share card to your photos when you ask it to.</source>
+        <target state="new">Cheetah Steps saves your share card to your photos when you ask it to.</target>
+        <note>Privacy - Photo Library Additions Usage Description</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="CheetahSteps/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="" xml:space="preserve">
+        <source/>
+        <target state="new"/>
+        <note/>
+      </trans-unit>
+      <trans-unit id="&quot;Real&quot; uses what you bought in TestFlight (test purchases are free)." xml:space="preserve">
+        <source>"Real" uses what you bought in TestFlight (test purchases are free).</source>
+        <target state="new">"Real" uses what you bought in TestFlight (test purchases are free).</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="$0.00 due now" xml:space="preserve">
+        <source>$0.00 due now</source>
+        <target state="new">$0.00 due now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%" xml:space="preserve">
+        <source>%</source>
+        <target state="new">%</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ %@" xml:space="preserve">
+        <source>%@ %@</source>
+        <target state="new">%@ %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ a month" xml:space="preserve">
+        <source>%@ a month</source>
+        <target state="new">%@ a month</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ free, then %@/month" xml:space="preserve">
+        <source>%@ free, then %@/month</source>
+        <target state="new">%@ free, then %@/month</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ is running with you!" xml:space="preserve">
+        <source>%@ is running with you!</source>
+        <target state="new">%@ is running with you!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ isn't on this iPhone" xml:space="preserve">
+        <source>%@ isn't on this iPhone</source>
+        <target state="new">%@ isn't on this iPhone</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ more steps today keeps it going!" xml:space="preserve">
+        <source>%@ more steps today keeps it going!</source>
+        <target state="new">%@ more steps today keeps it going!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ more steps today starts a streak!" xml:space="preserve">
+        <source>%@ more steps today starts a streak!</source>
+        <target state="new">%@ more steps today starts a streak!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ of %@ goal days" xml:space="preserve">
+        <source>%@ of %@ goal days</source>
+        <target state="new">%@ of %@ goal days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ of %@ steps" xml:space="preserve">
+        <source>%@ of %@ steps</source>
+        <target state="new">%@ of %@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ steps" xml:space="preserve">
+        <source>%@ steps</source>
+        <target state="new">%@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ steps · %lld%%" xml:space="preserve">
+        <source>%@ steps · %lld%%</source>
+        <target state="new">%@ steps · %lld%%</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ steps · %lld%% of your goal" xml:space="preserve">
+        <source>%@ steps · %lld%% of your goal</source>
+        <target state="new">%@ steps · %lld%% of your goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ to go" xml:space="preserve">
+        <source>%@ to go</source>
+        <target state="new">%@ to go</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ will join you on the home screen and on your share card." xml:space="preserve">
+        <source>%@ will join you on the home screen and on your share card.</source>
+        <target state="new">%@ will join you on the home screen and on your share card.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · no subscription" xml:space="preserve">
+        <source>%@ · no subscription</source>
+        <target state="new">%@ · no subscription</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ · ≈%@ steps" xml:space="preserve">
+        <source>%@ · ≈%@ steps</source>
+        <target state="new">%@ · ≈%@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ — Pip is %lld%% full" xml:space="preserve">
+        <source>%@ — Pip is %lld%% full</source>
+        <target state="new">%@ — Pip is %lld%% full</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@/month. Renews automatically until you cancel in Settings." xml:space="preserve">
+        <source>%@/month. Renews automatically until you cancel in Settings.</source>
+        <target state="new">%@/month. Renews automatically until you cancel in Settings.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld" xml:space="preserve">
+        <source>%lld</source>
+        <target state="new">%lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld day streak" xml:space="preserve">
+        <source>%lld day streak</source>
+        <target state="new">%lld day streak</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld days" xml:space="preserve">
+        <source>%lld days</source>
+        <target state="new">%lld days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld min" xml:space="preserve">
+        <source>%lld min</source>
+        <target state="new">%lld min</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld of %lld days in a row with Pip" xml:space="preserve">
+        <source>%lld of %lld days in a row with Pip</source>
+        <target state="new">%lld of %lld days in a row with Pip</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%% OFF" xml:space="preserve">
+        <source>%lld%% OFF</source>
+        <target state="new">%lld%% OFF</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%% of %@" xml:space="preserve">
+        <source>%lld%% of %@</source>
+        <target state="new">%lld%% of %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%% · %@ steps" xml:space="preserve">
+        <source>%lld%% · %@ steps</source>
+        <target state="new">%lld%% · %@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld-day streak" xml:space="preserve">
+        <source>%lld-day streak</source>
+        <target state="new">%lld-day streak</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld-day streak with Pip" xml:space="preserve">
+        <source>%lld-day streak with Pip</source>
+        <target state="new">%lld-day streak with Pip</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld/%lld" xml:space="preserve">
+        <source>%lld/%lld</source>
+        <target state="new">%lld/%lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="+1 km" xml:space="preserve">
+        <source>+1 km</source>
+        <target state="new">+1 km</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="+1 mi" xml:space="preserve">
+        <source>+1 mi</source>
+        <target state="new">+1 mi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="+10 min" xml:space="preserve">
+        <source>+10 min</source>
+        <target state="new">+10 min</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="/ %@" xml:space="preserve">
+        <source>/ %@</source>
+        <target state="new">/ %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="2,000 steps to go!" xml:space="preserve">
+        <source>2,000 steps to go!</source>
+        <target state="new">2,000 steps to go!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="3 new tips every day" xml:space="preserve">
+        <source>3 new tips every day</source>
+        <target state="new">3 new tips every day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="5 activities fill Pip with color" xml:space="preserve">
+        <source>5 activities fill Pip with color</source>
+        <target state="new">5 activities fill Pip with color</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="5 activities to track" xml:space="preserve">
+        <source>5 activities to track</source>
+        <target state="new">5 activities to track</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="6 habitats to explore" xml:space="preserve">
+        <source>6 habitats to explore</source>
+        <target state="new">6 habitats to explore</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="9:41" xml:space="preserve">
+        <source>9:41</source>
+        <target state="new">9:41</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="55+ healthy tips" xml:space="preserve">
+        <source>55+ healthy tips</source>
+        <target state="new">55+ healthy tips</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="60 and up" xml:space="preserve">
+        <source>60 and up</source>
+        <target state="new">60 and up</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="60% OFF" xml:space="preserve">
+        <source>60% OFF</source>
+        <target state="new">60% OFF</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="?" xml:space="preserve">
+        <source>?</source>
+        <target state="new">?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="???" xml:space="preserve">
+        <source>???</source>
+        <target state="new">???</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A brighter mood" xml:space="preserve">
+        <source>A brighter mood</source>
+        <target state="new">A brighter mood</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A brisk walk beats the afternoon slump" xml:space="preserve">
+        <source>A brisk walk beats the afternoon slump</source>
+        <target state="new">A brisk walk beats the afternoon slump</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A friend joins with your invite code" xml:space="preserve">
+        <source>A friend joins with your invite code</source>
+        <target state="new">A friend joins with your invite code</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="A quick walk before lunch?" xml:space="preserve">
+        <source>A quick walk before lunch?</source>
+        <target state="new">A quick walk before lunch?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="ADD %@" xml:space="preserve">
+        <source>ADD %@</source>
+        <target state="new">ADD %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Active days help you sleep more soundly" xml:space="preserve">
+        <source>Active days help you sleep more soundly</source>
+        <target state="new">Active days help you sleep more soundly</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Activities" xml:space="preserve">
+        <source>Activities</source>
+        <target state="new">Activities</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Activity" xml:space="preserve">
+        <source>Activity</source>
+        <target state="new">Activity</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Activity · %lld%% of your %@ goal" xml:space="preserve">
+        <source>Activity · %lld%% of your %@ goal</source>
+        <target state="new">Activity · %lld%% of your %@ goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add" xml:space="preserve">
+        <source>Add</source>
+        <target state="new">Add</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add a short walk, run or dance without opening the app." xml:space="preserve">
+        <source>Add a short walk, run or dance without opening the app.</source>
+        <target state="new">Add a short walk, run or dance without opening the app.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add a walk you forgot or fix an earlier day" xml:space="preserve">
+        <source>Add a walk you forgot or fix an earlier day</source>
+        <target state="new">Add a walk you forgot or fix an earlier day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add activities from your wrist, plus a Pip face badge" xml:space="preserve">
+        <source>Add activities from your wrist, plus a Pip face badge</source>
+        <target state="new">Add activities from your wrist, plus a Pip face badge</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add activity" xml:space="preserve">
+        <source>Add activity</source>
+        <target state="new">Add activity</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add missed" xml:space="preserve">
+        <source>Add missed</source>
+        <target state="new">Add missed</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add your first activity" xml:space="preserve">
+        <source>Add your first activity</source>
+        <target state="new">Add your first activity</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Adding activities from your wrist, the watch face badge and the goal cheer are part of Premium. Unlock it in Cheetah Steps on your iPhone." xml:space="preserve">
+        <source>Adding activities from your wrist, the watch face badge and the goal cheer are part of Premium. Unlock it in Cheetah Steps on your iPhone.</source>
+        <target state="new">Adding activities from your wrist, the watch face badge and the goal cheer are part of Premium. Unlock it in Cheetah Steps on your iPhone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Adding from your wrist, the watch face badge and the goal cheer are part of Premium." xml:space="preserve">
+        <source>Adding from your wrist, the watch face badge and the goal cheer are part of Premium.</source>
+        <target state="new">Adding from your wrist, the watch face badge and the goal cheer are part of Premium.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Adds a short activity to today's steps." xml:space="preserve">
+        <source>Adds a short activity to today's steps.</source>
+        <target state="new">Adds a short activity to today's steps.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Afternoon slump? A 10 minute stroll gets Pip's tail wagging." xml:space="preserve">
+        <source>Afternoon slump? A 10 minute stroll gets Pip's tail wagging.</source>
+        <target state="new">Afternoon slump? A 10 minute stroll gets Pip's tail wagging.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Age" xml:space="preserve">
+        <source>Age</source>
+        <target state="new">Age</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="All 5 activities" xml:space="preserve">
+        <source>All 5 activities</source>
+        <target state="new">All 5 activities</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="All 6 habitats" xml:space="preserve">
+        <source>All 6 habitats</source>
+        <target state="new">All 6 habitats</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Apple Health" xml:space="preserve">
+        <source>Apple Health</source>
+        <target state="new">Apple Health</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Apple Health: Cheetah Steps only reads your step count, to fill Pip. You can turn this off any time in the Health app under Sharing › Apps." xml:space="preserve">
+        <source>Apple Health: Cheetah Steps only reads your step count, to fill Pip. You can turn this off any time in the Health app under Sharing › Apps.</source>
+        <target state="new">Apple Health: Cheetah Steps only reads your step count, to fill Pip. You can turn this off any time in the Health app under Sharing › Apps.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Apple Watch" xml:space="preserve">
+        <source>Apple Watch</source>
+        <target state="new">Apple Watch</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Apple Watch app" xml:space="preserve">
+        <source>Apple Watch app</source>
+        <target state="new">Apple Watch app</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Apple couldn't confirm this purchase. Please try again." xml:space="preserve">
+        <source>Apple couldn't confirm this purchase. Please try again.</source>
+        <target state="new">Apple couldn't confirm this purchase. Please try again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Auto" xml:space="preserve">
+        <source>Auto</source>
+        <target state="new">Auto</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Average %@ steps a day" xml:space="preserve">
+        <source>Average %@ steps a day</source>
+        <target state="new">Average %@ steps a day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Back" xml:space="preserve">
+        <source>Back</source>
+        <target state="new">Back</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Beach" xml:space="preserve">
+        <source>Beach</source>
+        <target state="new">Beach</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Become a Pip pack leader!" xml:space="preserve">
+        <source>Become a Pip pack leader!</source>
+        <target state="new">Become a Pip pack leader!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Build up to a 5K and beyond" xml:space="preserve">
+        <source>Build up to a 5K and beyond</source>
+        <target state="new">Build up to a 5K and beyond</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Burn a little extra every day" xml:space="preserve">
+        <source>Burn a little extra every day</source>
+        <target state="new">Burn a little extra every day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CHEETAH STEPS" xml:space="preserve">
+        <source>CHEETAH STEPS</source>
+        <target state="new">CHEETAH STEPS</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CONTINUE" xml:space="preserve">
+        <source>CONTINUE</source>
+        <target state="new">CONTINUE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CUSTOM GOAL" xml:space="preserve">
+        <source>CUSTOM GOAL</source>
+        <target state="new">CUSTOM GOAL</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CYCLE" xml:space="preserve">
+        <source>CYCLE</source>
+        <target state="new">CYCLE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Calculate your goal" xml:space="preserve">
+        <source>Calculate your goal</source>
+        <target state="new">Calculate your goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Calendar" xml:space="preserve">
+        <source>Calendar</source>
+        <target state="new">Calendar</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel" xml:space="preserve">
+        <source>Cancel</source>
+        <target state="new">Cancel</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cancel any time" xml:space="preserve">
+        <source>Cancel any time</source>
+        <target state="new">Cancel any time</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Change it, or work it out again from your age, activity and focus" xml:space="preserve">
+        <source>Change it, or work it out again from your age, activity and focus</source>
+        <target state="new">Change it, or work it out again from your age, activity and focus</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Checking..." xml:space="preserve">
+        <source>Checking...</source>
+        <target state="new">Checking...</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cheetah Steps" xml:space="preserve">
+        <source>Cheetah Steps</source>
+        <target state="new">Cheetah Steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cheetah Steps %@" xml:space="preserve">
+        <source>Cheetah Steps %@</source>
+        <target state="new">Cheetah Steps %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose %@" xml:space="preserve">
+        <source>Choose %@</source>
+        <target state="new">Choose %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose %@?" xml:space="preserve">
+        <source>Choose %@?</source>
+        <target state="new">Choose %@?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Choose your units" xml:space="preserve">
+        <source>Choose your units</source>
+        <target state="new">Choose your units</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close" xml:space="preserve">
+        <source>Close</source>
+        <target state="new">Close</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close Cheetah Steps and open it again to see it in your new language." xml:space="preserve">
+        <source>Close Cheetah Steps and open it again to see it in your new language.</source>
+        <target state="new">Close Cheetah Steps and open it again to see it in your new language.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Close and continue for free" xml:space="preserve">
+        <source>Close and continue for free</source>
+        <target state="new">Close and continue for free</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Come walk with me and Pip the cheetah in Cheetah Steps! Here's my invite:" xml:space="preserve">
+        <source>Come walk with me and Pip the cheetah in Cheetah Steps! Here's my invite:</source>
+        <target state="new">Come walk with me and Pip the cheetah in Cheetah Steps! Here's my invite:</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Coming soon" xml:space="preserve">
+        <source>Coming soon</source>
+        <target state="new">Coming soon</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Common goal" xml:space="preserve">
+        <source>Common goal</source>
+        <target state="new">Common goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Connect" xml:space="preserve">
+        <source>Connect</source>
+        <target state="new">Connect</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Connect Apple Health" xml:space="preserve">
+        <source>Connect Apple Health</source>
+        <target state="new">Connect Apple Health</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Connect Apple Health and your steps fill Pip automatically. Allow Motion and Pip runs along whenever you do." xml:space="preserve">
+        <source>Connect Apple Health and your steps fill Pip automatically. Allow Motion and Pip runs along whenever you do.</source>
+        <target state="new">Connect Apple Health and your steps fill Pip automatically. Allow Motion and Pip runs along whenever you do.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Connected" xml:space="preserve">
+        <source>Connected</source>
+        <target state="new">Connected</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't check the code. Make sure you're online and try again." xml:space="preserve">
+        <source>Couldn't check the code. Make sure you're online and try again.</source>
+        <target state="new">Couldn't check the code. Make sure you're online and try again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Couldn't complete the purchase" xml:space="preserve">
+        <source>Couldn't complete the purchase</source>
+        <target state="new">Couldn't complete the purchase</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Count your steps automatically" xml:space="preserve">
+        <source>Count your steps automatically</source>
+        <target state="new">Count your steps automatically</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Counting your steps" xml:space="preserve">
+        <source>Counting your steps</source>
+        <target state="new">Counting your steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Custom goal" xml:space="preserve">
+        <source>Custom goal</source>
+        <target state="new">Custom goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cycling" xml:space="preserve">
+        <source>Cycling</source>
+        <target state="new">Cycling</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="DANCE" xml:space="preserve">
+        <source>DANCE</source>
+        <target state="new">DANCE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="DAY STREAK" xml:space="preserve">
+        <source>DAY STREAK</source>
+        <target state="new">DAY STREAK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="DONE" xml:space="preserve">
+        <source>DONE</source>
+        <target state="new">DONE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Daily activity" xml:space="preserve">
+        <source>Daily activity</source>
+        <target state="new">Daily activity</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Daily goal" xml:space="preserve">
+        <source>Daily goal</source>
+        <target state="new">Daily goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Daily limit reached" xml:space="preserve">
+        <source>Daily limit reached</source>
+        <target state="new">Daily limit reached</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Dancing" xml:space="preserve">
+        <source>Dancing</source>
+        <target state="new">Dancing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Deeper sleep" xml:space="preserve">
+        <source>Deeper sleep</source>
+        <target state="new">Deeper sleep</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Delete" xml:space="preserve">
+        <source>Delete</source>
+        <target state="new">Delete</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Desk days, not many walks" xml:space="preserve">
+        <source>Desk days, not many walks</source>
+        <target state="new">Desk days, not many walks</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Distance units" xml:space="preserve">
+        <source>Distance units</source>
+        <target state="new">Distance units</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Done" xml:space="preserve">
+        <source>Done</source>
+        <target state="new">Done</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Drag to adjust" xml:space="preserve">
+        <source>Drag to adjust</source>
+        <target state="new">Drag to adjust</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Earned · Premium" xml:space="preserve">
+        <source>Earned · Premium</source>
+        <target state="new">Earned · Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edit" xml:space="preserve">
+        <source>Edit</source>
+        <target state="new">Edit</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edit (Premium)" xml:space="preserve">
+        <source>Edit (Premium)</source>
+        <target state="new">Edit (Premium)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Edit your history" xml:space="preserve">
+        <source>Edit your history</source>
+        <target state="new">Edit your history</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Enjoying Cheetah Steps?" xml:space="preserve">
+        <source>Enjoying Cheetah Steps?</source>
+        <target state="new">Enjoying Cheetah Steps?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Enter invite code" xml:space="preserve">
+        <source>Enter invite code</source>
+        <target state="new">Enter invite code</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every activity, friend, habitat and tip." xml:space="preserve">
+        <source>Every activity, friend, habitat and tip.</source>
+        <target state="new">Every activity, friend, habitat and tip.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every future friend and habitat" xml:space="preserve">
+        <source>Every future friend and habitat</source>
+        <target state="new">Every future friend and habitat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every new feature" xml:space="preserve">
+        <source>Every new feature</source>
+        <target state="new">Every new feature</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Every step counts" xml:space="preserve">
+        <source>Every step counts</source>
+        <target state="new">Every step counts</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Everything in Premium" xml:space="preserve">
+        <source>Everything in Premium</source>
+        <target state="new">Everything in Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Everything we add next is included" xml:space="preserve">
+        <source>Everything we add next is included</source>
+        <target state="new">Everything we add next is included</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Fast Friday!" xml:space="preserve">
+        <source>Fast Friday!</source>
+        <target state="new">Fast Friday!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Feel healthier" xml:space="preserve">
+        <source>Feel healthier</source>
+        <target state="new">Feel healthier</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Follows your iPhone's language" xml:space="preserve">
+        <source>Follows your iPhone's language</source>
+        <target state="new">Follows your iPhone's language</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Free for %@, then %@/month. Renews automatically until you cancel in Settings." xml:space="preserve">
+        <source>Free for %@, then %@/month. Renews automatically until you cancel in Settings.</source>
+        <target state="new">Free for %@, then %@/month. Renews automatically until you cancel in Settings.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Fri-YAY!&#10;Paws down, goal done!" xml:space="preserve">
+        <source>Fri-YAY!
+Paws down, goal done!</source>
+        <target state="new">Fri-YAY!
+Paws down, goal done!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Friend invites: if you join with a friend's code, only that short code is saved in Apple's iCloud, so your friend's app can unlock their Jungle. It holds no name, email or health data." xml:space="preserve">
+        <source>Friend invites: if you join with a friend's code, only that short code is saved in Apple's iCloud, so your friend's app can unlock their Jungle. It holds no name, email or health data.</source>
+        <target state="new">Friend invites: if you join with a friend's code, only that short code is saved in Apple's iCloud, so your friend's app can unlock their Jungle. It holds no name, email or health data.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Friends" xml:space="preserve">
+        <source>Friends</source>
+        <target state="new">Friends</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="From a quiet pond to a starry night sky" xml:space="preserve">
+        <source>From a quiet pond to a starry night sky</source>
+        <target state="new">From a quiet pond to a starry night sky</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Fuel &amp; water" xml:space="preserve">
+        <source>Fuel &amp; water</source>
+        <target state="new">Fuel &amp; water</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Fun multi-day goals, coming soon" xml:space="preserve">
+        <source>Fun multi-day goals, coming soon</source>
+        <target state="new">Fun multi-day goals, coming soon</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="GET STARTED" xml:space="preserve">
+        <source>GET STARTED</source>
+        <target state="new">GET STARTED</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gear &amp; safety" xml:space="preserve">
+        <source>Gear &amp; safety</source>
+        <target state="new">Gear &amp; safety</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gentle nudges" xml:space="preserve">
+        <source>Gentle nudges</source>
+        <target state="new">Gentle nudges</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Gentle nudges from Pip at 11 AM, 3 PM and 7 PM" xml:space="preserve">
+        <source>Gentle nudges from Pip at 11 AM, 3 PM and 7 PM</source>
+        <target state="new">Gentle nudges from Pip at 11 AM, 3 PM and 7 PM</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Getting Pip ready" xml:space="preserve">
+        <source>Getting Pip ready</source>
+        <target state="new">Getting Pip ready</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Go Premium" xml:space="preserve">
+        <source>Go Premium</source>
+        <target state="new">Go Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Goal %@" xml:space="preserve">
+        <source>Goal %@</source>
+        <target state="new">Goal %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Goal reached" xml:space="preserve">
+        <source>Goal reached</source>
+        <target state="new">Goal reached</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Goal reached!" xml:space="preserve">
+        <source>Goal reached!</source>
+        <target state="new">Goal reached!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Got an invite code?" xml:space="preserve">
+        <source>Got an invite code?</source>
+        <target state="new">Got an invite code?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Got it" xml:space="preserve">
+        <source>Got it</source>
+        <target state="new">Got it</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Habitats" xml:space="preserve">
+        <source>Habitats</source>
+        <target state="new">Habitats</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Habits &amp; streaks" xml:space="preserve">
+        <source>Habits &amp; streaks</source>
+        <target state="new">Habits &amp; streaks</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Healthy challenges" xml:space="preserve">
+        <source>Healthy challenges</source>
+        <target state="new">Healthy challenges</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Healthy challenges, coming soon" xml:space="preserve">
+        <source>Healthy challenges, coming soon</source>
+        <target state="new">Healthy challenges, coming soon</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Healthy tips" xml:space="preserve">
+        <source>Healthy tips</source>
+        <target state="new">Healthy tips</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hi! Cheetah Steps is made by one indie developer. If Pip is helping you move more, a quick rating on the App Store helps other people find the app and keeps new friends, habitats and features coming." xml:space="preserve">
+        <source>Hi! Cheetah Steps is made by one indie developer. If Pip is helping you move more, a quick rating on the App Store helps other people find the app and keeps new friends, habitats and features coming.</source>
+        <target state="new">Hi! Cheetah Steps is made by one indie developer. If Pip is helping you move more, a quick rating on the App Store helps other people find the app and keeps new friends, habitats and features coming.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How many kilometers?" xml:space="preserve">
+        <source>How many kilometers?</source>
+        <target state="new">How many kilometers?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How many miles?" xml:space="preserve">
+        <source>How many miles?</source>
+        <target state="new">How many miles?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How many minutes?" xml:space="preserve">
+        <source>How many minutes?</source>
+        <target state="new">How many minutes?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="How many steps?" xml:space="preserve">
+        <source>How many steps?</source>
+        <target state="new">How many steps?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Hump day?&#10;More like jump day!" xml:space="preserve">
+        <source>Hump day?
+More like jump day!</source>
+        <target state="new">Hump day?
+More like jump day!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="In use" xml:space="preserve">
+        <source>In use</source>
+        <target state="new">In use</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Install the app first, or pick another way to share." xml:space="preserve">
+        <source>Install the app first, or pick another way to share.</source>
+        <target state="new">Install the app first, or pick another way to share.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Invite a friend" xml:space="preserve">
+        <source>Invite a friend</source>
+        <target state="new">Invite a friend</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Invite a friend to Cheetah Steps. When they join with your invite, the Jungle habitat is yours to keep, for free." xml:space="preserve">
+        <source>Invite a friend to Cheetah Steps. When they join with your invite, the Jungle habitat is yours to keep, for free.</source>
+        <target state="new">Invite a friend to Cheetah Steps. When they join with your invite, the Jungle habitat is yours to keep, for free.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Invite a friend. When they join, it's yours to keep for free." xml:space="preserve">
+        <source>Invite a friend. When they join, it's yours to keep for free.</source>
+        <target state="new">Invite a friend. When they join, it's yours to keep for free.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Invited by a friend?" xml:space="preserve">
+        <source>Invited by a friend?</source>
+        <target state="new">Invited by a friend?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Jungle" xml:space="preserve">
+        <source>Jungle</source>
+        <target state="new">Jungle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Kilometers (km)" xml:space="preserve">
+        <source>Kilometers (km)</source>
+        <target state="new">Kilometers (km)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Language" xml:space="preserve">
+        <source>Language</source>
+        <target state="new">Language</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last 7 days" xml:space="preserve">
+        <source>Last 7 days</source>
+        <target state="new">Last 7 days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Last 12 months" xml:space="preserve">
+        <source>Last 12 months</source>
+        <target state="new">Last 12 months</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Less" xml:space="preserve">
+        <source>Less</source>
+        <target state="new">Less</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Let Pip count for you" xml:space="preserve">
+        <source>Let Pip count for you</source>
+        <target state="new">Let Pip count for you</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Let's move!" xml:space="preserve">
+        <source>Let's move!</source>
+        <target state="new">Let's move!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lifetime" xml:space="preserve">
+        <source>Lifetime</source>
+        <target state="new">Lifetime</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lifetime Premium is %@ instead of %@." xml:space="preserve">
+        <source>Lifetime Premium is %@ instead of %@.</source>
+        <target state="new">Lifetime Premium is %@ instead of %@.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lifetime, pay once" xml:space="preserve">
+        <source>Lifetime, pay once</source>
+        <target state="new">Lifetime, pay once</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lock all habitats again" xml:space="preserve">
+        <source>Lock all habitats again</source>
+        <target state="new">Lock all habitats again</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Log your first steps" xml:space="preserve">
+        <source>Log your first steps</source>
+        <target state="new">Log your first steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Lose weight" xml:space="preserve">
+        <source>Lose weight</source>
+        <target state="new">Lose weight</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Main focus" xml:space="preserve">
+        <source>Main focus</source>
+        <target state="new">Main focus</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Manage subscription" xml:space="preserve">
+        <source>Manage subscription</source>
+        <target state="new">Manage subscription</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Marvelous Monday!" xml:space="preserve">
+        <source>Marvelous Monday!</source>
+        <target state="new">Marvelous Monday!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Maybe later" xml:space="preserve">
+        <source>Maybe later</source>
+        <target state="new">Maybe later</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Meet %@" xml:space="preserve">
+        <source>Meet %@</source>
+        <target state="new">Meet %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Messages" xml:space="preserve">
+        <source>Messages</source>
+        <target state="new">Messages</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Miles (mi)" xml:space="preserve">
+        <source>Miles (mi)</source>
+        <target state="new">Miles (mi)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mix it up" xml:space="preserve">
+        <source>Mix it up</source>
+        <target state="new">Mix it up</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mon 14  ·  %lld%% · %@ steps" xml:space="preserve">
+        <source>Mon 14  ·  %1$lld%% · %2$@ steps</source>
+        <target state="new">Mon 14  ·  %1$lld%% · %2$@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Monday, meet&#10;your match!" xml:space="preserve">
+        <source>Monday, meet
+your match!</source>
+        <target state="new">Monday, meet
+your match!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Month" xml:space="preserve">
+        <source>Month</source>
+        <target state="new">Month</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Monthly" xml:space="preserve">
+        <source>Monthly</source>
+        <target state="new">Monthly</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More" xml:space="preserve">
+        <source>More</source>
+        <target state="new">More</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More energy" xml:space="preserve">
+        <source>More energy</source>
+        <target state="new">More energy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More energy, better sleep" xml:space="preserve">
+        <source>More energy, better sleep</source>
+        <target state="new">More energy, better sleep</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Mostly sitting" xml:space="preserve">
+        <source>Mostly sitting</source>
+        <target state="new">Mostly sitting</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Move a little,&#10;all day long" xml:space="preserve">
+        <source>Move a little,
+all day long</source>
+        <target state="new">Move a little,
+all day long</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Moving more can lift how you feel" xml:space="preserve">
+        <source>Moving more can lift how you feel</source>
+        <target state="new">Moving more can lift how you feel</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="My Cheetah Steps day" xml:space="preserve">
+        <source>My Cheetah Steps day</source>
+        <target state="new">My Cheetah Steps day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="NEW" xml:space="preserve">
+        <source>NEW</source>
+        <target state="new">NEW</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New animal friends" xml:space="preserve">
+        <source>New animal friends</source>
+        <target state="new">New animal friends</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New friend!" xml:space="preserve">
+        <source>New friend!</source>
+        <target state="new">New friend!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="New habitat!" xml:space="preserve">
+        <source>New habitat!</source>
+        <target state="new">New habitat!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nice one!" xml:space="preserve">
+        <source>Nice one!</source>
+        <target state="new">Nice one!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Night Sky" xml:space="preserve">
+        <source>Night Sky</source>
+        <target state="new">Night Sky</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No entries" xml:space="preserve">
+        <source>No entries</source>
+        <target state="new">No entries</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No payment until your trial ends" xml:space="preserve">
+        <source>No payment until your trial ends</source>
+        <target state="new">No payment until your trial ends</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="No purchase found" xml:space="preserve">
+        <source>No purchase found</source>
+        <target state="new">No purchase found</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Not now" xml:space="preserve">
+        <source>Not now</source>
+        <target state="new">Not now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Nothing to restore" xml:space="preserve">
+        <source>Nothing to restore</source>
+        <target state="new">Nothing to restore</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="OK" xml:space="preserve">
+        <source>OK</source>
+        <target state="new">OK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="On my feet sometimes" xml:space="preserve">
+        <source>On my feet sometimes</source>
+        <target state="new">On my feet sometimes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="One payment, yours forever" xml:space="preserve">
+        <source>One payment, yours forever</source>
+        <target state="new">One payment, yours forever</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="One-time payment. No subscription." xml:space="preserve">
+        <source>One-time payment. No subscription.</source>
+        <target state="new">One-time payment. No subscription.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="PREMIUM" xml:space="preserve">
+        <source>PREMIUM</source>
+        <target state="new">PREMIUM</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Paste or type the code from your friend's invite. It unlocks the Jungle habitat for them." xml:space="preserve">
+        <source>Paste or type the code from your friend's invite. It unlocks the Jungle habitat for them.</source>
+        <target state="new">Paste or type the code from your friend's invite. It unlocks the Jungle habitat for them.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pay once, no subscription. %lld%% less than 2 years of Monthly." xml:space="preserve">
+        <source>Pay once, no subscription. %lld%% less than 2 years of Monthly.</source>
+        <target state="new">Pay once, no subscription. %lld%% less than 2 years of Monthly.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick where you run. Reach milestones to unlock more" xml:space="preserve">
+        <source>Pick where you run. Reach milestones to unlock more</source>
+        <target state="new">Pick where you run. Reach milestones to unlock more</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pick who runs with you on the home screen" xml:space="preserve">
+        <source>Pick who runs with you on the home screen</source>
+        <target state="new">Pick who runs with you on the home screen</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip at home" xml:space="preserve">
+        <source>Pip at home</source>
+        <target state="new">Pip at home</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip hopes you're enjoying Premium! If you'd rather not continue, cancel in Settings › Apple Account › Subscriptions." xml:space="preserve">
+        <source>Pip hopes you're enjoying Premium! If you'd rather not continue, cancel in Settings › Apple Account › Subscriptions.</source>
+        <target state="new">Pip hopes you're enjoying Premium! If you'd rather not continue, cancel in Settings › Apple Account › Subscriptions.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip in your habitat with today's steps and streak." xml:space="preserve">
+        <source>Pip in your habitat with today's steps and streak.</source>
+        <target state="new">Pip in your habitat with today's steps and streak.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip is almost full! A few more steps before bed?" xml:space="preserve">
+        <source>Pip is almost full! A few more steps before bed?</source>
+        <target state="new">Pip is almost full! A few more steps before bed?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip is stretching 🐾" xml:space="preserve">
+        <source>Pip is stretching 🐾</source>
+        <target state="new">Pip is stretching 🐾</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip is stretching. Fancy a quick walk before lunch? 🐾" xml:space="preserve">
+        <source>Pip is stretching. Fancy a quick walk before lunch? 🐾</source>
+        <target state="new">Pip is stretching. Fancy a quick walk before lunch? 🐾</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip on your Apple Watch" xml:space="preserve">
+        <source>Pip on your Apple Watch</source>
+        <target state="new">Pip on your Apple Watch</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip on your wrist" xml:space="preserve">
+        <source>Pip on your wrist</source>
+        <target state="new">Pip on your wrist</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip raced back with a deal!" xml:space="preserve">
+        <source>Pip raced back with a deal!</source>
+        <target state="new">Pip raced back with a deal!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip the Cheetah" xml:space="preserve">
+        <source>Pip the Cheetah</source>
+        <target state="new">Pip the Cheetah</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip will cheer you on when you've been sitting too long." xml:space="preserve">
+        <source>Pip will cheer you on when you've been sitting too long.</source>
+        <target state="new">Pip will cheer you on when you've been sitting too long.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip's deal: %@ instead of %@" xml:space="preserve">
+        <source>Pip's deal: %@ instead of %@</source>
+        <target state="new">Pip's deal: %@ instead of %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip's progress" xml:space="preserve">
+        <source>Pip's progress</source>
+        <target state="new">Pip's progress</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Please sign in to iCloud in your iPhone's Settings, then try again." xml:space="preserve">
+        <source>Please sign in to iCloud in your iPhone's Settings, then try again.</source>
+        <target state="new">Please sign in to iCloud in your iPhone's Settings, then try again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pond" xml:space="preserve">
+        <source>Pond</source>
+        <target state="new">Pond</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Premium" xml:space="preserve">
+        <source>Premium</source>
+        <target state="new">Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Premium restored" xml:space="preserve">
+        <source>Premium restored</source>
+        <target state="new">Premium restored</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pretend Premium" xml:space="preserve">
+        <source>Pretend Premium</source>
+        <target state="new">Pretend Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pretend free" xml:space="preserve">
+        <source>Pretend free</source>
+        <target state="new">Pretend free</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pretend habitats earned: %lld of %lld" xml:space="preserve">
+        <source>Pretend habitats earned: %lld of %lld</source>
+        <target state="new">Pretend habitats earned: %lld of %lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Privacy" xml:space="preserve">
+        <source>Privacy</source>
+        <target state="new">Privacy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Progress" xml:space="preserve">
+        <source>Progress</source>
+        <target state="new">Progress</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Purchases are handled by Apple. We never see your payment details." xml:space="preserve">
+        <source>Purchases are handled by Apple. We never see your payment details.</source>
+        <target state="new">Purchases are handled by Apple. We never see your payment details.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Purchases aren't available right now. Please check your connection and try again." xml:space="preserve">
+        <source>Purchases aren't available right now. Please check your connection and try again.</source>
+        <target state="new">Purchases aren't available right now. Please check your connection and try again.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Questions? Contact us through the App Store page." xml:space="preserve">
+        <source>Questions? Contact us through the App Store page.</source>
+        <target state="new">Questions? Contact us through the App Store page.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Questions? Write to us at cheetahstepsapp@gmail.com" xml:space="preserve">
+        <source>Questions? Write to us at cheetahstepsapp@gmail.com</source>
+        <target state="new">Questions? Write to us at cheetahstepsapp@gmail.com</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Quick add" xml:space="preserve">
+        <source>Quick add</source>
+        <target state="new">Quick add</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Quick add activity" xml:space="preserve">
+        <source>Quick add activity</source>
+        <target state="new">Quick add activity</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RUN" xml:space="preserve">
+        <source>RUN</source>
+        <target state="new">RUN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rate Cheetah Steps" xml:space="preserve">
+        <source>Rate Cheetah Steps</source>
+        <target state="new">Rate Cheetah Steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Rate on the App Store" xml:space="preserve">
+        <source>Rate on the App Store</source>
+        <target state="new">Rate on the App Store</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reach your daily goal once to unlock" xml:space="preserve">
+        <source>Reach your daily goal once to unlock</source>
+        <target state="new">Reach your daily goal once to unlock</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reach your goal on %@ days" xml:space="preserve">
+        <source>Reach your goal on %@ days</source>
+        <target state="new">Reach your goal on %@ days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Read the full privacy policy" xml:space="preserve">
+        <source>Read the full privacy policy</source>
+        <target state="new">Read the full privacy policy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Real" xml:space="preserve">
+        <source>Real</source>
+        <target state="new">Real</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Recommended goal" xml:space="preserve">
+        <source>Recommended goal</source>
+        <target state="new">Recommended goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Remind me to move" xml:space="preserve">
+        <source>Remind me to move</source>
+        <target state="new">Remind me to move</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reminders" xml:space="preserve">
+        <source>Reminders</source>
+        <target state="new">Reminders</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Renews every month" xml:space="preserve">
+        <source>Renews every month</source>
+        <target state="new">Renews every month</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Reopen Cheetah Steps" xml:space="preserve">
+        <source>Reopen Cheetah Steps</source>
+        <target state="new">Reopen Cheetah Steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Replay onboarding" xml:space="preserve">
+        <source>Replay onboarding</source>
+        <target state="new">Replay onboarding</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore" xml:space="preserve">
+        <source>Restore</source>
+        <target state="new">Restore</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Restore purchases" xml:space="preserve">
+        <source>Restore purchases</source>
+        <target state="new">Restore purchases</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Running" xml:space="preserve">
+        <source>Running</source>
+        <target state="new">Running</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SKIP" xml:space="preserve">
+        <source>SKIP</source>
+        <target state="new">SKIP</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SWIM" xml:space="preserve">
+        <source>SWIM</source>
+        <target state="new">SWIM</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Savanna" xml:space="preserve">
+        <source>Savanna</source>
+        <target state="new">Savanna</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See Pip fill up as you move, add activities with the Digital Crown, and put Pip on your watch face." xml:space="preserve">
+        <source>See Pip fill up as you move, add activities with the Digital Crown, and put Pip on your watch face.</source>
+        <target state="new">See Pip fill up as you move, add activities with the Digital Crown, and put Pip on your watch face.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="See everything in Premium" xml:space="preserve">
+        <source>See everything in Premium</source>
+        <target state="new">See everything in Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Setting your daily goal" xml:space="preserve">
+        <source>Setting your daily goal</source>
+        <target state="new">Setting your daily goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Settings" xml:space="preserve">
+        <source>Settings</source>
+        <target state="new">Settings</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share" xml:space="preserve">
+        <source>Share</source>
+        <target state="new">Share</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share another way" xml:space="preserve">
+        <source>Share another way</source>
+        <target state="new">Share another way</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share my day" xml:space="preserve">
+        <source>Share my day</source>
+        <target state="new">Share my day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Share your day" xml:space="preserve">
+        <source>Share your day</source>
+        <target state="new">Share your day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Shareable recap card" xml:space="preserve">
+        <source>Shareable recap card</source>
+        <target state="new">Shareable recap card</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Short walks add up to a better day" xml:space="preserve">
+        <source>Short walks add up to a better day</source>
+        <target state="new">Short walks add up to a better day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sleep &amp; energy" xml:space="preserve">
+        <source>Sleep &amp; energy</source>
+        <target state="new">Sleep &amp; energy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Snowy Mountain" xml:space="preserve">
+        <source>Snowy Mountain</source>
+        <target state="new">Snowy Mountain</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sounds" xml:space="preserve">
+        <source>Sounds</source>
+        <target state="new">Sounds</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Source: %@" xml:space="preserve">
+        <source>Source: %@</source>
+        <target state="new">Source: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Speedy Saturday!" xml:space="preserve">
+        <source>Speedy Saturday!</source>
+        <target state="new">Speedy Saturday!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Spots out, paws up.&#10;Saturday is yours!" xml:space="preserve">
+        <source>Spots out, paws up.
+Saturday is yours!</source>
+        <target state="new">Spots out, paws up.
+Saturday is yours!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sprinty Sunday!" xml:space="preserve">
+        <source>Sprinty Sunday!</source>
+        <target state="new">Sprinty Sunday!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start my free trial" xml:space="preserve">
+        <source>Start my free trial</source>
+        <target state="new">Start my free trial</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Start my free week" xml:space="preserve">
+        <source>Start my free week</source>
+        <target state="new">Start my free week</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steps" xml:space="preserve">
+        <source>Steps</source>
+        <target state="new">Steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steps sync automatically" xml:space="preserve">
+        <source>Steps sync automatically</source>
+        <target state="new">Steps sync automatically</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steps today" xml:space="preserve">
+        <source>Steps today</source>
+        <target state="new">Steps today</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Streak safe for today!" xml:space="preserve">
+        <source>Streak safe for today!</source>
+        <target state="new">Streak safe for today!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Subscribe for %@/month" xml:space="preserve">
+        <source>Subscribe for %@/month</source>
+        <target state="new">Subscribe for %@/month</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Sunday stroll?&#10;More like Sunday glow!" xml:space="preserve">
+        <source>Sunday stroll?
+More like Sunday glow!</source>
+        <target state="new">Sunday stroll?
+More like Sunday glow!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Swimming" xml:space="preserve">
+        <source>Swimming</source>
+        <target state="new">Swimming</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TAP TO LOG" xml:space="preserve">
+        <source>TAP TO LOG</source>
+        <target state="new">TAP TO LOG</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="TESTING (BETA ONLY)" xml:space="preserve">
+        <source>TESTING (BETA ONLY)</source>
+        <target state="new">TESTING (BETA ONLY)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Ta-da when you add an activity" xml:space="preserve">
+        <source>Ta-da when you add an activity</source>
+        <target state="new">Ta-da when you add an activity</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tail wag alert" xml:space="preserve">
+        <source>Tail wag alert</source>
+        <target state="new">Tail wag alert</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap again to remove" xml:space="preserve">
+        <source>Tap again to remove</source>
+        <target state="new">Tap again to remove</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tap to invite a friend" xml:space="preserve">
+        <source>Tap to invite a friend</source>
+        <target state="new">Tap to invite a friend</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terms" xml:space="preserve">
+        <source>Terms</source>
+        <target state="new">Terms</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terms of use" xml:space="preserve">
+        <source>Terms of use</source>
+        <target state="new">Terms of use</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terry the Turtle" xml:space="preserve">
+        <source>Terry the Turtle</source>
+        <target state="new">Terry the Turtle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Terry the turtle joins first, with more friends on the way" xml:space="preserve">
+        <source>Terry the turtle joins first, with more friends on the way</source>
+        <target state="new">Terry the turtle joins first, with more friends on the way</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Thanks for helping Pip grow. Every friend, habitat and tip is yours." xml:space="preserve">
+        <source>Thanks for helping Pip grow. Every friend, habitat and tip is yours.</source>
+        <target state="new">Thanks for helping Pip grow. Every friend, habitat and tip is yours.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Thanks for joining!" xml:space="preserve">
+        <source>Thanks for joining!</source>
+        <target state="new">Thanks for joining!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Thanks! Your friend gets the Jungle habitat." xml:space="preserve">
+        <source>Thanks! Your friend gets the Jungle habitat.</source>
+        <target state="new">Thanks! Your friend gets the Jungle habitat.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="That's your own code. Send it to a friend instead!" xml:space="preserve">
+        <source>That's your own code. Send it to a friend instead!</source>
+        <target state="new">That's your own code. Send it to a friend instead!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Three fresh tips every day, backed by real studies" xml:space="preserve">
+        <source>Three fresh tips every day, backed by real studies</source>
+        <target state="new">Three fresh tips every day, backed by real studies</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Thunder Thursday!" xml:space="preserve">
+        <source>Thunder Thursday!</source>
+        <target state="new">Thunder Thursday!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Thursday zoomies,&#10;officially unlocked!" xml:space="preserve">
+        <source>Thursday zoomies,
+officially unlocked!</source>
+        <target state="new">Thursday zoomies,
+officially unlocked!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tips are general ideas for staying active and feeling good. They aren't medical advice. If something hurts or you have a health condition, check with a doctor." xml:space="preserve">
+        <source>Tips are general ideas for staying active and feeling good. They aren't medical advice. If something hurts or you have a health condition, check with a doctor.</source>
+        <target state="new">Tips are general ideas for staying active and feeling good. They aren't medical advice. If something hurts or you have a health condition, check with a doctor.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="To install it, open the Watch app on your iPhone, scroll to Available Apps, and tap Install next to Cheetah Steps." xml:space="preserve">
+        <source>To install it, open the Watch app on your iPhone, scroll to Available Apps, and tap Install next to Cheetah Steps.</source>
+        <target state="new">To install it, open the Watch app on your iPhone, scroll to Available Apps, and tap Install next to Cheetah Steps.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today" xml:space="preserve">
+        <source>Today</source>
+        <target state="new">Today</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today's steps and how close you are to your goal." xml:space="preserve">
+        <source>Today's steps and how close you are to your goal.</source>
+        <target state="new">Today's steps and how close you are to your goal.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Train for a run" xml:space="preserve">
+        <source>Train for a run</source>
+        <target state="new">Train for a run</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Tuesday tracks,&#10;totally crushed!" xml:space="preserve">
+        <source>Tuesday tracks,
+totally crushed!</source>
+        <target state="new">Tuesday tracks,
+totally crushed!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Turbo Tuesday!" xml:space="preserve">
+        <source>Turbo Tuesday!</source>
+        <target state="new">Turbo Tuesday!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Type the amount" xml:space="preserve">
+        <source>Type the amount</source>
+        <target state="new">Type the amount</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Under 18" xml:space="preserve">
+        <source>Under 18</source>
+        <target state="new">Under 18</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Units" xml:space="preserve">
+        <source>Units</source>
+        <target state="new">Units</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlock everything" xml:space="preserve">
+        <source>Unlock everything</source>
+        <target state="new">Unlock everything</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlock for %@" xml:space="preserve">
+        <source>Unlock for %@</source>
+        <target state="new">Unlock for %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlock it all with Lifetime or the free trial" xml:space="preserve">
+        <source>Unlock it all with Lifetime or the free trial</source>
+        <target state="new">Unlock it all with Lifetime or the free trial</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlock the Jungle" xml:space="preserve">
+        <source>Unlock the Jungle</source>
+        <target state="new">Unlock the Jungle</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlock this widget with Premium" xml:space="preserve">
+        <source>Unlock this widget with Premium</source>
+        <target state="new">Unlock this widget with Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlocked" xml:space="preserve">
+        <source>Unlocked</source>
+        <target state="new">Unlocked</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlocks the Jungle when they join" xml:space="preserve">
+        <source>Unlocks the Jungle when they join</source>
+        <target state="new">Unlocks the Jungle when they join</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Up to %@" xml:space="preserve">
+        <source>Up to %@</source>
+        <target state="new">Up to %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Use %@" xml:space="preserve">
+        <source>Use %@</source>
+        <target state="new">Use %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Use code" xml:space="preserve">
+        <source>Use code</source>
+        <target state="new">Use code</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Use recommended: %@" xml:space="preserve">
+        <source>Use recommended: %@</source>
+        <target state="new">Use recommended: %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Use the add button on the home screen" xml:space="preserve">
+        <source>Use the add button on the home screen</source>
+        <target state="new">Use the add button on the home screen</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Used for runs. Walks are always counted in steps." xml:space="preserve">
+        <source>Used for runs. Walks are always counted in steps.</source>
+        <target state="new">Used for runs. Walks are always counted in steps.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Very active" xml:space="preserve">
+        <source>Very active</source>
+        <target state="new">Very active</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="View all" xml:space="preserve">
+        <source>View all</source>
+        <target state="new">View all</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WALK" xml:space="preserve">
+        <source>WALK</source>
+        <target state="new">WALK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Waiting for approval" xml:space="preserve">
+        <source>Waiting for approval</source>
+        <target state="new">Waiting for approval</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk %@ steps in total" xml:space="preserve">
+        <source>Walk %@ steps in total</source>
+        <target state="new">Walk %@ steps in total</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk, run, cycle, swim and dance, each in its own color inside Pip" xml:space="preserve">
+        <source>Walk, run, cycle, swim and dance, each in its own color inside Pip</source>
+        <target state="new">Walk, run, cycle, swim and dance, each in its own color inside Pip</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walk, run, cycle, swim or dance,&#10;and watch Pip fill up." xml:space="preserve">
+        <source>Walk, run, cycle, swim or dance,
+and watch Pip fill up.</source>
+        <target state="new">Walk, run, cycle, swim or dance,
+and watch Pip fill up.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walking" xml:space="preserve">
+        <source>Walking</source>
+        <target state="new">Walking</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walks and runs you add by hand show up here. Long-press one to delete it." xml:space="preserve">
+        <source>Walks and runs you add by hand show up here. Long-press one to delete it.</source>
+        <target state="new">Walks and runs you add by hand show up here. Long-press one to delete it.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walks or workouts a few times a week" xml:space="preserve">
+        <source>Walks or workouts a few times a week</source>
+        <target state="new">Walks or workouts a few times a week</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Warm up &amp; recover" xml:space="preserve">
+        <source>Warm up &amp; recover</source>
+        <target state="new">Warm up &amp; recover</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Warming up Pip" xml:space="preserve">
+        <source>Warming up Pip</source>
+        <target state="new">Warming up Pip</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="We couldn't find a Premium purchase for this Apple Account." xml:space="preserve">
+        <source>We couldn't find a Premium purchase for this Apple Account.</source>
+        <target state="new">We couldn't find a Premium purchase for this Apple Account.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="We'll remind you before it ends" xml:space="preserve">
+        <source>We'll remind you before it ends</source>
+        <target state="new">We'll remind you before it ends</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Week" xml:space="preserve">
+        <source>Week</source>
+        <target state="new">Week</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Wild Wednesday!" xml:space="preserve">
+        <source>Wild Wednesday!</source>
+        <target state="new">Wild Wednesday!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="With you now" xml:space="preserve">
+        <source>With you now</source>
+        <target state="new">With you now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Workouts or long walks most days" xml:space="preserve">
+        <source>Workouts or long walks most days</source>
+        <target state="new">Workouts or long walks most days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Year" xml:space="preserve">
+        <source>Year</source>
+        <target state="new">Year</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You can add up to %@ more steps today" xml:space="preserve">
+        <source>You can add up to %@ more steps today</source>
+        <target state="new">You can add up to %@ more steps today</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You reached your daily goal, so %@ wants to join you!" xml:space="preserve">
+        <source>You reached your daily goal, so %@ wants to join you!</source>
+        <target state="new">You reached your daily goal, so %@ wants to join you!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You're Premium!" xml:space="preserve">
+        <source>You're Premium!</source>
+        <target state="new">You're Premium!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You've already used an invite code." xml:space="preserve">
+        <source>You've already used an invite code.</source>
+        <target state="new">You've already used an invite code.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You've been still for a while. Stroll time?" xml:space="preserve">
+        <source>You've been still for a while. Stroll time?</source>
+        <target state="new">You've been still for a while. Stroll time?</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You've reached today's limit of %@ added steps" xml:space="preserve">
+        <source>You've reached today's limit of %@ added steps</source>
+        <target state="new">You've reached today's limit of %@ added steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="You've totally got this." xml:space="preserve">
+        <source>You've totally got this.</source>
+        <target state="new">You've totally got this.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your daily step goal" xml:space="preserve">
+        <source>Your daily step goal</source>
+        <target state="new">Your daily step goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your day as a picture, set in your favorite habitat" xml:space="preserve">
+        <source>Your day as a picture, set in your favorite habitat</source>
+        <target state="new">Your day as a picture, set in your favorite habitat</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your free trial ends tomorrow" xml:space="preserve">
+        <source>Your free trial ends tomorrow</source>
+        <target state="new">Your free trial ends tomorrow</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your friend's Jungle habitat is on its way." xml:space="preserve">
+        <source>Your friend's Jungle habitat is on its way.</source>
+        <target state="new">Your friend's Jungle habitat is on its way.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your friends" xml:space="preserve">
+        <source>Your friends</source>
+        <target state="new">Your friends</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your info stays on your phone." xml:space="preserve">
+        <source>Your info stays on your phone.</source>
+        <target state="new">Your info stays on your phone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your purchase needs approval. Premium unlocks as soon as it's approved." xml:space="preserve">
+        <source>Your purchase needs approval. Premium unlocks as soon as it's approved.</source>
+        <target state="new">Your purchase needs approval. Premium unlocks as soon as it's approved.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Your steps and activities stay on your iPhone (and your Apple Watch, if you use one). Cheetah Steps has no account, no ads and no tracking, and doesn't send your health data anywhere." xml:space="preserve">
+        <source>Your steps and activities stay on your iPhone (and your Apple Watch, if you use one). Cheetah Steps has no account, no ads and no tracking, and doesn't send your health data anywhere.</source>
+        <target state="new">Your steps and activities stay on your iPhone (and your Apple Watch, if you use one). Cheetah Steps has no account, no ads and no tracking, and doesn't send your health data anywhere.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="day streak" xml:space="preserve">
+        <source>day streak</source>
+        <target state="new">day streak</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="iPhone language" xml:space="preserve">
+        <source>iPhone language</source>
+        <target state="new">iPhone language</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="min" xml:space="preserve">
+        <source>min</source>
+        <target state="new">min</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="now" xml:space="preserve">
+        <source>now</source>
+        <target state="new">now</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="of %@ steps" xml:space="preserve">
+        <source>of %@ steps</source>
+        <target state="new">of %@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="of %@ steps · %lld%%" xml:space="preserve">
+        <source>of %@ steps · %lld%%</source>
+        <target state="new">of %@ steps · %lld%%</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="share.more" xml:space="preserve">
+        <source>More</source>
+        <target state="new">More</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="steps" xml:space="preserve">
+        <source>steps</source>
+        <target state="new">steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="steps a day" xml:space="preserve">
+        <source>steps a day</source>
+        <target state="new">steps a day</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="steps · %lld%% of your goal" xml:space="preserve">
+        <source>steps · %lld%% of your goal</source>
+        <target state="new">steps · %lld%% of your goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="≈ %@ steps" xml:space="preserve">
+        <source>≈ %@ steps</source>
+        <target state="new">≈ %@ steps</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="CheetahSteps/Tips.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="fuel_after.body" xml:space="preserve">
+        <source>Sports nutrition research suggests about 20 to 40 grams of protein per meal, spaced every 3 to 4 hours. Your total for the day matters more than eating it right after a workout.</source>
+        <target state="translated">Sports nutrition research suggests about 20 to 40 grams of protein per meal, spaced every 3 to 4 hours. Your total for the day matters more than eating it right after a workout.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_after.title" xml:space="preserve">
+        <source>Spread out your protein</source>
+        <target state="translated">Spread out your protein</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_before_walk.body" xml:space="preserve">
+        <source>Have a glass of water before a long walk or run, and bring some if you'll be out for more than an hour or it's hot.</source>
+        <target state="translated">Have a glass of water before a long walk or run, and bring some if you'll be out for more than an hour or it's hot.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_before_walk.title" xml:space="preserve">
+        <source>Drink before you go</source>
+        <target state="translated">Drink before you go</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_colors.body" xml:space="preserve">
+        <source>The USDA's MyPlate guide suggests filling half your plate with fruits and vegetables, then splitting the rest between grains and protein.</source>
+        <target state="translated">The USDA's MyPlate guide suggests filling half your plate with fruits and vegetables, then splitting the rest between grains and protein.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_colors.title" xml:space="preserve">
+        <source>Fill half your plate with plants</source>
+        <target state="translated">Fill half your plate with plants</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_fruit_water.body" xml:space="preserve">
+        <source>Add slices of lemon, cucumber, berries or mint to your water. A little flavor can make it easier to drink more.</source>
+        <target state="translated">Add slices of lemon, cucumber, berries or mint to your water. A little flavor can make it easier to drink more.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_fruit_water.title" xml:space="preserve">
+        <source>Make water tasty</source>
+        <target state="translated">Make water tasty</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_pee.body" xml:space="preserve">
+        <source>When you pee, pale yellow usually means you're drinking enough. Dark yellow is a cue to drink a bit more through the day.</source>
+        <target state="translated">When you pee, pale yellow usually means you're drinking enough. Dark yellow is a cue to drink a bit more through the day.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_pee.title" xml:space="preserve">
+        <source>Check your color</source>
+        <target state="translated">Check your color</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_sip.body" xml:space="preserve">
+        <source>The National Academies say most people get enough water by letting thirst guide them. Total water from drinks and food averages about 2.7 liters a day for women and 3.7 liters for men, and about 20% of it comes from food.</source>
+        <target state="translated">The National Academies say most people get enough water by letting thirst guide them. Total water from drinks and food averages about 2.7 liters a day for women and 3.7 liters for men, and about 20% of it comes from food.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_sip.title" xml:space="preserve">
+        <source>Let thirst guide you</source>
+        <target state="translated">Let thirst guide you</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_snack.body" xml:space="preserve">
+        <source>For a walk or run longer than an hour, a small carb snack about an hour before, like a banana or a slice of toast, gives you steady energy.</source>
+        <target state="translated">For a walk or run longer than an hour, a small carb snack about an hour before, like a banana or a slice of toast, gives you steady energy.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="fuel_snack.title" xml:space="preserve">
+        <source>Snack with a purpose</source>
+        <target state="translated">Snack with a purpose</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_aware.body" xml:space="preserve">
+        <source>Keep the volume low or wear one earbud so you can hear cars, bikes and people. After dark, choose well-lit routes you know.</source>
+        <target state="translated">Keep the volume low or wear one earbud so you can hear cars, bikes and people. After dark, choose well-lit routes you know.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_aware.title" xml:space="preserve">
+        <source>Keep one ear free</source>
+        <target state="translated">Keep one ear free</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_be_seen.body" xml:space="preserve">
+        <source>Reflective strips on your ankles and wrists let drivers recognize you from about 50 meters at night, versus about 15 meters with a single reflective patch on your chest. Moving joints catch the eye.</source>
+        <target state="translated">Reflective strips on your ankles and wrists let drivers recognize you from about 50 meters at night, versus about 15 meters with a single reflective patch on your chest. Moving joints catch the eye.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_be_seen.title" xml:space="preserve">
+        <source>Light up your ankles</source>
+        <target state="translated">Light up your ankles</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_layers.body" xml:space="preserve">
+        <source>Dress as if it's 10 to 20°F (5 to 10°C) warmer than it is: about 10° warmer for a walk, closer to 20° for a run. You'll heat up within minutes. Pick layers you can unzip or tie around your waist.</source>
+        <target state="translated">Dress as if it's 10 to 20°F (5 to 10°C) warmer than it is: about 10° warmer for a walk, closer to 20° for a run. You'll heat up within minutes. Pick layers you can unzip or tie around your waist.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_layers.title" xml:space="preserve">
+        <source>Dress for warmer weather</source>
+        <target state="translated">Dress for warmer weather</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_shoes.body" xml:space="preserve">
+        <source>Many experts suggest replacing running shoes every 300 to 500 miles (500 to 800 km), or about every 3 to 12 months. Flat cushioning, smooth tread or new aches are signs it's time.</source>
+        <target state="translated">Many experts suggest replacing running shoes every 300 to 500 miles (500 to 800 km), or about every 3 to 12 months. Flat cushioning, smooth tread or new aches are signs it's time.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_shoes.title" xml:space="preserve">
+        <source>Know when to swap shoes</source>
+        <target state="translated">Know when to swap shoes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_socks.body" xml:space="preserve">
+        <source>Choose synthetic or merino wool socks that pull sweat away from your skin. Cotton holds moisture, and damp skin blisters more easily.</source>
+        <target state="translated">Choose synthetic or merino wool socks that pull sweat away from your skin. Cotton holds moisture, and damp skin blisters more easily.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_socks.title" xml:space="preserve">
+        <source>Skip cotton socks</source>
+        <target state="translated">Skip cotton socks</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_sun.body" xml:space="preserve">
+        <source>Use broad-spectrum SPF 30 or higher and reapply every 2 hours or after sweating. The sun is strongest from 10 a.m. to 2 p.m., so walk earlier or later when you can.</source>
+        <target state="translated">Use broad-spectrum SPF 30 or higher and reapply every 2 hours or after sweating. The sun is strongest from 10 a.m. to 2 p.m., so walk earlier or later when you can.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_sun.title" xml:space="preserve">
+        <source>Be sun smart</source>
+        <target state="translated">Be sun smart</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_weather.body" xml:space="preserve">
+        <source>On hot days, move your walk to the early morning or evening. On icy days, take short, flat-footed steps, or swap in an indoor activity.</source>
+        <target state="translated">On hot days, move your walk to the early morning or evening. On icy days, take short, flat-footed steps, or swap in an indoor activity.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="gear_weather.title" xml:space="preserve">
+        <source>Plan for the weather</source>
+        <target state="translated">Plan for the weather</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_celebrate.body" xml:space="preserve">
+        <source>Hit your goal? Take a moment to enjoy it. Little celebrations make you want to do it again tomorrow.</source>
+        <target state="translated">Hit your goal? Take a moment to enjoy it. Little celebrations make you want to do it again tomorrow.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_celebrate.title" xml:space="preserve">
+        <source>Celebrate wins</source>
+        <target state="translated">Celebrate wins</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_miss_once.body" xml:space="preserve">
+        <source>A UCL study found new habits took 66 days on average to become automatic, and missing a single day didn't set people back. Just don't let one miss turn into a long break.</source>
+        <target state="translated">A UCL study found new habits took 66 days on average to become automatic, and missing a single day didn't set people back. Just don't let one miss turn into a long break.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_miss_once.title" xml:space="preserve">
+        <source>Missing one day is okay</source>
+        <target state="translated">Missing one day is okay</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_schedule.body" xml:space="preserve">
+        <source>Block a set time and place for your walk, like a meeting. Deciding when and where ahead of time is the heart of an if-then plan, one of the best-tested habit tricks.</source>
+        <target state="translated">Block a set time and place for your walk, like a meeting. Deciding when and where ahead of time is the heart of an if-then plan, one of the best-tested habit tricks.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_schedule.title" xml:space="preserve">
+        <source>Name the time and place</source>
+        <target state="translated">Name the time and place</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_shoes_ready.body" xml:space="preserve">
+        <source>Leave your shoes by the door and your gear in one spot. Every small step you remove between you and the door makes going more likely.</source>
+        <target state="translated">Leave your shoes by the door and your gear in one spot. Every small step you remove between you and the door makes going more likely.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_shoes_ready.title" xml:space="preserve">
+        <source>Make starting easy</source>
+        <target state="translated">Make starting easy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_small_goal.body" xml:space="preserve">
+        <source>People who used a step counter walked about 2,000 to 2,500 more steps a day in a Stanford review, and having a step goal was a key reason why. That's exactly what Pip is for.</source>
+        <target state="translated">People who used a step counter walked about 2,000 to 2,500 more steps a day in a Stanford review, and having a step goal was a key reason why. That's exactly what Pip is for.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_small_goal.title" xml:space="preserve">
+        <source>Set a step goal</source>
+        <target state="translated">Set a step goal</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_stack.body" xml:space="preserve">
+        <source>Write it as "If it's after my morning coffee, then I'll walk for 10 minutes." Across 94 studies, if-then plans like this had a medium-to-large effect on reaching goals.</source>
+        <target state="translated">Write it as "If it's after my morning coffee, then I'll walk for 10 minutes." Across 94 studies, if-then plans like this had a medium-to-large effect on reaching goals.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_stack.title" xml:space="preserve">
+        <source>Make an if-then plan</source>
+        <target state="translated">Make an if-then plan</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_track.body" xml:space="preserve">
+        <source>The CDC goal is 150 minutes of moderate activity a week. That's 30 minutes on 5 days, or about 22 minutes a day. Check your weekly chart to see how close you are.</source>
+        <target state="translated">The CDC goal is 150 minutes of moderate activity a week. That's 30 minutes on 5 days, or about 22 minutes a day. Check your weekly chart to see how close you are.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="hab_track.title" xml:space="preserve">
+        <source>Think in weeks</source>
+        <target state="translated">Think in weeks</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_bike_seat.body" xml:space="preserve">
+        <source>With the pedal at its lowest point, your knee should bend about 25 to 35 degrees. Quick check: with your heel on the pedal at the bottom, your leg should be almost straight without your hips rocking.</source>
+        <target state="translated">With the pedal at its lowest point, your knee should bend about 25 to 35 degrees. Quick check: with your heel on the pedal at the bottom, your leg should be almost straight without your hips rocking.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_bike_seat.title" xml:space="preserve">
+        <source>Set your saddle height</source>
+        <target state="translated">Set your saddle height</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_cross_train.body" xml:space="preserve">
+        <source>The CDC recommends 150 minutes of moderate activity a week plus muscle strengthening on at least 2 days. Squats, lunges, push-ups against a wall or carrying groceries upstairs all count.</source>
+        <target state="translated">The CDC recommends 150 minutes of moderate activity a week plus muscle strengthening on at least 2 days. Squats, lunges, push-ups against a wall or carrying groceries upstairs all count.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_cross_train.title" xml:space="preserve">
+        <source>Add 2 strength days</source>
+        <target state="translated">Add 2 strength days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_dance_break.body" xml:space="preserve">
+        <source>Two or three upbeat songs make about 10 minutes of movement. If you can talk but not sing while you dance, it counts as moderate activity toward your 150 minutes a week.</source>
+        <target state="translated">Two or three upbeat songs make about 10 minutes of movement. If you can talk but not sing while you dance, it counts as moderate activity toward your 150 minutes a week.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_dance_break.title" xml:space="preserve">
+        <source>Have a dance break</source>
+        <target state="translated">Have a dance break</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_low_impact.body" xml:space="preserve">
+        <source>Recreational swimming and cycling under 10 mph count as moderate activity and are gentle on your joints. They're a smart swap on days your legs feel heavy.</source>
+        <target state="translated">Recreational swimming and cycling under 10 mph count as moderate activity and are gentle on your joints. They're a smart swap on days your legs feel heavy.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_low_impact.title" xml:space="preserve">
+        <source>Low impact days</source>
+        <target state="translated">Low impact days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_swim_breathe.body" xml:space="preserve">
+        <source>Blow bubbles out slowly through your nose or mouth while your face is in the water. When you turn to breathe, your lungs are already empty, so a quick breath in is all you need.</source>
+        <target state="translated">Blow bubbles out slowly through your nose or mouth while your face is in the water. When you turn to breathe, your lungs are already empty, so a quick breath in is all you need.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_swim_breathe.title" xml:space="preserve">
+        <source>Breathe out underwater</source>
+        <target state="translated">Breathe out underwater</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_try_new.body" xml:space="preserve">
+        <source>Swimming laps, cycling faster than 10 mph and jumping rope are vigorous. The CDC counts 75 vigorous minutes a week the same as 150 moderate ones, so each minute counts about double.</source>
+        <target state="translated">Swimming laps, cycling faster than 10 mph and jumping rope are vigorous. The CDC counts 75 vigorous minutes a week the same as 150 moderate ones, so each minute counts about double.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_try_new.title" xml:space="preserve">
+        <source>Go vigorous to save time</source>
+        <target state="translated">Go vigorous to save time</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_weekend.body" xml:space="preserve">
+        <source>Put one active outing on the calendar each weekend, like a bike ride to a cafe or a hike. Two hours outside also covers the 120 minutes of nature a week linked to better wellbeing.</source>
+        <target state="translated">Put one active outing on the calendar each weekend, like a bike ride to a cafe or a hike. Two hours outside also covers the 120 minutes of nature a week linked to better wellbeing.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="mix_weekend.title" xml:space="preserve">
+        <source>Plan a weekend outing</source>
+        <target state="translated">Plan a weekend outing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_calf_stretch.body" xml:space="preserve">
+        <source>Put your hands on a wall, step one foot back, keep that heel down and lean in until you feel mild tightness. Hold for 10 to 30 seconds on each side.</source>
+        <target state="translated">Put your hands on a wall, step one foot back, keep that heel down and lean in until you feel mild tightness. Hold for 10 to 30 seconds on each side.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_calf_stretch.title" xml:space="preserve">
+        <source>Stretch your calves</source>
+        <target state="translated">Stretch your calves</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_cool_down.body" xml:space="preserve">
+        <source>A research review found cool-downs don't prevent soreness or injury. But a few minutes of easy walking helps your heart rate and breathing settle faster, and most people say it feels better.</source>
+        <target state="translated">A research review found cool-downs don't prevent soreness or injury. But a few minutes of easy walking helps your heart rate and breathing settle faster, and most people say it feels better.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_cool_down.title" xml:space="preserve">
+        <source>Cool down to catch your breath</source>
+        <target state="translated">Cool down to catch your breath</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_foot_care.body" xml:space="preserve">
+        <source>Check your feet after long walks and cover any hot spots before they turn into blisters. Moisture-wicking socks and a thumb's width of room at the toes help prevent rubbing.</source>
+        <target state="translated">Check your feet after long walks and cover any hot spots before they turn into blisters. Moisture-wicking socks and a thumb's width of room at the toes help prevent rubbing.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_foot_care.title" xml:space="preserve">
+        <source>Stop blisters early</source>
+        <target state="translated">Stop blisters early</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_mobility.body" xml:space="preserve">
+        <source>After sitting for a while, do 10 slow circles with each ankle, your hips and your shoulders. It takes about 2 minutes and makes a great start to any walk.</source>
+        <target state="translated">After sitting for a while, do 10 slow circles with each ankle, your hips and your shoulders. It takes about 2 minutes and makes a great start to any walk.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_mobility.title" xml:space="preserve">
+        <source>Loosen up in 2 minutes</source>
+        <target state="translated">Loosen up in 2 minutes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_rest_days.body" xml:space="preserve">
+        <source>Couch to 5K has you run 3 days a week with a rest day between runs. It's a good pattern for any hard workout. On rest days, an easy walk still keeps your streak going.</source>
+        <target state="translated">Couch to 5K has you run 3 days a week with a rest day between runs. It's a good pattern for any hard workout. On rest days, an easy walk still keeps your streak going.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_rest_days.title" xml:space="preserve">
+        <source>Plan your rest days</source>
+        <target state="translated">Plan your rest days</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_roll.body" xml:space="preserve">
+        <source>A 2019 analysis of 21 studies found foam rolling after exercise slightly eased muscle soreness, and rolling before exercise gave a small boost in flexibility. Think of it as a nice extra, not a must.</source>
+        <target state="translated">A 2019 analysis of 21 studies found foam rolling after exercise slightly eased muscle soreness, and rolling before exercise gave a small boost in flexibility. Think of it as a nice extra, not a must.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_roll.title" xml:space="preserve">
+        <source>Foam roll for soreness</source>
+        <target state="translated">Foam roll for soreness</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_warm_up.body" xml:space="preserve">
+        <source>The NHS Couch to 5K plan starts every session with a 5-minute brisk walk. Easing in raises your heart rate gradually, so the first minutes of running feel easier.</source>
+        <target state="translated">The NHS Couch to 5K plan starts every session with a 5-minute brisk walk. Easing in raises your heart rate gradually, so the first minutes of running feel easier.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="rec_warm_up.title" xml:space="preserve">
+        <source>Warm up for 5 minutes</source>
+        <target state="translated">Warm up for 5 minutes</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_listen_body.body" xml:space="preserve">
+        <source>Normal soreness feels dull and fades within a day or two. Sharp pain, pain that changes how you move, or pain that gets worse as you go is your signal to stop and get it checked.</source>
+        <target state="translated">Normal soreness feels dull and fades within a day or two. Sharp pain, pain that changes how you move, or pain that gets worse as you go is your signal to stop and get it checked.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_listen_body.title" xml:space="preserve">
+        <source>Know good pain from bad</source>
+        <target state="translated">Know good pain from bad</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_relax_shoulders.body" xml:space="preserve">
+        <source>Tension creeps up as you tire. Every 10 minutes, drop your shoulders, loosen your hands as if you're holding a chip without breaking it, and swing your arms forward and back, not across your body.</source>
+        <target state="translated">Tension creeps up as you tire. Every 10 minutes, drop your shoulders, loosen your hands as if you're holding a chip without breaking it, and swing your arms forward and back, not across your body.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_relax_shoulders.title" xml:space="preserve">
+        <source>Relax your shoulders</source>
+        <target state="translated">Relax your shoulders</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_short_steps.body" xml:space="preserve">
+        <source>Running at the same speed with a 5 to 10% higher step rate cut the load on the knees by about 20 to 34% in a University of Wisconsin study. Count your steps for 1 minute, then try adding a few more.</source>
+        <target state="translated">Running at the same speed with a 5 to 10% higher step rate cut the load on the knees by about 20 to 34% in a University of Wisconsin study. Count your steps for 1 minute, then try adding a few more.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_short_steps.title" xml:space="preserve">
+        <source>Take quicker, shorter steps</source>
+        <target state="translated">Take quicker, shorter steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_stretch.body" xml:space="preserve">
+        <source>After walking or running, hold each stretch for 10 to 30 seconds at the point of mild tightness, never pain. The American College of Sports Medicine says stretching 2 to 3 days a week helps, and daily is best.</source>
+        <target state="translated">After walking or running, hold each stretch for 10 to 30 seconds at the point of mild tightness, never pain. The American College of Sports Medicine says stretching 2 to 3 days a week helps, and daily is best.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_stretch.title" xml:space="preserve">
+        <source>Stretch and flex</source>
+        <target state="translated">Stretch and flex</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_talk_test.body" xml:space="preserve">
+        <source>If you can talk but not sing, you're at a moderate pace. If you can only say a few words before taking a breath, that's vigorous. Most of your runs should feel like the talking kind.</source>
+        <target state="translated">If you can talk but not sing, you're at a moderate pace. If you can only say a few words before taking a breath, that's vigorous. Most of your runs should feel like the talking kind.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_talk_test.title" xml:space="preserve">
+        <source>Use the talk test</source>
+        <target state="translated">Use the talk test</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_ten_percent.body" xml:space="preserve">
+        <source>Research doesn't back the popular 10% rule. But injured runners had often run far more than usual in the week before they got hurt. Build your distance up gradually and avoid sudden one-week leaps.</source>
+        <target state="translated">Research doesn't back the popular 10% rule. But injured runners had often run far more than usual in the week before they got hurt. Build your distance up gradually and avoid sudden one-week leaps.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_ten_percent.title" xml:space="preserve">
+        <source>Skip the big jumps</source>
+        <target state="translated">Skip the big jumps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_walk_intervals.body" xml:space="preserve">
+        <source>The NHS Couch to 5K plan begins with 1 minute of running and 90 seconds of walking, repeated 8 times, 3 days a week. Over 9 weeks the running parts grow until you can run for 30 minutes.</source>
+        <target state="translated">The NHS Couch to 5K plan begins with 1 minute of running and 90 seconds of walking, repeated 8 times, 3 days a week. Over 9 weeks the running parts grow until you can run for 30 minutes.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="run_walk_intervals.title" xml:space="preserve">
+        <source>Start with run-walk</source>
+        <target state="translated">Start with run-walk</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_caffeine.body" xml:space="preserve">
+        <source>In a sleep study, 400 mg of caffeine (about 2 to 3 cups of coffee) taken 6 hours before bed cut sleep by more than an hour, and people didn't notice.</source>
+        <target state="translated">In a sleep study, 400 mg of caffeine (about 2 to 3 cups of coffee) taken 6 hours before bed cut sleep by more than an hour, and people didn't notice.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_caffeine.title" xml:space="preserve">
+        <source>Stop caffeine 6 hours before bed</source>
+        <target state="translated">Stop caffeine 6 hours before bed</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_cool_room.body" xml:space="preserve">
+        <source>The Sleep Foundation suggests a bedroom between 65 and 68°F (about 18 to 20°C), with about 65°F (18°C) as the sweet spot. Keep it dark and quiet too.</source>
+        <target state="translated">The Sleep Foundation suggests a bedroom between 65 and 68°F (about 18 to 20°C), with about 65°F (18°C) as the sweet spot. Keep it dark and quiet too.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_cool_room.title" xml:space="preserve">
+        <source>Keep your room around 65°F</source>
+        <target state="translated">Keep your room around 65°F</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_morning_light.body" xml:space="preserve">
+        <source>In a study of 1,762 adults, each extra 30 minutes of sunlight before 10 a.m. was linked to a sleep schedule about 23 minutes earlier and better sleep quality. A morning walk does both jobs.</source>
+        <target state="translated">In a study of 1,762 adults, each extra 30 minutes of sunlight before 10 a.m. was linked to a sleep schedule about 23 minutes earlier and better sleep quality. A morning walk does both jobs.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_morning_light.title" xml:space="preserve">
+        <source>Catch morning sun</source>
+        <target state="translated">Catch morning sun</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_nap.body" xml:space="preserve">
+        <source>A 20-minute nap gives a boost without the grogginess. Finish naps at least 8 hours before bedtime, which for most people means before 3 p.m.</source>
+        <target state="translated">A 20-minute nap gives a boost without the grogginess. Finish naps at least 8 hours before bedtime, which for most people means before 3 p.m.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_nap.title" xml:space="preserve">
+        <source>Nap 20 minutes, before 3 p.m.</source>
+        <target state="translated">Nap 20 minutes, before 3 p.m.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_schedule.body" xml:space="preserve">
+        <source>Sleep experts recommend that adults regularly sleep 7 or more hours a night. Pick your wake-up time, then count back about 7.5 hours to set your bedtime.</source>
+        <target state="translated">Sleep experts recommend that adults regularly sleep 7 or more hours a night. Pick your wake-up time, then count back about 7.5 hours to set your bedtime.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_schedule.title" xml:space="preserve">
+        <source>Get 7 or more hours</source>
+        <target state="translated">Get 7 or more hours</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_screens.body" xml:space="preserve">
+        <source>In a study of 45,000 students, each extra hour of screen time after getting into bed was linked to 59% higher odds of insomnia symptoms and 24 minutes less sleep. Charge your phone across the room.</source>
+        <target state="translated">In a study of 45,000 students, each extra hour of screen time after getting into bed was linked to 59% higher odds of insomnia symptoms and 24 minutes less sleep. Charge your phone across the room.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_screens.title" xml:space="preserve">
+        <source>Keep screens out of bed</source>
+        <target state="translated">Keep screens out of bed</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_wind_down.body" xml:space="preserve">
+        <source>A slow 10-minute evening walk or a few stretches can help you relax. If hard workouts keep you up, move them earlier in the day.</source>
+        <target state="translated">A slow 10-minute evening walk or a few stretches can help you relax. If hard workouts keep you up, move them earlier in the day.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="sleep_wind_down.title" xml:space="preserve">
+        <source>Wind down gently</source>
+        <target state="translated">Wind down gently</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_after_meals.body" xml:space="preserve">
+        <source>A 2022 review found that even 2 to 5 minutes of light walking after a meal helped blood sugar rise and fall more gently than sitting. Blood sugar tends to peak 60 to 90 minutes after eating, so move before then.</source>
+        <target state="translated">A 2022 review found that even 2 to 5 minutes of light walking after a meal helped blood sugar rise and fall more gently than sitting. Blood sugar tends to peak 60 to 90 minutes after eating, so move before then.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_after_meals.title" xml:space="preserve">
+        <source>Walk within an hour of eating</source>
+        <target state="translated">Walk within an hour of eating</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_and_talk.body" xml:space="preserve">
+        <source>Phone calls are free steps. A brisk walk is about 100 steps a minute, so a 20-minute call on your feet can add up to roughly 2,000 steps.</source>
+        <target state="translated">Phone calls are free steps. A brisk walk is about 100 steps a minute, so a 20-minute call on your feet can add up to roughly 2,000 steps.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_and_talk.title" xml:space="preserve">
+        <source>Walk while you talk</source>
+        <target state="translated">Walk while you talk</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_buddy.body" xml:space="preserve">
+        <source>Dog owners walk about 22 minutes more per day than people without dogs, a 2017 study found. A standing walk with a friend works the same way: someone is counting on you to show up.</source>
+        <target state="translated">Dog owners walk about 22 minutes more per day than people without dogs, a 2017 study found. A standing walk with a friend works the same way: someone is counting on you to show up.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_buddy.title" xml:space="preserve">
+        <source>Bring a buddy</source>
+        <target state="translated">Bring a buddy</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_explore.body" xml:space="preserve">
+        <source>People who spent at least 120 minutes a week in nature were more likely to report good health and wellbeing. One long walk or several short ones both count.</source>
+        <target state="translated">People who spent at least 120 minutes a week in nature were more likely to report good health and wellbeing. One long walk or several short ones both count.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_explore.title" xml:space="preserve">
+        <source>Get 2 hours of nature a week</source>
+        <target state="translated">Get 2 hours of nature a week</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_long_way.body" xml:space="preserve">
+        <source>A 2022 analysis of 15 studies found the benefits of daily steps leveled off at about 8,000 to 10,000 steps for adults under 60, and 6,000 to 8,000 for adults 60 and up. Parking farther away or getting off one stop early helps close the gap.</source>
+        <target state="translated">A 2022 analysis of 15 studies found the benefits of daily steps leveled off at about 8,000 to 10,000 steps for adults under 60, and 6,000 to 8,000 for adults 60 and up. Parking farther away or getting off one stop early helps close the gap.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_long_way.title" xml:space="preserve">
+        <source>Find your step sweet spot</source>
+        <target state="translated">Find your step sweet spot</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_stairs.body" xml:space="preserve">
+        <source>In a McMaster University study, people who briskly climbed 3 flights of stairs, 3 times a day, 3 days a week, were fitter after 6 weeks. Short bursts spread through your day really count.</source>
+        <target state="translated">In a McMaster University study, people who briskly climbed 3 flights of stairs, 3 times a day, 3 days a week, were fitter after 6 weeks. Short bursts spread through your day really count.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_stairs.title" xml:space="preserve">
+        <source>Snack on stairs</source>
+        <target state="translated">Snack on stairs</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_stand_hourly.body" xml:space="preserve">
+        <source>In a Columbia University study, 5 minutes of walking for every 30 minutes of sitting cut blood sugar spikes after big meals by 58% and improved mood. Breaks only once an hour didn't give the same results.</source>
+        <target state="translated">In a Columbia University study, 5 minutes of walking for every 30 minutes of sitting cut blood sugar spikes after big meals by 58% and improved mood. Breaks only once an hour didn't give the same results.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="walk_stand_hourly.title" xml:space="preserve">
+        <source>Move every 30 minutes</source>
+        <target state="translated">Move every 30 minutes</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="CheetahStepsWatch/InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Cheetah Steps</source>
+        <target state="new">Cheetah Steps</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>CheetahStepsWatch</source>
+        <target state="new">CheetahStepsWatch</target>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NSHealthShareUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.</source>
+        <target state="new">Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.</target>
+        <note>Privacy - Health Share Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthUpdateUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps can save the walks and runs you log by hand to Apple Health.</source>
+        <target state="new">Cheetah Steps can save the walks and runs you log by hand to Apple Health.</target>
+        <note>Privacy - Health Update Usage Description</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="CheetahStepsWatch/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="%@ steps" xml:space="preserve">
+        <source>%@ steps</source>
+        <target state="new">%@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ steps · %lld%%" xml:space="preserve">
+        <source>%@ steps · %lld%%</source>
+        <target state="new">%@ steps · %lld%%</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld" xml:space="preserve">
+        <source>%lld</source>
+        <target state="new">%lld</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld day streak" xml:space="preserve">
+        <source>%lld day streak</source>
+        <target state="new">%lld day streak</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%% of %@" xml:space="preserve">
+        <source>%lld%% of %@</source>
+        <target state="new">%lld%% of %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add" xml:space="preserve">
+        <source>Add</source>
+        <target state="new">Add</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add activity" xml:space="preserve">
+        <source>Add activity</source>
+        <target state="new">Add activity</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Adding activities from your wrist, the watch face badge and the goal cheer are part of Premium. Unlock it in Cheetah Steps on your iPhone." xml:space="preserve">
+        <source>Adding activities from your wrist, the watch face badge and the goal cheer are part of Premium. Unlock it in Cheetah Steps on your iPhone.</source>
+        <target state="new">Adding activities from your wrist, the watch face badge and the goal cheer are part of Premium. Unlock it in Cheetah Steps on your iPhone.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CYCLE" xml:space="preserve">
+        <source>CYCLE</source>
+        <target state="new">CYCLE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cheetah Steps" xml:space="preserve">
+        <source>Cheetah Steps</source>
+        <target state="new">Cheetah Steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cycling" xml:space="preserve">
+        <source>Cycling</source>
+        <target state="new">Cycling</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="DANCE" xml:space="preserve">
+        <source>DANCE</source>
+        <target state="new">DANCE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Daily limit reached" xml:space="preserve">
+        <source>Daily limit reached</source>
+        <target state="new">Daily limit reached</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Dancing" xml:space="preserve">
+        <source>Dancing</source>
+        <target state="new">Dancing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Goal reached!" xml:space="preserve">
+        <source>Goal reached!</source>
+        <target state="new">Goal reached!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Kilometers (km)" xml:space="preserve">
+        <source>Kilometers (km)</source>
+        <target state="new">Kilometers (km)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Less" xml:space="preserve">
+        <source>Less</source>
+        <target state="new">Less</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Miles (mi)" xml:space="preserve">
+        <source>Miles (mi)</source>
+        <target state="new">Miles (mi)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More" xml:space="preserve">
+        <source>More</source>
+        <target state="new">More</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Premium" xml:space="preserve">
+        <source>Premium</source>
+        <target state="new">Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RUN" xml:space="preserve">
+        <source>RUN</source>
+        <target state="new">RUN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Running" xml:space="preserve">
+        <source>Running</source>
+        <target state="new">Running</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SWIM" xml:space="preserve">
+        <source>SWIM</source>
+        <target state="new">SWIM</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Swimming" xml:space="preserve">
+        <source>Swimming</source>
+        <target state="new">Swimming</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WALK" xml:space="preserve">
+        <source>WALK</source>
+        <target state="new">WALK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walking" xml:space="preserve">
+        <source>Walking</source>
+        <target state="new">Walking</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="min" xml:space="preserve">
+        <source>min</source>
+        <target state="new">min</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="of %@ steps · %lld%%" xml:space="preserve">
+        <source>of %@ steps · %lld%%</source>
+        <target state="new">of %@ steps · %lld%%</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="≈ %@ steps" xml:space="preserve">
+        <source>≈ %@ steps</source>
+        <target state="new">≈ %@ steps</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="CheetahStepsWatchWidget/CheetahStepsWatchWidget-InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Cheetah Steps</source>
+        <target state="new">Cheetah Steps</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>CheetahStepsWatchWidget</source>
+        <target state="new">CheetahStepsWatchWidget</target>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NSHealthShareUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.</source>
+        <target state="new">Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.</target>
+        <note>Privacy - Health Share Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthUpdateUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps can save the walks and runs you log by hand to Apple Health.</source>
+        <target state="new">Cheetah Steps can save the walks and runs you log by hand to Apple Health.</target>
+        <note>Privacy - Health Update Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHumanReadableCopyright" xml:space="preserve">
+        <source/>
+        <target state="new"/>
+        <note>Copyright (human-readable)</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="CheetahStepsWatchWidget/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="%@ steps" xml:space="preserve">
+        <source>%@ steps</source>
+        <target state="new">%@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%% of %@" xml:space="preserve">
+        <source>%lld%% of %@</source>
+        <target state="new">%lld%% of %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%% · %@ steps" xml:space="preserve">
+        <source>%lld%% · %@ steps</source>
+        <target state="new">%lld%% · %@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CYCLE" xml:space="preserve">
+        <source>CYCLE</source>
+        <target state="new">CYCLE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cheetah Steps" xml:space="preserve">
+        <source>Cheetah Steps</source>
+        <target state="new">Cheetah Steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cycling" xml:space="preserve">
+        <source>Cycling</source>
+        <target state="new">Cycling</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="DANCE" xml:space="preserve">
+        <source>DANCE</source>
+        <target state="new">DANCE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Dancing" xml:space="preserve">
+        <source>Dancing</source>
+        <target state="new">Dancing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Kilometers (km)" xml:space="preserve">
+        <source>Kilometers (km)</source>
+        <target state="new">Kilometers (km)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Miles (mi)" xml:space="preserve">
+        <source>Miles (mi)</source>
+        <target state="new">Miles (mi)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip's progress" xml:space="preserve">
+        <source>Pip's progress</source>
+        <target state="new">Pip's progress</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Premium" xml:space="preserve">
+        <source>Premium</source>
+        <target state="new">Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RUN" xml:space="preserve">
+        <source>RUN</source>
+        <target state="new">RUN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Running" xml:space="preserve">
+        <source>Running</source>
+        <target state="new">Running</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SWIM" xml:space="preserve">
+        <source>SWIM</source>
+        <target state="new">SWIM</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steps" xml:space="preserve">
+        <source>Steps</source>
+        <target state="new">Steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Swimming" xml:space="preserve">
+        <source>Swimming</source>
+        <target state="new">Swimming</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today's steps and how close you are to your goal." xml:space="preserve">
+        <source>Today's steps and how close you are to your goal.</source>
+        <target state="new">Today's steps and how close you are to your goal.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WALK" xml:space="preserve">
+        <source>WALK</source>
+        <target state="new">WALK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walking" xml:space="preserve">
+        <source>Walking</source>
+        <target state="new">Walking</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="CheetahStepsWidget/CheetahStepsWidget-InfoPlist.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="CFBundleDisplayName" xml:space="preserve">
+        <source>Cheetah Steps</source>
+        <target state="new">Cheetah Steps</target>
+        <note>Bundle display name</note>
+      </trans-unit>
+      <trans-unit id="CFBundleName" xml:space="preserve">
+        <source>CheetahStepsWidget</source>
+        <target state="new">CheetahStepsWidget</target>
+        <note>Bundle name</note>
+      </trans-unit>
+      <trans-unit id="NSHealthShareUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.</source>
+        <target state="new">Cheetah Steps reads your step count from Apple Health so Pip fills up automatically as you walk.</target>
+        <note>Privacy - Health Share Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHealthUpdateUsageDescription" xml:space="preserve">
+        <source>Cheetah Steps can save the walks and runs you log by hand to Apple Health.</source>
+        <target state="new">Cheetah Steps can save the walks and runs you log by hand to Apple Health.</target>
+        <note>Privacy - Health Update Usage Description</note>
+      </trans-unit>
+      <trans-unit id="NSHumanReadableCopyright" xml:space="preserve">
+        <source/>
+        <target state="new"/>
+        <note>Copyright (human-readable)</note>
+      </trans-unit>
+    </body>
+  </file>
+  <file original="CheetahStepsWidget/Localizable.xcstrings" source-language="en" target-language="en" datatype="plaintext">
+    <header>
+      <tool tool-id="com.apple.dt.xcode" tool-name="Xcode" tool-version="26.6" build-num="17F113"/>
+    </header>
+    <body>
+      <trans-unit id="%@ steps" xml:space="preserve">
+        <source>%@ steps</source>
+        <target state="new">%@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%@ to go" xml:space="preserve">
+        <source>%@ to go</source>
+        <target state="new">%@ to go</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%% of %@" xml:space="preserve">
+        <source>%lld%% of %@</source>
+        <target state="new">%lld%% of %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="%lld%% · %@ steps" xml:space="preserve">
+        <source>%lld%% · %@ steps</source>
+        <target state="new">%lld%% · %@ steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="+1 km" xml:space="preserve">
+        <source>+1 km</source>
+        <target state="new">+1 km</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="+1 mi" xml:space="preserve">
+        <source>+1 mi</source>
+        <target state="new">+1 mi</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="+10 min" xml:space="preserve">
+        <source>+10 min</source>
+        <target state="new">+10 min</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="/ %@" xml:space="preserve">
+        <source>/ %@</source>
+        <target state="new">/ %@</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Activity" xml:space="preserve">
+        <source>Activity</source>
+        <target state="new">Activity</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Add a short walk, run or dance without opening the app." xml:space="preserve">
+        <source>Add a short walk, run or dance without opening the app.</source>
+        <target state="new">Add a short walk, run or dance without opening the app.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Adds a short activity to today's steps." xml:space="preserve">
+        <source>Adds a short activity to today's steps.</source>
+        <target state="new">Adds a short activity to today's steps.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="CYCLE" xml:space="preserve">
+        <source>CYCLE</source>
+        <target state="new">CYCLE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cheetah Steps" xml:space="preserve">
+        <source>Cheetah Steps</source>
+        <target state="new">Cheetah Steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Cycling" xml:space="preserve">
+        <source>Cycling</source>
+        <target state="new">Cycling</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="DANCE" xml:space="preserve">
+        <source>DANCE</source>
+        <target state="new">DANCE</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Dancing" xml:space="preserve">
+        <source>Dancing</source>
+        <target state="new">Dancing</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Goal reached!" xml:space="preserve">
+        <source>Goal reached!</source>
+        <target state="new">Goal reached!</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Kilometers (km)" xml:space="preserve">
+        <source>Kilometers (km)</source>
+        <target state="new">Kilometers (km)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Miles (mi)" xml:space="preserve">
+        <source>Miles (mi)</source>
+        <target state="new">Miles (mi)</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="More" xml:space="preserve">
+        <source>More</source>
+        <target state="new">More</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip at home" xml:space="preserve">
+        <source>Pip at home</source>
+        <target state="new">Pip at home</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip in your habitat with today's steps and streak." xml:space="preserve">
+        <source>Pip in your habitat with today's steps and streak.</source>
+        <target state="new">Pip in your habitat with today's steps and streak.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Pip's progress" xml:space="preserve">
+        <source>Pip's progress</source>
+        <target state="new">Pip's progress</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Premium" xml:space="preserve">
+        <source>Premium</source>
+        <target state="new">Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Quick add" xml:space="preserve">
+        <source>Quick add</source>
+        <target state="new">Quick add</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Quick add activity" xml:space="preserve">
+        <source>Quick add activity</source>
+        <target state="new">Quick add activity</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="RUN" xml:space="preserve">
+        <source>RUN</source>
+        <target state="new">RUN</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Running" xml:space="preserve">
+        <source>Running</source>
+        <target state="new">Running</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="SWIM" xml:space="preserve">
+        <source>SWIM</source>
+        <target state="new">SWIM</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Steps" xml:space="preserve">
+        <source>Steps</source>
+        <target state="new">Steps</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Swimming" xml:space="preserve">
+        <source>Swimming</source>
+        <target state="new">Swimming</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today" xml:space="preserve">
+        <source>Today</source>
+        <target state="new">Today</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Today's steps and how close you are to your goal." xml:space="preserve">
+        <source>Today's steps and how close you are to your goal.</source>
+        <target state="new">Today's steps and how close you are to your goal.</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Unlock this widget with Premium" xml:space="preserve">
+        <source>Unlock this widget with Premium</source>
+        <target state="new">Unlock this widget with Premium</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="WALK" xml:space="preserve">
+        <source>WALK</source>
+        <target state="new">WALK</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="Walking" xml:space="preserve">
+        <source>Walking</source>
+        <target state="new">Walking</target>
+        <note/>
+      </trans-unit>
+      <trans-unit id="of %@ steps" xml:space="preserve">
+        <source>of %@ steps</source>
+        <target state="new">of %@ steps</target>
+        <note/>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

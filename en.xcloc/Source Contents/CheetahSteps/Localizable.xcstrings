@@ -1,0 +1,1185 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "" : {
+
+    },
+    "?" : {
+
+    },
+    "???" : {
+
+    },
+    "\"Real\" uses what you bought in TestFlight (test purchases are free)." : {
+
+    },
+    "/ %@" : {
+
+    },
+    "%" : {
+
+    },
+    "%@ — Pip is %lld%% full" : {
+
+    },
+    "%@ · ≈%@ steps" : {
+
+    },
+    "%@ · no subscription" : {
+
+    },
+    "%@ %@" : {
+
+    },
+    "%@ a month" : {
+
+    },
+    "%@ free, then %@/month" : {
+
+    },
+    "%@ is running with you!" : {
+
+    },
+    "%@ isn't on this iPhone" : {
+
+    },
+    "%@ more steps today keeps it going!" : {
+
+    },
+    "%@ more steps today starts a streak!" : {
+
+    },
+    "%@ of %@ goal days" : {
+
+    },
+    "%@ of %@ steps" : {
+
+    },
+    "%@ steps" : {
+
+    },
+    "%@ steps · %lld%%" : {
+      "extractionState" : "stale"
+    },
+    "%@ steps · %lld%% of your goal" : {
+
+    },
+    "%@ to go" : {
+
+    },
+    "%@ will join you on the home screen and on your share card." : {
+
+    },
+    "%@/month. Renews automatically until you cancel in Settings." : {
+
+    },
+    "%lld" : {
+
+    },
+    "%lld day streak" : {
+
+    },
+    "%lld days" : {
+
+    },
+    "%lld min" : {
+
+    },
+    "%lld of %lld days in a row with Pip" : {
+
+    },
+    "%lld-day streak" : {
+
+    },
+    "%lld-day streak with Pip" : {
+
+    },
+    "%lld/%lld" : {
+
+    },
+    "%lld%% · %@ steps" : {
+      "extractionState" : "stale"
+    },
+    "%lld%% of %@" : {
+
+    },
+    "%lld%% OFF" : {
+
+    },
+    "+1 km" : {
+
+    },
+    "+1 mi" : {
+
+    },
+    "+10 min" : {
+
+    },
+    "≈ %@ steps" : {
+
+    },
+    "$0.00 due now" : {
+
+    },
+    "2,000 steps to go!" : {
+
+    },
+    "3 new tips every day" : {
+
+    },
+    "5 activities fill Pip with color" : {
+
+    },
+    "5 activities to track" : {
+
+    },
+    "6 habitats to explore" : {
+
+    },
+    "9:41" : {
+
+    },
+    "55+ healthy tips" : {
+
+    },
+    "60 and up" : {
+
+    },
+    "60% OFF" : {
+
+    },
+    "A brighter mood" : {
+
+    },
+    "A brisk walk beats the afternoon slump" : {
+
+    },
+    "A friend joins with your invite code" : {
+
+    },
+    "A quick walk before lunch?" : {
+
+    },
+    "Active days help you sleep more soundly" : {
+
+    },
+    "Activities" : {
+
+    },
+    "Activity" : {
+
+    },
+    "Activity · %lld%% of your %@ goal" : {
+      "extractionState" : "stale"
+    },
+    "Add" : {
+      "extractionState" : "stale"
+    },
+    "ADD %@" : {
+
+    },
+    "Add a short walk, run or dance without opening the app." : {
+      "extractionState" : "stale"
+    },
+    "Add a walk you forgot or fix an earlier day" : {
+
+    },
+    "Add activities from your wrist, plus a Pip face badge" : {
+
+    },
+    "Add activity" : {
+
+    },
+    "Add missed" : {
+
+    },
+    "Add your first activity" : {
+
+    },
+    "Adding activities from your wrist, the watch face badge and the goal cheer are part of Premium. Unlock it in Cheetah Steps on your iPhone." : {
+      "extractionState" : "stale"
+    },
+    "Adding from your wrist, the watch face badge and the goal cheer are part of Premium." : {
+
+    },
+    "Adds a short activity to today's steps." : {
+
+    },
+    "Afternoon slump? A 10 minute stroll gets Pip's tail wagging." : {
+
+    },
+    "Age" : {
+
+    },
+    "All 5 activities" : {
+
+    },
+    "All 6 habitats" : {
+
+    },
+    "Apple couldn't confirm this purchase. Please try again." : {
+
+    },
+    "Apple Health" : {
+
+    },
+    "Apple Health: Cheetah Steps only reads your step count, to fill Pip. You can turn this off any time in the Health app under Sharing › Apps." : {
+
+    },
+    "Apple Watch" : {
+
+    },
+    "Apple Watch app" : {
+
+    },
+    "Auto" : {
+
+    },
+    "Average %@ steps a day" : {
+
+    },
+    "Back" : {
+
+    },
+    "Beach" : {
+
+    },
+    "Become a Pip pack leader!" : {
+
+    },
+    "Build up to a 5K and beyond" : {
+
+    },
+    "Burn a little extra every day" : {
+
+    },
+    "Calculate your goal" : {
+
+    },
+    "Calendar" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cancel any time" : {
+
+    },
+    "Change it, or work it out again from your age, activity and focus" : {
+
+    },
+    "Checking..." : {
+
+    },
+    "Cheetah Steps" : {
+
+    },
+    "CHEETAH STEPS" : {
+
+    },
+    "Cheetah Steps %@" : {
+
+    },
+    "Choose %@" : {
+
+    },
+    "Choose %@?" : {
+
+    },
+    "Choose your units" : {
+
+    },
+    "Close" : {
+
+    },
+    "Close and continue for free" : {
+
+    },
+    "Close Cheetah Steps and open it again to see it in your new language." : {
+
+    },
+    "Come walk with me and Pip the cheetah in Cheetah Steps! Here's my invite:" : {
+
+    },
+    "Coming soon" : {
+
+    },
+    "Common goal" : {
+
+    },
+    "Connect" : {
+
+    },
+    "Connect Apple Health" : {
+
+    },
+    "Connect Apple Health and your steps fill Pip automatically. Allow Motion and Pip runs along whenever you do." : {
+
+    },
+    "Connected" : {
+
+    },
+    "CONTINUE" : {
+
+    },
+    "Couldn't check the code. Make sure you're online and try again." : {
+
+    },
+    "Couldn't complete the purchase" : {
+
+    },
+    "Count your steps automatically" : {
+
+    },
+    "Counting your steps" : {
+
+    },
+    "Custom goal" : {
+
+    },
+    "CUSTOM GOAL" : {
+
+    },
+    "CYCLE" : {
+
+    },
+    "Cycling" : {
+
+    },
+    "Daily activity" : {
+
+    },
+    "Daily goal" : {
+
+    },
+    "Daily limit reached" : {
+      "extractionState" : "stale"
+    },
+    "DANCE" : {
+
+    },
+    "Dancing" : {
+
+    },
+    "day streak" : {
+
+    },
+    "DAY STREAK" : {
+      "extractionState" : "stale"
+    },
+    "Deeper sleep" : {
+
+    },
+    "Delete" : {
+
+    },
+    "Desk days, not many walks" : {
+
+    },
+    "Distance units" : {
+
+    },
+    "Done" : {
+
+    },
+    "DONE" : {
+
+    },
+    "Drag to adjust" : {
+
+    },
+    "Earned · Premium" : {
+
+    },
+    "Edit" : {
+
+    },
+    "Edit (Premium)" : {
+
+    },
+    "Edit your history" : {
+
+    },
+    "Enjoying Cheetah Steps?" : {
+
+    },
+    "Enter invite code" : {
+
+    },
+    "Every activity, friend, habitat and tip." : {
+
+    },
+    "Every future friend and habitat" : {
+
+    },
+    "Every new feature" : {
+
+    },
+    "Every step counts" : {
+
+    },
+    "Everything in Premium" : {
+
+    },
+    "Everything we add next is included" : {
+
+    },
+    "Fast Friday!" : {
+
+    },
+    "Feel healthier" : {
+
+    },
+    "Follows your iPhone's language" : {
+
+    },
+    "Free for %@, then %@/month. Renews automatically until you cancel in Settings." : {
+
+    },
+    "Fri-YAY!\nPaws down, goal done!" : {
+
+    },
+    "Friend invites: if you join with a friend's code, only that short code is saved in Apple's iCloud, so your friend's app can unlock their Jungle. It holds no name, email or health data." : {
+
+    },
+    "Friends" : {
+
+    },
+    "From a quiet pond to a starry night sky" : {
+
+    },
+    "Fuel & water" : {
+
+    },
+    "Fun multi-day goals, coming soon" : {
+
+    },
+    "Gear & safety" : {
+
+    },
+    "Gentle nudges" : {
+
+    },
+    "Gentle nudges from Pip at 11 AM, 3 PM and 7 PM" : {
+
+    },
+    "GET STARTED" : {
+
+    },
+    "Getting Pip ready" : {
+
+    },
+    "Go Premium" : {
+
+    },
+    "Goal %@" : {
+
+    },
+    "Goal reached" : {
+
+    },
+    "Goal reached!" : {
+
+    },
+    "Got an invite code?" : {
+
+    },
+    "Got it" : {
+
+    },
+    "Habitats" : {
+
+    },
+    "Habits & streaks" : {
+
+    },
+    "Healthy challenges" : {
+
+    },
+    "Healthy challenges, coming soon" : {
+
+    },
+    "Healthy tips" : {
+
+    },
+    "Hi! Cheetah Steps is made by one indie developer. If Pip is helping you move more, a quick rating on the App Store helps other people find the app and keeps new friends, habitats and features coming." : {
+
+    },
+    "How many kilometers?" : {
+
+    },
+    "How many miles?" : {
+
+    },
+    "How many minutes?" : {
+
+    },
+    "How many steps?" : {
+
+    },
+    "Hump day?\nMore like jump day!" : {
+
+    },
+    "In use" : {
+
+    },
+    "Install the app first, or pick another way to share." : {
+
+    },
+    "Invite a friend" : {
+
+    },
+    "Invite a friend to Cheetah Steps. When they join with your invite, the Jungle habitat is yours to keep, for free." : {
+
+    },
+    "Invite a friend. When they join, it's yours to keep for free." : {
+
+    },
+    "Invited by a friend?" : {
+
+    },
+    "iPhone language" : {
+
+    },
+    "Jungle" : {
+
+    },
+    "Kilometers (km)" : {
+
+    },
+    "Language" : {
+
+    },
+    "Last 7 days" : {
+
+    },
+    "Last 12 months" : {
+
+    },
+    "Less" : {
+      "extractionState" : "stale"
+    },
+    "Let Pip count for you" : {
+
+    },
+    "Let's move!" : {
+
+    },
+    "Lifetime" : {
+
+    },
+    "Lifetime Premium is %@ instead of %@." : {
+
+    },
+    "Lifetime, pay once" : {
+
+    },
+    "Lock all habitats again" : {
+
+    },
+    "Log your first steps" : {
+
+    },
+    "Lose weight" : {
+
+    },
+    "Main focus" : {
+
+    },
+    "Manage subscription" : {
+
+    },
+    "Marvelous Monday!" : {
+
+    },
+    "Maybe later" : {
+
+    },
+    "Meet %@" : {
+
+    },
+    "Messages" : {
+
+    },
+    "Miles (mi)" : {
+
+    },
+    "min" : {
+
+    },
+    "Mix it up" : {
+
+    },
+    "Mon 14  ·  %lld%% · %@ steps" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Mon 14  ·  %1$lld%% · %2$@ steps"
+          }
+        }
+      }
+    },
+    "Monday, meet\nyour match!" : {
+
+    },
+    "Month" : {
+
+    },
+    "Monthly" : {
+
+    },
+    "More" : {
+
+    },
+    "More energy" : {
+
+    },
+    "More energy, better sleep" : {
+
+    },
+    "Mostly sitting" : {
+
+    },
+    "Move a little,\nall day long" : {
+
+    },
+    "Moving more can lift how you feel" : {
+
+    },
+    "My Cheetah Steps day" : {
+
+    },
+    "NEW" : {
+
+    },
+    "New animal friends" : {
+
+    },
+    "New friend!" : {
+
+    },
+    "New habitat!" : {
+
+    },
+    "Nice one!" : {
+
+    },
+    "Night Sky" : {
+
+    },
+    "No entries" : {
+
+    },
+    "No payment until your trial ends" : {
+
+    },
+    "No purchase found" : {
+
+    },
+    "Not now" : {
+
+    },
+    "Nothing to restore" : {
+
+    },
+    "now" : {
+
+    },
+    "of %@ steps" : {
+
+    },
+    "of %@ steps · %lld%%" : {
+      "extractionState" : "stale"
+    },
+    "OK" : {
+
+    },
+    "On my feet sometimes" : {
+
+    },
+    "One payment, yours forever" : {
+
+    },
+    "One-time payment. No subscription." : {
+
+    },
+    "Paste or type the code from your friend's invite. It unlocks the Jungle habitat for them." : {
+
+    },
+    "Pay once, no subscription. %lld%% less than 2 years of Monthly." : {
+
+    },
+    "Pick where you run. Reach milestones to unlock more" : {
+
+    },
+    "Pick who runs with you on the home screen" : {
+
+    },
+    "Pip at home" : {
+
+    },
+    "Pip hopes you're enjoying Premium! If you'd rather not continue, cancel in Settings › Apple Account › Subscriptions." : {
+
+    },
+    "Pip in your habitat with today's steps and streak." : {
+      "extractionState" : "stale"
+    },
+    "Pip is almost full! A few more steps before bed?" : {
+
+    },
+    "Pip is stretching 🐾" : {
+
+    },
+    "Pip is stretching. Fancy a quick walk before lunch? 🐾" : {
+
+    },
+    "Pip on your Apple Watch" : {
+
+    },
+    "Pip on your wrist" : {
+
+    },
+    "Pip raced back with a deal!" : {
+
+    },
+    "Pip the Cheetah" : {
+
+    },
+    "Pip will cheer you on when you've been sitting too long." : {
+
+    },
+    "Pip's deal: %@ instead of %@" : {
+
+    },
+    "Pip's progress" : {
+      "extractionState" : "stale"
+    },
+    "Please sign in to iCloud in your iPhone's Settings, then try again." : {
+
+    },
+    "Pond" : {
+
+    },
+    "Premium" : {
+
+    },
+    "PREMIUM" : {
+
+    },
+    "Premium restored" : {
+
+    },
+    "Pretend free" : {
+
+    },
+    "Pretend habitats earned: %lld of %lld" : {
+
+    },
+    "Pretend Premium" : {
+
+    },
+    "Privacy" : {
+
+    },
+    "Progress" : {
+
+    },
+    "Purchases are handled by Apple. We never see your payment details." : {
+
+    },
+    "Purchases aren't available right now. Please check your connection and try again." : {
+
+    },
+    "Questions? Contact us through the App Store page." : {
+      "extractionState" : "stale"
+    },
+    "Questions? Write to us at cheetahstepsapp@gmail.com" : {
+
+    },
+    "Quick add" : {
+
+    },
+    "Quick add activity" : {
+
+    },
+    "Rate Cheetah Steps" : {
+
+    },
+    "Rate on the App Store" : {
+
+    },
+    "Reach your daily goal once to unlock" : {
+
+    },
+    "Reach your goal on %@ days" : {
+
+    },
+    "Read the full privacy policy" : {
+
+    },
+    "Real" : {
+
+    },
+    "Recommended goal" : {
+
+    },
+    "Remind me to move" : {
+
+    },
+    "Reminders" : {
+
+    },
+    "Renews every month" : {
+
+    },
+    "Reopen Cheetah Steps" : {
+
+    },
+    "Replay onboarding" : {
+
+    },
+    "Restore" : {
+
+    },
+    "Restore purchases" : {
+
+    },
+    "RUN" : {
+
+    },
+    "Running" : {
+
+    },
+    "Savanna" : {
+
+    },
+    "See everything in Premium" : {
+
+    },
+    "See Pip fill up as you move, add activities with the Digital Crown, and put Pip on your watch face." : {
+
+    },
+    "Setting your daily goal" : {
+
+    },
+    "Settings" : {
+
+    },
+    "Share" : {
+
+    },
+    "Share another way" : {
+
+    },
+    "Share my day" : {
+
+    },
+    "Share your day" : {
+
+    },
+    "share.more" : {
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "More"
+          }
+        }
+      }
+    },
+    "Shareable recap card" : {
+
+    },
+    "Short walks add up to a better day" : {
+
+    },
+    "SKIP" : {
+
+    },
+    "Sleep & energy" : {
+
+    },
+    "Snowy Mountain" : {
+
+    },
+    "Sounds" : {
+
+    },
+    "Source: %@" : {
+
+    },
+    "Speedy Saturday!" : {
+
+    },
+    "Spots out, paws up.\nSaturday is yours!" : {
+
+    },
+    "Sprinty Sunday!" : {
+
+    },
+    "Start my free trial" : {
+
+    },
+    "Start my free week" : {
+
+    },
+    "steps" : {
+
+    },
+    "Steps" : {
+      "extractionState" : "stale"
+    },
+    "steps · %lld%% of your goal" : {
+
+    },
+    "steps a day" : {
+
+    },
+    "Steps sync automatically" : {
+
+    },
+    "Steps today" : {
+
+    },
+    "Streak safe for today!" : {
+
+    },
+    "Subscribe for %@/month" : {
+
+    },
+    "Sunday stroll?\nMore like Sunday glow!" : {
+
+    },
+    "SWIM" : {
+
+    },
+    "Swimming" : {
+
+    },
+    "Ta-da when you add an activity" : {
+
+    },
+    "Tail wag alert" : {
+
+    },
+    "Tap again to remove" : {
+      "extractionState" : "stale"
+    },
+    "Tap to invite a friend" : {
+
+    },
+    "TAP TO LOG" : {
+
+    },
+    "Terms" : {
+
+    },
+    "Terms of use" : {
+
+    },
+    "Terry the Turtle" : {
+
+    },
+    "Terry the turtle joins first, with more friends on the way" : {
+
+    },
+    "TESTING (BETA ONLY)" : {
+
+    },
+    "Thanks for helping Pip grow. Every friend, habitat and tip is yours." : {
+
+    },
+    "Thanks for joining!" : {
+
+    },
+    "Thanks! Your friend gets the Jungle habitat." : {
+
+    },
+    "That's your own code. Send it to a friend instead!" : {
+
+    },
+    "Three fresh tips every day, backed by real studies" : {
+
+    },
+    "Thunder Thursday!" : {
+
+    },
+    "Thursday zoomies,\nofficially unlocked!" : {
+
+    },
+    "Tips are general ideas for staying active and feeling good. They aren't medical advice. If something hurts or you have a health condition, check with a doctor." : {
+
+    },
+    "To install it, open the Watch app on your iPhone, scroll to Available Apps, and tap Install next to Cheetah Steps." : {
+
+    },
+    "Today" : {
+
+    },
+    "Today's steps and how close you are to your goal." : {
+      "extractionState" : "stale"
+    },
+    "Train for a run" : {
+
+    },
+    "Tuesday tracks,\ntotally crushed!" : {
+
+    },
+    "Turbo Tuesday!" : {
+
+    },
+    "Type the amount" : {
+
+    },
+    "Under 18" : {
+
+    },
+    "Units" : {
+      "extractionState" : "stale"
+    },
+    "Unlock everything" : {
+
+    },
+    "Unlock for %@" : {
+
+    },
+    "Unlock it all with Lifetime or the free trial" : {
+
+    },
+    "Unlock the Jungle" : {
+
+    },
+    "Unlock this widget with Premium" : {
+
+    },
+    "Unlocked" : {
+
+    },
+    "Unlocks the Jungle when they join" : {
+
+    },
+    "Up to %@" : {
+
+    },
+    "Use %@" : {
+
+    },
+    "Use code" : {
+
+    },
+    "Use recommended: %@" : {
+
+    },
+    "Use the add button on the home screen" : {
+
+    },
+    "Used for runs. Walks are always counted in steps." : {
+
+    },
+    "Very active" : {
+
+    },
+    "View all" : {
+
+    },
+    "Waiting for approval" : {
+
+    },
+    "WALK" : {
+
+    },
+    "Walk %@ steps in total" : {
+
+    },
+    "Walk, run, cycle, swim and dance, each in its own color inside Pip" : {
+
+    },
+    "Walk, run, cycle, swim or dance,\nand watch Pip fill up." : {
+
+    },
+    "Walking" : {
+
+    },
+    "Walks and runs you add by hand show up here. Long-press one to delete it." : {
+
+    },
+    "Walks or workouts a few times a week" : {
+
+    },
+    "Warm up & recover" : {
+
+    },
+    "Warming up Pip" : {
+
+    },
+    "We couldn't find a Premium purchase for this Apple Account." : {
+
+    },
+    "We'll remind you before it ends" : {
+
+    },
+    "Week" : {
+
+    },
+    "Wild Wednesday!" : {
+
+    },
+    "With you now" : {
+
+    },
+    "Workouts or long walks most days" : {
+
+    },
+    "Year" : {
+
+    },
+    "You can add up to %@ more steps today" : {
+
+    },
+    "You reached your daily goal, so %@ wants to join you!" : {
+
+    },
+    "You're Premium!" : {
+
+    },
+    "You've already used an invite code." : {
+
+    },
+    "You've been still for a while. Stroll time?" : {
+
+    },
+    "You've reached today's limit of %@ added steps" : {
+
+    },
+    "You've totally got this." : {
+
+    },
+    "Your daily step goal" : {
+
+    },
+    "Your day as a picture, set in your favorite habitat" : {
+
+    },
+    "Your free trial ends tomorrow" : {
+
+    },
+    "Your friend's Jungle habitat is on its way." : {
+
+    },
+    "Your friends" : {
+
+    },
+    "Your info stays on your phone." : {
+
+    },
+    "Your purchase needs approval. Premium unlocks as soon as it's approved." : {
+
+    },
+    "Your steps and activities stay on your iPhone (and your Apple Watch, if you use one). Cheetah Steps has no account, no ads and no tracking, and doesn't send your health data anywhere." : {
+
+    }
+  },
+  "version" : "1.0"
+}
