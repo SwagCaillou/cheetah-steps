@@ -123,6 +123,47 @@
           }
         }
       }
+    },
+    "NSPhotoLibraryAddUsageDescription": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps sichert deine Karte in deinen Fotos, wenn du das auswählst."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps guarda tu tarjeta en tus fotos cuando tú lo pides."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cheetah Steps enregistre votre carte dans vos photos quand vous le demandez."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シェアカードを写真に保存するときに使います。"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O Cheetah Steps salva seu cartão nas suas fotos quando você pede."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当你选择保存时，Cheetah Steps 会把分享卡片存到你的照片中。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -7,6 +7,8 @@ import StoreKit
 /// trial card, then "Everything in Premium". The buy button stays pinned at the bottom.
 /// The X always works and carries on as a free member.
 struct PaywallView: View {
+    /// Opened from Pip's deal: Lifetime is sold for the lower price here too.
+    var deal = false
     /// X pressed: carry on as a free member.
     var onClose: () -> Void
     /// Bought or restored.
@@ -17,12 +19,8 @@ struct PaywallView: View {
     @Environment(PremiumStore.self) private var store
     @State private var plan: Plan = Demo.shot == "paywallTrial" ? .trial : .lifetime
     @State private var slide: Int? = 0
-    @State private var busy = false
-    @State private var alert: AlertInfo?
+    @State private var checkout = Checkout()
     @State private var showPrivacy = false
-    @State private var appeared = false
-
-    struct AlertInfo: Identifiable { let id = UUID(); let title: String; let message: String }
 
     var body: some View {
         ZStack(alignment: .bottom) {
@@ -59,26 +57,18 @@ struct PaywallView: View {
             bottomBar
         }
         .background(Theme.background.ignoresSafeArea())
+        .overlay(alignment: .top) {
+            if deal { dealRibbon.padding(.top, 34) }
+        }
         .overlay(alignment: .topLeading) {
-            Button {
-                Haptics.soft()
-                onClose()
-            } label: {
-                Image(systemName: "xmark")
-                    .font(.system(size: 14, weight: .heavy))
-                    .foregroundStyle(Theme.ink.opacity(0.6))
-                    .frame(width: 34, height: 34)
-                    .background(Circle().fill(Color.white.opacity(0.92)))
-                    .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
-            }
-            .buttonStyle(SquishStyle())
-            .padding(.leading, 18)
-            .padding(.top, 6)
-            .accessibilityLabel("Close and continue for free")
+            RoundCloseButton(action: onClose)
+                .padding(.leading, 18)
+                .padding(.top, 6)
+                .accessibilityLabel("Close and continue for free")
         }
         .animation(.spring(response: 0.4, dampingFraction: 0.8), value: plan)
-        .alert(item: $alert) { info in
-            Alert(title: Text(info.title), message: Text(info.message), dismissButton: .default(Text("OK")))
+        .alert(item: $checkout.note) { note in
+            Alert(title: Text(note.title), message: Text(note.message), dismissButton: .default(Text("OK")))
         }
         .sheet(isPresented: $showPrivacy) { PrivacyNoteView() }
         .task {
@@ -143,13 +133,46 @@ struct PaywallView: View {
     private var lifetimeCard: some View {
         planCard(.lifetime,
                  title: String(localized: "Lifetime, pay once"),
-                 detail: AnyView(
+                 detail: deal ? AnyView(dealPrices) : AnyView(
                     HStack(spacing: 5) {
                         Text(store.lifetimeAnchor).strikethrough().foregroundStyle(Theme.ink.opacity(0.35))
                         Text("\(store.lifetimePrice) · no subscription")
                     }),
                  bullets: [String(localized: "One payment, yours forever"), String(localized: "Every future friend and habitat")],
-                 sticker: String(localized: "60% OFF"))
+                 sticker: deal ? String(localized: "\(store.dealPercentOff)% OFF") : String(localized: "60% OFF"))
+    }
+
+    /// "$47.76 $17.99 $15", with the first two crossed out.
+    private var dealPrices: some View {
+        HStack(alignment: .firstTextBaseline, spacing: 7) {
+            Group {
+                Text(store.lifetimeAnchor).strikethrough()
+                Text(store.lifetimePrice).strikethrough()
+            }
+            .foregroundStyle(Theme.ink.opacity(0.35))
+            Text(store.dealPrice)
+                .font(.rounded(23, .black))
+                .foregroundStyle(Theme.ink)
+        }
+    }
+
+    private var dealRibbon: some View {
+        HStack(spacing: 9) {
+            IconView(.paw, size: 13)
+            Text("Pip's deal: \(store.dealPrice) instead of \(store.lifetimePrice)")
+                .font(.rounded(14.5, .heavy))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal, 16)
+        .padding(.vertical, 9)
+        .background {
+            Capsule().fill(Color(hex: 0xE5523C))
+                .background(Capsule().fill(Color(hex: 0xB93A28)).offset(y: 3))
+                .shadow(color: Theme.shadow.opacity(0.22), radius: 7, y: 5)
+        }
+        .padding(.horizontal, 24)
     }
 
     private var trialCard: some View {
@@ -235,7 +258,7 @@ struct PaywallView: View {
 
     private var buttonTitle: String {
         switch plan {
-        case .lifetime: return String(localized: "Unlock for \(store.lifetimePrice)")
+        case .lifetime: return String(localized: "Unlock for \(deal ? store.dealPrice : store.lifetimePrice)")
         case .trial:
             guard store.trialEligible else { return String(localized: "Subscribe for \(store.monthlyPrice)/month") }
             return store.trialDays == 7 ? String(localized: "Start my free week") : String(localized: "Start my free trial")
@@ -245,12 +268,17 @@ struct PaywallView: View {
     private var smallPrint: String {
         switch plan {
         case .lifetime:
-            return String(localized: "One-time payment. No subscription.")
+            return deal ? Self.dealSmallPrint(store) : String(localized: "One-time payment. No subscription.")
         case .trial:
             return store.trialEligible
                 ? String(localized: "Free for \(store.trialLength), then \(store.monthlyPrice)/month. Renews automatically until you cancel in Settings.")
                 : String(localized: "\(store.monthlyPrice)/month. Renews automatically until you cancel in Settings.")
         }
+    }
+
+    /// What the "68% OFF" compares with, in words. Also on the deal popup.
+    static func dealSmallPrint(_ store: PremiumStore) -> String {
+        String(localized: "One-time payment, no subscription. \(store.dealPercentOff)% less than 2 years of Monthly.")
     }
 
     private var bottomBar: some View {
@@ -259,13 +287,13 @@ struct PaywallView: View {
                 Task { await buy() }
             } label: {
                 ZStack {
-                    Text(buttonTitle).opacity(busy ? 0 : 1)
-                    if busy { ProgressView().tint(.white) }
+                    Text(buttonTitle).opacity(checkout.busy ? 0 : 1)
+                    if checkout.busy { ProgressView().tint(.white) }
                 }
                 .frame(maxWidth: .infinity)
             }
             .buttonStyle(PillButtonStyle(color: Theme.sprint))
-            .disabled(busy)
+            .disabled(checkout.busy)
             .contentTransition(.opacity)
 
             Text(smallPrint)
@@ -274,14 +302,10 @@ struct PaywallView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
 
-            HStack(spacing: 14) {
-                Button("Restore") { Task { await restore() } }
-                Link("Terms", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
-                Button("Privacy") { showPrivacy = true }
-            }
-            .font(.rounded(12, .bold))
-            .foregroundStyle(Theme.ink.opacity(0.5))
-            .disabled(busy)
+            PurchaseLinks(onRestore: {
+                Task { if await checkout.restore(in: store) { onUnlocked() } }
+            }, onPrivacy: { showPrivacy = true })
+            .disabled(checkout.busy)
         }
         .padding(.horizontal, 24)
         .padding(.top, 26)
@@ -297,35 +321,50 @@ struct PaywallView: View {
     // MARK: Actions
 
     private func buy() async {
-        busy = true
-        defer { busy = false }
-        let id = plan == .lifetime ? PremiumStore.lifetimeID : PremiumStore.monthlyID
         let startsTrial = plan == .trial && store.trialEligible
-        switch await store.buy(id) {
-        case .purchased:
-            Haptics.success()
-            if startsTrial { await ReminderScheduler.scheduleTrialEndingReminder(trialDays: store.trialDays) }
-            onUnlocked()
-        case .cancelled:
-            break
-        case .pending:
-            alert = AlertInfo(title: String(localized: "Waiting for approval"),
-                              message: String(localized: "Your purchase needs approval. Premium unlocks as soon as it's approved."))
-        case .failed(let message):
-            alert = AlertInfo(title: String(localized: "Couldn't complete the purchase"), message: message)
+        let id = switch plan {
+        case .lifetime: deal ? PremiumStore.lifetimeDealID : PremiumStore.lifetimeID
+        case .trial: PremiumStore.monthlyID
         }
+        guard await checkout.buy(id, in: store) else { return }
+        if startsTrial { await ReminderScheduler.scheduleTrialEndingReminder(trialDays: store.trialDays) }
+        onUnlocked()
     }
+}
 
-    private func restore() async {
-        busy = true
-        defer { busy = false }
-        if await store.restore() {
-            Haptics.success()
-            onUnlocked()
-        } else {
-            alert = AlertInfo(title: String(localized: "Nothing to restore"),
-                              message: String(localized: "We couldn't find a Premium purchase for this Apple Account."))
+/// The small links under every buy button.
+struct PurchaseLinks: View {
+    var onRestore: () -> Void
+    var onPrivacy: () -> Void
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Button("Restore", action: onRestore)
+            Link("Terms", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
+            Button("Privacy", action: onPrivacy)
         }
+        .font(.rounded(12, .bold))
+        .foregroundStyle(Theme.ink.opacity(0.5))
+    }
+}
+
+/// The round white X on the paywall and on Pip's deal.
+struct RoundCloseButton: View {
+    var action: () -> Void
+
+    var body: some View {
+        Button {
+            Haptics.soft()
+            action()
+        } label: {
+            Image(systemName: "xmark")
+                .font(.system(size: 14, weight: .heavy))
+                .foregroundStyle(Theme.ink.opacity(0.6))
+                .frame(width: 34, height: 34)
+                .background(Circle().fill(Color.white.opacity(0.92)))
+                .shadow(color: .black.opacity(0.08), radius: 4, y: 2)
+        }
+        .buttonStyle(SquishStyle())
     }
 }
 
@@ -523,9 +562,10 @@ struct PrivacyNoteView: View {
 
 extension View {
     /// Shows the paywall full screen. `onUnlocked` runs after a purchase or restore.
-    func paywallCover(isPresented: Binding<Bool>, onUnlocked: @escaping () -> Void = {}) -> some View {
+    func paywallCover(isPresented: Binding<Bool>, deal: Bool = false, onUnlocked: @escaping () -> Void = {}) -> some View {
         fullScreenCover(isPresented: isPresented) {
-            PaywallView(onClose: { isPresented.wrappedValue = false },
+            PaywallView(deal: deal,
+                        onClose: { isPresented.wrappedValue = false },
                         onUnlocked: {
                             isPresented.wrappedValue = false
                             onUnlocked()

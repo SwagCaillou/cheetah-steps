@@ -92,7 +92,7 @@ jobs:
           }
           case "${{ matrix.set }}" in
             english)
-              for screen in welcome firstSteps health reminders goalCalculator benefits loading paywall paywallTrial paywallFeatures homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock polishHome polishGoal polishAdd polishType polishCalendar polishHabitats polishTips; do
+              for screen in welcome firstSteps health reminders goalCalculator benefits loading paywall paywallTrial paywallFeatures homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock polishHome polishGoal polishAdd polishType polishCalendar polishHabitats polishTips polishShare shareFree polishStory sale saleFull; do
                 shoot "$screen" en "$screen"
               done
               ;;
@@ -100,7 +100,7 @@ jobs:
               # A few screens in each language, to check the translations fit.
               if [ "${{ matrix.set }}" = languages-1 ]; then LANGS="es fr de"; else LANGS="pt-BR ja zh-Hans"; fi
               for lang in $LANGS; do
-                for screen in firstSteps health benefits paywall paywallFeatures homePremium settings polishHome polishAdd polishCalendar; do
+                for screen in firstSteps health benefits paywall paywallFeatures homePremium settings polishHome polishAdd polishCalendar polishShare sale saleFull; do
                   shoot "$screen" "$lang" "$lang-$screen"
                 done
               done
@@ -108,10 +108,10 @@ jobs:
             small-iphone)
               # German has the longest texts, so it shows best whether a page still fits (French on the Health page).
               shoot health fr small-fr-health
-              for screen in welcome firstSteps health reminders goalCalculator benefits loading homeFree; do
+              for screen in welcome firstSteps health reminders goalCalculator benefits loading homeFree sale; do
                 shoot "$screen" de "small-de-$screen"
               done
-              for screen in benefits paywall homeFree polishHome polishGoal polishAdd polishType polishCalendar polishHabitats settings; do
+              for screen in benefits paywall homeFree polishHome polishGoal polishAdd polishType polishCalendar polishHabitats settings polishShare sale saleFull; do
                 shoot "$screen" en "small-en-$screen"
               done
               ;;

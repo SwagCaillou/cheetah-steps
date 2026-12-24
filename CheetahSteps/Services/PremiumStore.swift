@@ -3,8 +3,10 @@ import StoreKit
 
 /// Premium purchases through Apple (StoreKit 2). No server: Apple keeps the receipts on the phone.
 ///
-/// Two products, set up in App Store Connect:
+/// Three products, set up in App Store Connect:
 /// - Lifetime: a one-time purchase (non-consumable).
+/// - Lifetime deal: the same thing for less, only sold in the popup for free members (see SaleOffer).
+///   Apple gives every product one price, so the lower price needs its own product.
 /// - Monthly: an auto-renewing subscription with a free trial (introductory offer).
 ///
 /// The answer ("is this person Premium?") is saved under `Keys.isPremium`, so every screen that
@@ -13,11 +15,13 @@ import StoreKit
 @Observable
 final class PremiumStore {
     static let lifetimeID = "com.shahpour.cheetahsteps.lifetime"
+    static let lifetimeDealID = "com.shahpour.cheetahsteps.lifetime.sale"
     static let monthlyID = "com.shahpour.cheetahsteps.monthly"
-    static let allIDs = [lifetimeID, monthlyID]
+    static let allIDs = [lifetimeID, lifetimeDealID, monthlyID]
 
     /// Shown when Apple's prices haven't loaded yet (offline, or products not set up in App Store Connect).
     static let fallbackLifetimePrice = "$17.99"
+    static let fallbackDealPrice = "$15"
     static let fallbackMonthlyPrice = "$1.99"
     /// The "was" price on the Lifetime card: 2 years of Monthly (24 x $1.99).
     static let fallbackLifetimeAnchor = "$47.76"
@@ -61,6 +65,36 @@ final class PremiumStore {
     var lifetimeAnchor: String {
         guard let monthly = products[Self.monthlyID] else { return Self.fallbackLifetimeAnchor }
         return (monthly.price * 24).formatted(monthly.priceFormatStyle)
+    }
+
+    /// The deal's price, without cents when it's a round number ("$15", not "$15.00").
+    var dealPrice: String {
+        guard let deal = products[Self.lifetimeDealID] else { return Self.fallbackDealPrice }
+        var wholePart = Decimal()
+        var price = deal.price
+        NSDecimalRound(&wholePart, &price, 0, .down)
+        return wholePart == price
+            ? price.formatted(deal.priceFormatStyle.precision(.fractionLength(0)))
+            : deal.displayPrice
+    }
+
+    /// How much less the deal costs than 2 years of Monthly, the same comparison as on the paywall.
+    /// Rounded down, so it never promises too much.
+    var dealPercentOff: Int {
+        guard let deal = products[Self.lifetimeDealID], let monthly = products[Self.monthlyID], monthly.price > 0 else {
+            return 68   // $15 instead of 24 x $1.99
+        }
+        let share = NSDecimalNumber(decimal: deal.price / (monthly.price * 24)).doubleValue
+        return max(0, Int((1 - share) * 100))
+    }
+
+    /// True once Apple has sent the deal, and it really is cheaper than the normal Lifetime price.
+    /// Test builds may show the popup before the product exists in App Store Connect.
+    var dealIsReady: Bool {
+        guard let deal = products[Self.lifetimeDealID], let lifetime = products[Self.lifetimeID] else {
+            return BuildFlags.testingTools
+        }
+        return deal.price < lifetime.price
     }
 
     /// "7 days", "3 days"... in the person's language, read from Apple so it matches App Store Connect.

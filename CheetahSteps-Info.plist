@@ -13,5 +13,18 @@
 			</array>
 		</dict>
 	</array>
+	<!-- The free number Meta gives Cheetah Steps, so Instagram and Facebook accept its stories
+	     (IPHONE_SETUP.md, section 8). Not a secret. Empty = those two tiles open the share list. -->
+	<key>FacebookAppID</key>
+	<string></string>
+	<!-- Lets the app ask iOS whether Instagram and Facebook are on this iPhone. -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>instagram-stories</string>
+		<string>facebook-stories</string>
+	</array>
+	<!-- "Save Image" in the share list needs this text, or the app would close. -->
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Cheetah Steps saves your share card to your photos when you ask it to.</string>
 </dict>
 </plist>

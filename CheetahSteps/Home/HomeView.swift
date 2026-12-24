@@ -8,6 +8,7 @@ struct HomeView: View {
     @Environment(HealthKitManager.self) private var health
     @Environment(MotionManager.self) private var motion
     @Environment(WatchSync.self) private var watchSync
+    @Environment(PremiumStore.self) private var store
     @Query(sort: \ActivityEntry.date, order: .reverse) private var entries: [ActivityEntry]
 
     @AppStorage(Keys.dailyGoal) private var goal = GoalCalculator.commonGoal
@@ -20,12 +21,12 @@ struct HomeView: View {
     @State private var revealID = 0
     @State private var showAdd = Demo.shot == "polishAdd" || Demo.shot == "polishType"
     @State private var showSettings = Demo.shot.hasPrefix("settings")
-    @State private var showPaywall = false
+    @State private var showPaywall = Demo.shot == "saleFull"
     @State private var runBurst = false
     @State private var runBurstID = 0
     @State private var pipBounce = false
     @State private var showConfetti = false
-    @State private var showShareCard = Demo.shot == "storeShare"
+    @State private var showShareCard = ["storeShare", "polishShare", "shareFree"].contains(Demo.shot)
     @State private var cheerOnOpen = false
     @State private var showCalendar = Demo.shot == "storeCalendar" || Demo.shot == "polishCalendar"
     @State private var showFriends = Demo.shot == "friendsFree" || Demo.shot == "storeHabitats" || Demo.shot == "polishHabitats"
@@ -54,6 +55,10 @@ struct HomeView: View {
     @State private var showRatingPrompt = false
     /// The rating popup showed during this visit, so the invite popup waits for the next one.
     @State private var askedThisVisit = false
+    /// Pip's deal for free members (see SaleOffer).
+    @State private var showDeal = Demo.shot == "sale"
+    /// Something already popped up by itself during this visit, so Pip's deal waits for the next one.
+    @State private var popupThisVisit = false
 
     private let calendar = Calendar.current
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -111,6 +116,7 @@ struct HomeView: View {
         guard goalReached, lastCelebratedDay != todayKey else { return }
         lastCelebratedDay = todayKey
         cheerOnOpen = true
+        popupThisVisit = true
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { showShareCard = true }
     }
 
@@ -275,7 +281,7 @@ struct HomeView: View {
         .fullScreenCover(isPresented: $showSettings) {
             SettingsView()
         }
-        .paywallCover(isPresented: $showPaywall)
+        .paywallCover(isPresented: $showPaywall, deal: Demo.shot == "saleFull")
         .sheet(item: $currentReveal, onDismiss: {
             // The rating popup comes about 2 seconds after the Pond celebration closes, whether it
             // was closed with a button or swiped away.
@@ -324,6 +330,7 @@ struct HomeView: View {
                 ratingDue = true
                 DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { presentUnlockIfReady() }
             }
+            offerDealSoon()
             await checkFriendInvite()
         }
         .sheet(isPresented: $showRatingPrompt, onDismiss: {
@@ -336,11 +343,20 @@ struct HomeView: View {
         .inviteJunglePrompt(isPresented: $showInvitePrompt) {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
         }
+        .sheet(isPresented: $showDeal, onDismiss: {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
+        }) {
+            SaleOfferView()
+        }
         .onChange(of: friendJoined) { _, _ in checkUnlocks() }
         .onChange(of: testStage) { _, _ in checkUnlocks() }
         .onChange(of: isPremium) { _, _ in dropPremiumPicksIfFree() }
         .onChange(of: showSettings) { _, open in
             if !open { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() } }
+        }
+        .onChange(of: showAdd) { _, open in
+            // After Pip's little run, and after anything the new activity unlocked.
+            if !open { DispatchQueue.main.asyncAfter(deadline: .now() + 4) { presentUnlockIfReady() } }
         }
         .onChange(of: friendRaw) { _, _ in
             ProgressLog.recordFriend(friend)
@@ -353,12 +369,16 @@ struct HomeView: View {
                 saveWidgetAdds()
                 Task {
                     await health.refresh()
+                    offerDealSoon()
                     await checkFriendInvite()
                 }
                 motion.start()
             } else {
                 motion.pauseSensor()
-                if phase == .background { askedThisVisit = false }
+                if phase == .background {
+                    askedThisVisit = false
+                    popupThisVisit = false
+                }
             }
         }
         .onChange(of: goalReached) { _, reached in
@@ -478,9 +498,21 @@ struct HomeView: View {
         if await Invites.friendHasJoined() { friendJoined = true }
     }
 
+    /// Pip's deal comes a few seconds after the app opens, so Pip and the numbers are seen first.
+    private func offerDealSoon() {
+        guard !isPremium, SaleOffer.isDue() else { return }
+        Task {
+            // Apple's prices may not be in yet if the app was opened without internet.
+            if !store.dealIsReady { await store.loadProducts() }
+            try? await Task.sleep(for: .seconds(3))
+            presentUnlockIfReady()
+        }
+    }
+
     /// Shows the next unlock once the share card, calendar, friends screen and settings are out of the way.
+    /// Then, one at a time: the rating popup, the invite popup and Pip's deal.
     private func presentUnlockIfReady() {
-        guard currentReveal == nil, !showRatingPrompt, !showInvitePrompt,
+        guard currentReveal == nil, !showRatingPrompt, !showInvitePrompt, !showDeal, !showPaywall,
               !showShareCard, !showAdd, !showCalendar, !showFriends, !showSettings else { return }
         if !revealQueue.isEmpty {
             let next = revealQueue.removeFirst()
@@ -495,7 +527,13 @@ struct HomeView: View {
             inviteDue = false
             askedForInvite = true
             showInvitePrompt = true
+        } else if !popupThisVisit, !isPremium, store.dealIsReady, SaleOffer.isDue() {
+            SaleOffer.scheduleNext()
+            showDeal = true
+        } else {
+            return
         }
+        popupThisVisit = true
     }
 
     private func openCalendar() {

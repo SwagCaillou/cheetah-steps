@@ -91,7 +91,15 @@ struct ShareCardView: View {
             .font(.rounded(11, .heavy))
             .kerning(1)
             .foregroundStyle(footerColor)
+            // A soft glow keeps it readable where grass or flowers run behind the letters.
+            .shadow(color: footerGlow, radius: 3)
+            .shadow(color: footerGlow, radius: 2)
             .padding(.bottom, 18)
+    }
+
+    private var footerGlow: Color {
+        guard let habitat else { return .clear }
+        return habitat.hasDarkGround ? .black.opacity(0.5) : .white.opacity(0.6)
     }
 
     private var activityIcons: some View {
@@ -125,6 +133,7 @@ struct ShareCardView: View {
             HStack(spacing: 12) {
                 Image(data.friend.sittingAsset)
                     .resizable()
+                    .interpolation(.high)
                     .scaledToFit()
                     .frame(height: 72)
                 VStack(alignment: .leading, spacing: 0) {
@@ -183,6 +192,7 @@ struct ShareCardView: View {
             HStack(spacing: 10) {
                 Image(data.friend.sittingAsset)
                     .resizable()
+                    .interpolation(.high)
                     .scaledToFit()
                     .frame(height: 50)
                 VStack(alignment: .leading, spacing: 1) {
@@ -206,15 +216,7 @@ struct ShareCardView: View {
                 .lineLimit(1)
                 .fixedSize()
                 Spacer(minLength: 4)
-                HStack(spacing: 6) {
-                    ForEach(data.kinds) { kind in
-                        Image(systemName: kind.symbol)
-                            .font(.system(size: 16, weight: .bold))
-                            .foregroundStyle(Theme.ink.opacity(0.8))
-                            .frame(width: 34, height: 34)
-                            .background(Circle().fill(kind.color))
-                    }
-                }
+                smallActivityIcons
             }
             .padding(.vertical, 10)
             .padding(.horizontal, 14)
@@ -223,6 +225,27 @@ struct ShareCardView: View {
 
             footer.padding(.top, 12)
         }
+    }
+
+    /// The day's activities next to the numbers: one row, or two short rows when there are four or
+    /// five, because one long row squeezed the little friend down to a dot.
+    private var smallActivityIcons: some View {
+        let kinds = data.kinds
+        let perRow = kinds.count > 3 ? (kinds.count + 1) / 2 : 3
+        return VStack(spacing: 5) {
+            HStack(spacing: 6) { ForEach(kinds.prefix(perRow)) { smallIcon($0) } }
+            if kinds.count > perRow {
+                HStack(spacing: 6) { ForEach(kinds.dropFirst(perRow)) { smallIcon($0) } }
+            }
+        }
+    }
+
+    private func smallIcon(_ kind: ActivityKind) -> some View {
+        Image(systemName: kind.symbol)
+            .font(.system(size: 16, weight: .bold))
+            .foregroundStyle(Theme.ink.opacity(0.8))
+            .frame(width: 34, height: 34)
+            .background(Circle().fill(kind.color))
     }
 
     /// A few still confetti pieces behind Pip.
@@ -243,6 +266,40 @@ struct ShareCardView: View {
                     .offset(x: p.x, y: p.y + 10)
             }
         }
+    }
+}
+
+/// The card as a story for Instagram or Facebook: 9 by 16, the shape of the whole phone screen.
+///
+/// Both apps draw their own things over the top and the bottom of a story (your name, the reply box),
+/// so the card is a little smaller here and its own scenery, softly blurred, fills the rest.
+struct ShareStoryView: View {
+    var data: ShareCardData
+
+    var body: some View {
+        ZStack {
+            if let habitat = data.habitat {
+                HabitatScene(habitat: habitat, animated: false, focusY: 0.64)
+                    .scaleEffect(1.2)
+                    .blur(radius: 12)
+                Color.black.opacity(0.12)
+            } else {
+                LinearGradient(colors: [Theme.gold, Theme.savannaBottom], startPoint: .top, endPoint: .bottom)
+            }
+            ShareCardView(data: data)
+                .scaleEffect(0.8)
+                .shadow(color: Theme.shadow.opacity(0.35), radius: 14, y: 8)
+        }
+        .frame(width: ShareCardView.size.width, height: ShareCardView.size.height)
+        .clipped()
+    }
+
+    /// The finished picture, 1080 x 1920 pixels.
+    @MainActor static func picture(of data: ShareCardData) -> Data? {
+        let renderer = ImageRenderer(content: ShareStoryView(data: data))
+        renderer.scale = 3
+        renderer.isOpaque = true
+        return renderer.uiImage?.pngData()
     }
 }
 
@@ -320,13 +377,21 @@ struct GoalCheerView: View {
 }
 
 /// Slides up when the daily goal is reached: the card, a Share button and a Close button.
+/// Tapping Share swaps the button for four tiles: Messages, Instagram, Facebook and More.
 struct GoalCelebrationView: View {
     var data: ShareCardData
     /// true the first time the goal is hit today: the cheer plays before the card.
     var playCheer: Bool = false
     @Environment(\.dismiss) private var dismiss
-    @State private var rendered: Image?
+    /// The finished card, 1080 x 1920 pixels with see-through corners.
+    @State private var picture: UIImage?
     @State private var cheering = false
+    @State private var showTiles = Demo.shot == "polishShare" || Demo.shot == "shareFree"
+    @State private var showMessage = false
+    @State private var showShareList = false
+    /// Instagram or Facebook was tapped, but that app isn't on this iPhone.
+    @State private var appIsMissing = false
+    @State private var missingApp = ShareTarget.instagram
 
     var body: some View {
         ZStack {
@@ -355,13 +420,21 @@ struct GoalCelebrationView: View {
                     .shadow(color: .black.opacity(0.12), radius: 18, y: 8)
             }
 
-            if let rendered {
-                ShareLink(item: rendered,
-                          preview: SharePreview("My Cheetah Steps day", image: rendered)) {
-                    Label("Share", systemImage: "square.and.arrow.up")
-                        .frame(maxWidth: .infinity)
+            if picture != nil {
+                if showTiles {
+                    ShareTilesPanel(onPick: share)
+                        .transition(.scale(scale: 0.92, anchor: .bottom).combined(with: .opacity))
+                } else {
+                    Button {
+                        Haptics.soft()
+                        withAnimation(.spring(response: 0.45, dampingFraction: 0.76)) { showTiles = true }
+                    } label: {
+                        Label("Share", systemImage: "square.and.arrow.up")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(PillButtonStyle(color: Theme.sprint))
+                    .transition(.opacity)
                 }
-                .buttonStyle(PillButtonStyle(color: Theme.sprint))
             }
 
             Button("Close") { dismiss() }
@@ -373,17 +446,85 @@ struct GoalCelebrationView: View {
         .padding(.bottom, 12)
         .background(Theme.background.ignoresSafeArea())
         .task { render() }
+        .sheet(isPresented: $showMessage) {
+            if let png = picture?.pngData() {
+                MessageComposer(picture: png) { showMessage = false }
+                    .ignoresSafeArea()
+            }
+        }
+        .sheet(isPresented: $showShareList) {
+            if let picture {
+                CardShareSheet(picture: picture)
+                    .presentationDetents([.medium, .large])
+                    .ignoresSafeArea()
+            }
+        }
+        .alert("\(missingApp.title) isn't on this iPhone", isPresented: $appIsMissing) {
+            Button("Share another way") {
+                // Apple's list can only open once this message has closed.
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { showShareList = true }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Install the app first, or pick another way to share.")
+        }
+    }
+
+    /// A tile was tapped. Whatever can't be done on this iPhone falls back to Apple's share list.
+    private func share(to target: ShareTarget) {
+        switch target {
+        case .messages:
+            if MessageComposer.isAvailable { showMessage = true } else { showShareList = true }
+        case .instagram, .facebook:
+            Task {
+                guard let story = ShareStoryView.picture(of: data) else {
+                    showShareList = true
+                    return
+                }
+                switch await StorySharing.share(story, to: target) {
+                case .opened:
+                    break
+                case .notInstalled:
+                    missingApp = target
+                    appIsMissing = true
+                case .notSetUp:
+                    showShareList = true
+                }
+            }
+        case .more:
+            showShareList = true
+        }
     }
 
     @MainActor private func render() {
         let renderer = ImageRenderer(content: ShareCardView(data: data))
         renderer.scale = 3
-        if let ui = renderer.uiImage { rendered = Image(uiImage: ui) }
+        picture = renderer.uiImage
     }
 }
 
-#Preview {
-    GoalCelebrationView(data: ShareCardData(
+/// Picture for the build robot ("-shot polishStory"): the story just as Instagram and Facebook get it,
+/// for the plain card and for one with a habitat.
+struct StoryShot: View {
+    @State private var pictures: [UIImage] = []
+
+    var body: some View {
+        HStack(spacing: 8) {
+            ForEach(pictures, id: \.self) { Image(uiImage: $0).resizable().scaledToFit() }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.black)
+        .task {
+            var plain = ShareCardData.sample
+            plain.habitat = nil
+            pictures = [plain, .sample].compactMap { ShareStoryView.picture(of: $0).flatMap(UIImage.init(data:)) }
+        }
+    }
+}
+
+extension ShareCardData {
+    /// A made-up good day, for previews and the build robot's pictures.
+    static let sample = ShareCardData(
         date: .now,
         segments: [
             FillSegment(id: "a", color: ActivityKind.walking.color, amount: 0.52),
@@ -391,5 +532,9 @@ struct GoalCelebrationView: View {
             FillSegment(id: "c", color: ActivityKind.cycling.color, amount: 0.22),
         ],
         kinds: [.walking, .running, .cycling],
-        steps: 10_610, goal: 10_000, streak: 3))
+        steps: 10_610, goal: 10_000, streak: 3, habitat: .beach)
+}
+
+#Preview {
+    GoalCelebrationView(data: .sample)
 }
