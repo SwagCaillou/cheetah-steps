@@ -142,6 +142,7 @@ struct ShareCardView: View {
                     .padding(.bottom, 8)
             }
             .frame(maxHeight: 318)
+            .padding(.top, 4)
             .layoutPriority(-1)
 
             HStack(spacing: 12) {
@@ -174,7 +175,7 @@ struct ShareCardView: View {
                     .padding(.top, 8)
             }
 
-            Spacer(minLength: 0)
+            Spacer(minLength: 12)
                 .layoutPriority(-2)
             activityIcons
             footer.padding(.top, 14)

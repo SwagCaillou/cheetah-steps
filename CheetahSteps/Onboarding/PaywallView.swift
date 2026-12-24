@@ -105,6 +105,7 @@ struct PaywallView: View {
                 .contentMargins(.horizontal, max((geo.size.width - cardWidth) / 2, 0), for: .scrollContent)
                 .scrollTargetBehavior(.viewAligned)
                 .scrollPosition(id: $slide, anchor: .center)
+                .scrollClipDisabled()   // otherwise the white edges and soft shadows are cut off
             }
             .frame(height: 214)
 
