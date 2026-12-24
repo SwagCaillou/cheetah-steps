@@ -20,13 +20,16 @@ struct HealthPermissionView: View {
             Text("Let Pip count for you")
                 .font(.rounded(28, .heavy))
                 .foregroundStyle(Theme.ink)
-                // Two lines in longer languages, such as French.
+                // Two lines in longer languages, such as French, also on a small iPhone: there the
+                // picture below gives up some height instead of the title being cut off.
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 24)
             Text("Connect Apple Health and your steps fill Pip automatically. Allow Motion and Pip runs along whenever you do.")
                 .font(.rounded(15, .medium))
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, 32)
                 .padding(.top, 6)
 
@@ -63,7 +66,8 @@ struct HealthPermissionView: View {
                         .padding(.bottom, 30)
                 }
             }
-            .frame(height: 340)
+            .frame(minHeight: 240, maxHeight: 340)
+            .layoutPriority(1)
             .padding(.horizontal, 28)
             .padding(.top, 24)
             .popIn(delay: 0.1)
