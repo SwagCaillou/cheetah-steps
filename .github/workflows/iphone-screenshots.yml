@@ -90,11 +90,24 @@ jobs:
             sleep "$WAIT"
             xcrun simctl io "$UDID" screenshot "shots/$3.png"
           }
+          # live <picture name> <when Pip's next deal is due, in seconds since 1970>
+          # Opens the app the normal way, as a free member who finished onboarding, to check that the
+          # deal pops up by itself when it's time and stays away when it isn't.
+          live() {
+            if [ -n "$ONLY" ] && [[ " $ONLY " != *" $1 "* ]]; then return 0; fi
+            ONLY="" shoot homeFree en "$1"
+            xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps
+            xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -nextDealAt "$2" -AppleLanguages "(en)"
+            sleep $((WAIT + 30))
+            xcrun simctl io "$UDID" screenshot "shots/$1.png"
+          }
           case "${{ matrix.set }}" in
             english)
               for screen in welcome firstSteps health reminders goalCalculator benefits loading paywall paywallTrial paywallFeatures homeFree homePremium settings settingsPremium friendsFree terryFree widgets widgetsLock polishHome polishGoal polishAdd polishType polishCalendar polishHabitats polishTips polishShare shareFree polishStory sale saleFull; do
                 shoot "$screen" en "$screen"
               done
+              live dealDue 1000
+              live dealLater $(( $(date +%s) + 2 * 86400 ))
               ;;
             languages-*)
               # A few screens in each language, to check the translations fit.

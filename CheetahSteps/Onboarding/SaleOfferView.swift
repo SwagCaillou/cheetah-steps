@@ -172,16 +172,18 @@ private struct DealScene: View {
                     .fill(Theme.shadow.opacity(0.24))
                     .frame(width: 146 * k, height: 11 * k)
                     .offset(x: 40 * k, y: 215 * k)
+                if !reduceMotion {
+                    SpeedLines(color: .white.opacity(0.75))
+                        .frame(height: 118 * k)
+                        .offset(y: 82 * k)
+                }
                 TimelineView(.animation(paused: reduceMotion)) { timeline in
                     let t = reduceMotion ? 60 : timeline.date.timeIntervalSince(start)
-                    ZStack(alignment: .topLeading) {
-                        SpeedLines(t: t, k: k)
-                        PriceTag(price: price, normalPrice: normalPrice, twoYearsPrice: twoYearsPrice,
-                                 percentOff: percentOff, k: k)
-                            .rotationEffect(.degrees(Self.swing(at: t)), anchor: .top)
-                            .offset(x: 174 * k, y: -34 * k)
-                    }
+                    PriceTag(price: price, normalPrice: normalPrice, twoYearsPrice: twoYearsPrice,
+                             percentOff: percentOff, k: k)
+                        .rotationEffect(.degrees(Self.swing(at: t)), anchor: .top)
                 }
+                .offset(x: 174 * k, y: -34 * k)
                 pip
                     .frame(width: 194 * k)
                     .stickerOutline(.white, width: 3 * k)
@@ -209,28 +211,6 @@ private struct DealScene: View {
         let sway = 1.8 * sin(t * 1.7)
         let drop = 15 * exp(-1.3 * t) * cos(t * 5)
         return sway + drop - 7
-    }
-}
-
-/// Three short white lines rushing past behind Pip.
-private struct SpeedLines: View {
-    var t: Double
-    var k: CGFloat
-
-    /// Height in the picture, length, and how far through its trip each line starts.
-    private let lines: [(y: CGFloat, length: CGFloat, head: Double)] = [(112, 24, 0), (141, 15, 0.45), (176, 13, 0.75)]
-
-    var body: some View {
-        ZStack(alignment: .topLeading) {
-            ForEach(lines.indices, id: \.self) { i in
-                let trip = CGFloat((t * 1.5 + lines[i].head).truncatingRemainder(dividingBy: 1))
-                Capsule()
-                    .fill(.white)
-                    .frame(width: lines[i].length * k, height: 4 * k)
-                    .opacity(0.9 * sin(trip * .pi))
-                    .offset(x: (46 - 52 * trip) * k, y: lines[i].y * k)
-            }
-        }
     }
 }
 

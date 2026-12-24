@@ -50,3 +50,4 @@ Replace the example lines with your own, or delete them.
 - Goal calculator: starts at 8,000 steps and changes with age, activity and focus.
 - Reminders at 11:00, 15:00 and 19:00.
 - Premium (Dec 2026): Lifetime $17.99 (shown 60% off vs 2 years of Monthly) or $1.99/month with a 1-week free trial. Free members: walking only, tip previews, Pip only, no habitats.
+- Pip's deal (Dec 2026): free members see a popup every 3 to 5 days with Lifetime for $15 instead of $17.99 (its own purchase in App Store Connect). The first one comes 3 to 5 days after onboarding.

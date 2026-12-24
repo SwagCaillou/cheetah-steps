@@ -980,6 +980,8 @@ struct HomeView: View {
 
 /// Horizontal streaks that whoosh past while Pip runs.
 struct SpeedLines: View {
+    var color: Color = Theme.spot.opacity(0.25)
+
     var body: some View {
         TimelineView(.animation) { timeline in
             let t = timeline.date.timeIntervalSinceReferenceDate
@@ -993,7 +995,7 @@ struct SpeedLines: View {
                     var line = Path()
                     line.move(to: CGPoint(x: x, y: y))
                     line.addLine(to: CGPoint(x: x + len, y: y))
-                    ctx.stroke(line, with: .color(Theme.spot.opacity(0.25)),
+                    ctx.stroke(line, with: .color(color),
                                style: StrokeStyle(lineWidth: 3, lineCap: .round))
                 }
             }

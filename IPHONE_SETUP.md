@@ -71,3 +71,24 @@ Do part A before the next TestFlight run, or that run's signing step can fail.
 3. In the new repo, open **Settings › Pages**. Under **Branch**, pick `main` and click **Save**. After a minute the page is live at `https://swagcaillou.github.io/pip-invite/`.
 
 **Once the app is live on the App Store**, put its Apple ID number (App Store Connect › App Information) into `Invites.appStoreID` in the app and `APP_ID` in `index.html`. Until then, links search the App Store instead.
+
+## 8. Instagram and Facebook tiles on the share card, one time only
+Instagram and Facebook only open a ready-made story when they know which app it comes from. They recognize Cheetah Steps by a free number from Meta, the **App ID**. One number covers both apps.
+
+1. Open [developers.facebook.com/apps/creation](https://developers.facebook.com/apps/creation/) and log in with your Facebook account. The first time, Facebook asks you to register as a developer.
+2. App name: `Cheetah Steps`. Contact email: `cheetahstepsapp@gmail.com`. Click **Next**.
+3. Choose **Create an app without a use case**, then **I don't want to connect a business portfolio yet**, and click **Next** until you see **Go to dashboard**.
+4. Copy the number next to **App ID** and put it in `CheetahSteps-Info.plist`, between `<string>` and `</string>` right below `FacebookAppID`.
+
+The App ID is not a secret. The **App Secret** on the same page is: never put it in this project or send it to anyone. Until the number is filled in, the two tiles open the normal share list.
+
+## 9. The $15 deal: a third purchase in App Store Connect
+Free members see a popup every 3 to 5 days with Lifetime for $15 instead of $17.99. Apple gives every purchase one price, so the deal is its own purchase that unlocks the same Premium. The app only shows the popup once this purchase exists and costs less than Lifetime.
+
+1. App Store Connect › your app › **In-App Purchases** › **+** › **Non-Consumable**. Reference Name: `Lifetime deal`. Product ID: `com.shahpour.cheetahsteps.lifetime.sale` (exactly this, it can't be changed later).
+2. Under **Price Schedule**, pick **United States** and **$15.00** (at the end of the price list, under **See Additional Prices**).
+3. Under **App Store Localization**, add **English (U.S.)**. Display Name: `Lifetime Premium deal`. Description: `All of Premium, forever. One payment.`
+4. Under **Review Information**, upload a picture of the popup, and write in the notes how Apple can see it: finish the onboarding, set the iPhone's date 6 days ahead, and open the app again.
+5. Submit it together with the app version and the other two purchases.
+
+To show the popup more or less often, change `daysBetween` in `CheetahSteps/Services/SaleOffer.swift`.
