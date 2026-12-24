@@ -51,9 +51,9 @@ struct SaleOfferView: View {
             Text("Lifetime Premium is \(store.dealPrice) instead of \(store.lifetimePrice).")
                 .font(.rounded(15.5, .bold))
                 .foregroundStyle(Theme.ink.opacity(0.62))
-                .multilineTextAlignment(.center)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 20)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                .padding(.horizontal, 18)
                 .padding(.top, 2)
 
             features
@@ -79,7 +79,7 @@ struct SaleOfferView: View {
                 .foregroundStyle(Theme.ink.opacity(0.5))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 24)
+                .padding(.horizontal, 18)
                 .padding(.top, 8)
 
             Button("See everything in Premium") {

@@ -52,6 +52,7 @@ private struct ShareTile: View {
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
+                .padding(.horizontal, 3)
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(target.title)

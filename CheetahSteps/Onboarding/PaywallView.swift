@@ -58,7 +58,8 @@ struct PaywallView: View {
         }
         .background(Theme.background.ignoresSafeArea())
         .overlay(alignment: .top) {
-            if deal { dealRibbon.padding(.top, 34) }
+            // Next to the X, above the pictures.
+            if deal { dealRibbon.padding(.leading, 60).padding(.trailing, 16).padding(.top, 5) }
         }
         .overlay(alignment: .topLeading) {
             RoundCloseButton(action: onClose)
@@ -84,6 +85,8 @@ struct PaywallView: View {
     }
 
     // MARK: Feature pictures
+
+    private static let peach = Color(red: 1, green: 0.91, blue: 0.79)
 
     private var carousel: some View {
         VStack(spacing: 10) {
@@ -121,11 +124,10 @@ struct PaywallView: View {
         }
         .padding(.top, 52)
         .padding(.bottom, 16)
-        .background(
-            LinearGradient(colors: [Color(red: 1, green: 0.91, blue: 0.79), Theme.background],
-                           startPoint: .top, endPoint: .bottom)
-        )
+        .background(LinearGradient(colors: [Self.peach, Theme.background], startPoint: .top, endPoint: .bottom))
         .clipShape(UnevenRoundedRectangle(bottomLeadingRadius: 34, bottomTrailingRadius: 34, style: .continuous))
+        // The color carries on behind the clock and battery, also when the page is pulled down.
+        .background(alignment: .top) { Self.peach.frame(height: 500).offset(y: -499) }
     }
 
     // MARK: Plan cards
@@ -172,7 +174,6 @@ struct PaywallView: View {
                 .background(Capsule().fill(Color(hex: 0xB93A28)).offset(y: 3))
                 .shadow(color: Theme.shadow.opacity(0.22), radius: 7, y: 5)
         }
-        .padding(.horizontal, 24)
     }
 
     private var trialCard: some View {
@@ -278,7 +279,7 @@ struct PaywallView: View {
 
     /// What the "68% OFF" compares with, in words. Also on the deal popup.
     static func dealSmallPrint(_ store: PremiumStore) -> String {
-        String(localized: "One-time payment, no subscription. \(store.dealPercentOff)% less than 2 years of Monthly.")
+        String(localized: "Pay once, no subscription. \(store.dealPercentOff)% less than 2 years of Monthly.")
     }
 
     private var bottomBar: some View {

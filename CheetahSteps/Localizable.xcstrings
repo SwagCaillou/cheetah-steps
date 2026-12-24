@@ -15048,24 +15048,24 @@
         }
       }
     },
-    "One-time payment, no subscription. %lld%% less than 2 years of Monthly.": {
+    "Pay once, no subscription. %lld%% less than 2 years of Monthly.": {
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Einmalzahlung, kein Abo. %lld %% weniger als 2 Jahre im Monatsabo."
+            "value": "Einmal zahlen, kein Abo. %lld %% weniger als 2 Jahre Monatsabo."
           }
         },
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pago único, sin suscripción. %lld %% menos que 2 años del plan mensual."
+            "value": "Pago único. %lld %% menos que 2 años del plan mensual."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Paiement unique, sans abonnement. %lld %% de moins que 2 ans d’abonnement mensuel."
+            "value": "Paiement unique. %lld %% de moins que 2 ans d’abonnement."
           }
         },
         "ja": {
@@ -15077,7 +15077,7 @@
         "pt-BR": {
           "stringUnit": {
             "state": "translated",
-            "value": "Pagamento único, sem assinatura. %lld%% a menos que 2 anos do plano mensal."
+            "value": "Pagamento único. %lld%% a menos que 2 anos do plano mensal."
           }
         },
         "zh-Hans": {
