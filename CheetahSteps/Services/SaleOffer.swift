@@ -1,6 +1,6 @@
 import Foundation
 
-/// When "Pip's deal" comes up: a popup for free members with Lifetime for less.
+/// When Pip's golden ticket comes up: a popup for free members with Lifetime for less.
 ///
 /// The first one comes 3 to 5 days after onboarding (which ends with the paywall), and each next one
 /// 3 to 5 days after the last. The number of days is picked at random every time. HomeView shows it

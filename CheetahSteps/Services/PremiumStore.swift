@@ -21,7 +21,7 @@ final class PremiumStore {
 
     /// Shown when Apple's prices haven't loaded yet (offline, or products not set up in App Store Connect).
     static let fallbackLifetimePrice = "$17.99"
-    static let fallbackDealPrice = "$15"
+    static let fallbackDealPrice = "$14.99"
     static let fallbackMonthlyPrice = "$1.99"
     /// The "was" price on the Lifetime card: 2 years of Monthly (24 x $1.99).
     static let fallbackLifetimeAnchor = "$47.76"
@@ -82,7 +82,7 @@ final class PremiumStore {
     /// Rounded down, so it never promises too much.
     var dealPercentOff: Int {
         guard let deal = products[Self.lifetimeDealID], let monthly = products[Self.monthlyID], monthly.price > 0 else {
-            return 68   // $15 instead of 24 x $1.99
+            return 68   // $14.99 instead of 24 x $1.99
         }
         let share = NSDecimalNumber(decimal: deal.price / (monthly.price * 24)).doubleValue
         return max(0, Int((1 - share) * 100))

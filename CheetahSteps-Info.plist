@@ -16,7 +16,7 @@
 	<!-- The free number Meta gives Cheetah Steps, so Instagram and Facebook accept its stories
 	     (IPHONE_SETUP.md, section 8). Not a secret. Empty = those two tiles open the share list. -->
 	<key>FacebookAppID</key>
-	<string></string>
+	<string>1144880935273028</string>
 	<!-- Lets the app ask iOS whether Instagram and Facebook are on this iPhone. -->
 	<key>LSApplicationQueriesSchemes</key>
 	<array>

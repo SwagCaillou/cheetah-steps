@@ -7,7 +7,7 @@ import StoreKit
 /// trial card, then "Everything in Premium". The buy button stays pinned at the bottom.
 /// The X always works and carries on as a free member.
 struct PaywallView: View {
-    /// Opened from Pip's deal: Lifetime is sold for the lower price here too.
+    /// Opened from Pip's golden ticket: Lifetime is sold for the lower price here too.
     var deal = false
     /// X pressed: carry on as a free member.
     var onClose: () -> Void
@@ -59,7 +59,7 @@ struct PaywallView: View {
         .background(Theme.background.ignoresSafeArea())
         .overlay(alignment: .top) {
             // Next to the X, above the pictures.
-            if deal { dealRibbon.padding(.leading, 60).padding(.trailing, 16).padding(.top, 5) }
+            if deal { dealTicket.padding(.leading, 60).padding(.trailing, 16).padding(.top, 5) }
         }
         .overlay(alignment: .topLeading) {
             RoundCloseButton(action: onClose)
@@ -159,21 +159,23 @@ struct PaywallView: View {
         }
     }
 
-    private var dealRibbon: some View {
-        HStack(spacing: 9) {
+    /// A small golden ticket, like the big one on the popup, with the price it gives.
+    private var dealTicket: some View {
+        let shape = TicketShape(corner: 12, bite: 5.5)
+        return HStack(spacing: 8) {
             IconView(.paw, size: 13)
-            Text("Pip's deal: \(store.dealPrice) instead of \(store.lifetimePrice)")
+            Text("Pip's ticket: \(store.dealPrice) instead of \(store.lifetimePrice)")
                 .font(.rounded(14.5, .heavy))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
         }
-        .foregroundStyle(.white)
-        .padding(.horizontal, 16)
+        .foregroundStyle(TicketGold.print)
+        .padding(.horizontal, 18)
         .padding(.vertical, 9)
         .background {
-            Capsule().fill(Color(hex: 0xE5523C))
-                .background(Capsule().fill(Color(hex: 0xB93A28)).offset(y: 3))
-                .shadow(color: Theme.shadow.opacity(0.22), radius: 7, y: 5)
+            shape.fill(TicketGold.paper)
+                .background(shape.fill(TicketGold.edge).offset(y: 3))
+                .shadow(color: TicketGold.shadow.opacity(0.25), radius: 7, y: 5)
         }
     }
 
@@ -270,17 +272,15 @@ struct PaywallView: View {
     private var smallPrint: String {
         switch plan {
         case .lifetime:
-            return deal ? Self.dealSmallPrint(store) : String(localized: "One-time payment. No subscription.")
+            // For the ticket: what the "68% OFF" compares with, in words.
+            return deal
+                ? String(localized: "Pay once, no subscription. \(store.dealPercentOff)% less than 2 years of Monthly.")
+                : String(localized: "One-time payment. No subscription.")
         case .trial:
             return store.trialEligible
                 ? String(localized: "Free for \(store.trialLength), then \(store.monthlyPrice)/month. Renews automatically until you cancel in Settings.")
                 : String(localized: "\(store.monthlyPrice)/month. Renews automatically until you cancel in Settings.")
         }
-    }
-
-    /// What the "68% OFF" compares with, in words. Also on the deal popup.
-    static func dealSmallPrint(_ store: PremiumStore) -> String {
-        String(localized: "Pay once, no subscription. \(store.dealPercentOff)% less than 2 years of Monthly.")
     }
 
     private var bottomBar: some View {

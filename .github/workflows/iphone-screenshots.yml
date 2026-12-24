@@ -1,5 +1,6 @@
 # Builds the iPhone app for the Simulator and takes pictures of chosen screens (paywall, settings,
-# free-member home and so on), so new screens can be checked without an iPhone.
+# free-member home and so on), so new screens can be checked without an iPhone. "dealDue", "dealLater" and
+# "saleFilm" (in slow motion) are also filmed, to check how things move.
 # Run it by hand: Actions tab, "iPhone screenshots", "Run workflow", then pick the branch.
 # Each Mac puts its pictures on the "iphone-screenshots" branch as soon as it's done, and they are also
 # saved on the run's page. The taken-... files on that branch say which version of the app they show.
@@ -102,16 +103,45 @@ jobs:
             sleep "$WAIT"
             sim io "$UDID" screenshot "shots/$3.png"
           }
+          # Films the Simulator's screen, from record <name> until stop_recording.
+          record() {
+            set -m   # Without this the recorder never gets the signal to stop.
+            xcrun simctl io "$UDID" recordVideo --codec=h264 --force "shots/$1.mp4" &
+            RECORDER=$!
+            set +m
+            sleep 3
+          }
+          stop_recording() {
+            kill -INT "$RECORDER" || true
+            # It needs a moment to finish the file.
+            for _ in $(seq 60); do kill -0 "$RECORDER" 2>/dev/null || break; sleep 1; done
+            kill -9 "$RECORDER" 2>/dev/null && echo "::warning::a video didn't finish" || true
+          }
           # live <picture name> <when Pip's next deal is due, in seconds since 1970>
           # Opens the app the normal way, as a free member who finished onboarding, to check that the
-          # deal pops up by itself when it's time and stays away when it isn't.
+          # deal pops up by itself when it's time and stays away when it isn't. A picture and a video.
           live() {
             if [ -n "$ONLY" ] && [[ " $ONLY " != *" $1 "* ]]; then return 0; fi
             ONLY="" shoot homeFree en "$1"
             sim terminate "$UDID" com.shahpour.cheetahsteps
+            record "$1"
             sim launch "$UDID" com.shahpour.cheetahsteps -nextDealAt "$2" -AppleLanguages "(en)"
             sleep $((WAIT + 30))
+            stop_recording   # Before the picture: a busy Mac can't do both at once.
             sim io "$UDID" screenshot "shots/$1.png"
+          }
+          # film <screen> <video name> <seconds>
+          # A video in which everything that follows Demo.slowMotion moves 15 times slower. The Mac only
+          # draws a few pictures a second, but played 15 times faster the video is smooth.
+          film() {
+            if [ -n "$ONLY" ] && [[ " $ONLY " != *" $2 "* ]]; then return 0; fi
+            sim terminate "$UDID" com.shahpour.cheetahsteps
+            rm -f "$READY"
+            record "$2"
+            sim launch "$UDID" com.shahpour.cheetahsteps -shot "$1" -slowMotion 15 -AppleLanguages "(en)"
+            for _ in $(seq 90); do [ -e "$READY" ] && break; sleep 1; done
+            sleep "$3"
+            stop_recording
           }
           # The first start after installing is by far the slowest: its picture would be taken before
           # everything has faded in. So that one doesn't count.
@@ -124,6 +154,7 @@ jobs:
               done
               live dealDue 1000
               live dealLater $(( $(date +%s) + 2 * 86400 ))
+              film sale saleFilm 100
               ;;
             languages-*)
               # A few screens in each language, to check the translations fit.
@@ -154,7 +185,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: iphone-pictures-${{ matrix.set }}
-          path: shots/*.png
+          path: shots
 
       - name: Put the pictures on the iphone-screenshots branch
         if: ${{ !cancelled() }}
@@ -163,7 +194,7 @@ jobs:
           for try in $(seq 8); do
             rm -rf branch
             git clone -q --depth 1 -b iphone-screenshots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" branch
-            cp shots/*.png branch/
+            cp shots/* branch/
             echo "${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d at %H:%M UTC')" > "branch/taken-${{ matrix.set }}.txt"
             cd branch
             OLD=$(git rev-parse HEAD)

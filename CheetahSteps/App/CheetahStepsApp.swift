@@ -60,6 +60,9 @@ struct CheetahStepsApp: App {
 enum Demo {
     static let shot = UserDefaults.standard.string(forKey: "shot") ?? ""
     static var isOn: Bool { !shot.isEmpty }
+    /// For films: "-slowMotion 15" makes the golden ticket move 15 times slower. The build robot's Mac only
+    /// draws a few pictures a second, but sped up again afterwards they make a smooth film.
+    static let slowMotion = max(UserDefaults.standard.double(forKey: "slowMotion"), 1)
 
     /// Sets up the saved settings each screenshot needs, before any screen reads them.
     static func prepare() {
