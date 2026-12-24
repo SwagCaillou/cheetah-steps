@@ -20,6 +20,9 @@ struct HealthPermissionView: View {
             Text("Let Pip count for you")
                 .font(.rounded(28, .heavy))
                 .foregroundStyle(Theme.ink)
+                // Two lines in longer languages, such as French.
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
             Text("Connect Apple Health and your steps fill Pip automatically. Allow Motion and Pip runs along whenever you do.")
                 .font(.rounded(15, .medium))
                 .foregroundStyle(.secondary)
