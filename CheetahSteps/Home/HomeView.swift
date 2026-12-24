@@ -251,6 +251,8 @@ struct HomeView: View {
                     }
                 }
             }
+            // Typing on a page above this one must not shrink the friend here.
+            .ignoresSafeArea(.keyboard)
 
             if showCalendar {
                 CalendarView(streak: streak, goal: goal, unit: unit) { closeCalendar() }
@@ -661,15 +663,22 @@ struct HomeView: View {
         }
     }
 
+    /// The friend is 348 points tall on most iPhones. On short screens (iPhone SE) it's smaller, so the
+    /// activities and the Add button, about 370 points with the top bar and card, stay in view.
+    private static func friendHeight(onScreen height: CGFloat) -> CGFloat {
+        min(348, max(200, height - 370))
+    }
+
     private var hero: some View {
         ZStack(alignment: .bottom) {
             // A soft shadow on the ground under the feet, so the friend stands in the scene.
             GroundShadow(strong: habitat != nil)
-                .frame(width: 236, height: 30)
+                .aspectRatio(236 / 30, contentMode: .fit)
+                .containerRelativeFrame(.vertical) { height, _ in Self.friendHeight(onScreen: height) * 30 / 348 }
                 .offset(y: 11)
             if pipRunning { SpeedLines().frame(height: 60).offset(y: -40) }
             PipFillView(segments: fillSegments, isRunning: pipRunning, revealColors: revealColors)
-                .frame(height: 348)
+                .containerRelativeFrame(.vertical) { height, _ in Self.friendHeight(onScreen: height) }
                 .stickerOutline(Theme.outline.opacity(0.9), width: 2.2)
                 .shadow(color: .black.opacity(habitat == nil ? 0.04 : 0.12), radius: 6, y: 3)
                 .scaleEffect(pipBounce ? 1.07 : 1, anchor: .bottom)

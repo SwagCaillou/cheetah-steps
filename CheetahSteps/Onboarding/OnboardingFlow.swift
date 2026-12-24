@@ -12,6 +12,11 @@ struct OnboardingFlow: View {
     /// The splash, or the page the screenshot robot asked for.
     private static var firstStep: OnboardingStep {
         switch Demo.shot {
+        case "welcome": .welcome
+        case "firstSteps": .firstSteps
+        case "health": .health
+        case "reminders": .reminders
+        case "goalCalculator": .goal
         case "benefits": .benefits
         case "loading": .analyzing
         default: Demo.shot.hasPrefix("paywall") ? .paywall : .splash

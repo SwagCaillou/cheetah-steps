@@ -27,6 +27,9 @@ struct FirstStepsView: View {
                 Text(logged == nil ? String(localized: "Log your first steps") : String(localized: "Nice one!"))
                     .font(.rounded(28, .heavy))
                     .foregroundStyle(Theme.ink)
+                    // Two lines in longer languages, such as German.
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 24)
                     .contentTransition(.opacity)
                 if let logged {
                     Text("\(logged.amountText) — Pip is \(Int(progress * 100))% full")

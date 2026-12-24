@@ -1,23 +1,28 @@
 # Builds the Apple Watch app for the watch Simulator and takes pictures of each screen,
-# so the watch screens can be checked without a real watch. Pictures are saved on the run's page.
+# so the watch screens can be checked without a real watch.
+# Run it by hand: Actions tab, "Watch screenshots", "Run workflow", then pick the branch.
+# Pictures are pushed to the "watch-screenshots" branch and saved on the run's page.
 name: Watch screenshots
 
 on:
-  push:
-    paths:
-      - "CheetahStepsWatch/**"
-      - "CheetahStepsWatchWidget/**"
-      - "Shared/**"
-      - ".github/workflows/watch-screenshots.yml"
   workflow_dispatch:
+    inputs:
+      mac:
+        description: "Kind of Mac that takes the pictures. If a run stops after 15 minutes with \"not acquired\", GitHub has none of that kind free: run it again with the other one."
+        type: choice
+        options: [macos-26-intel, macos-26]
+        default: macos-26-intel
 
 permissions:
   contents: write
 
 jobs:
   screenshots:
-    runs-on: macos-26
+    runs-on: ${{ inputs.mac }}
     timeout-minutes: 40
+    env:
+      # Seconds to wait before each picture: the Simulator is slower on an Intel Mac.
+      WAIT: ${{ inputs.mac == 'macos-26-intel' && 14 || 6 }}
     steps:
       - uses: actions/checkout@v4
       - name: Select newest Xcode
@@ -59,7 +64,7 @@ jobs:
           for screen in home running add amount cheer badge locked terry; do
             xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps.watchkitapp 2>/dev/null || true
             xcrun simctl launch "$UDID" com.shahpour.cheetahsteps.watchkitapp -demo "$screen"
-            sleep 6
+            sleep "$WAIT"
             xcrun simctl io "$UDID" screenshot "shots/$screen.png"
           done
           ls -la shots

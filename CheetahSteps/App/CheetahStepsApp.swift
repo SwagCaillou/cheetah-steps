@@ -29,6 +29,7 @@ struct CheetahStepsApp: App {
                 }
             }
             .animation(.easeInOut(duration: 0.5), value: hasOnboarded)
+            .onAppear { Demo.markReady() }
             .environment(health)
             .environment(motion)
             .environment(watchSync)
@@ -62,7 +63,8 @@ enum Demo {
     static func prepare() {
         guard isOn else { return }
         let d = UserDefaults.standard
-        let onboardingShots = ["benefits", "paywall", "paywallTrial", "paywallFeatures", "loading"]
+        let onboardingShots = ["welcome", "firstSteps", "health", "reminders", "goalCalculator", "benefits", "loading",
+                               "paywall", "paywallTrial", "paywallFeatures"]
         d.set(!onboardingShots.contains(shot), forKey: Keys.hasOnboarded)
         let premiumShots = ["homePremium", "settingsPremium"]
         d.set(premiumShots.contains(shot) || isStore || isPolish ? "premium" : "free", forKey: Keys.premiumOverride)
@@ -85,6 +87,12 @@ enum Demo {
         // Skip today's share card and unlock screens so they don't cover the picture.
         let c = Calendar.current.dateComponents([.year, .month, .day], from: .now)
         d.set("\(c.year ?? 0)-\(c.month ?? 0)-\(c.day ?? 0)", forKey: Keys.lastCelebratedDay)
+    }
+
+    /// Tells the build robot that the first screen is up: it waits for this file before taking a picture.
+    static func markReady() {
+        guard isOn else { return }
+        FileManager.default.createFile(atPath: NSTemporaryDirectory() + "shot-ready", contents: nil)
     }
 
     /// Shots for the App Store page ("-shot storeHome" and so on), taken by the Store screenshots workflow.
