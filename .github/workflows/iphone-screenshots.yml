@@ -145,6 +145,8 @@ jobs:
 
       - name: Save pictures
         if: always()
+        # GitHub's file storage is sometimes down. The next step publishes the pictures anyway.
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: iphone-pictures-${{ matrix.set }}
