@@ -33,6 +33,7 @@ struct ShareCardView: View {
     var data: ShareCardData
 
     static let size = CGSize(width: 360, height: 640)
+    static let shape = RoundedRectangle(cornerRadius: 34, style: .continuous)
 
     private var habitat: Habitat? { data.habitat }
     private var dark: Bool { data.habitat?.isDark ?? false }
@@ -67,7 +68,14 @@ struct ShareCardView: View {
             }
         }
         .frame(width: Self.size.width, height: Self.size.height)
-        .clipShape(RoundedRectangle(cornerRadius: 34, style: .continuous))
+        .clipShape(Self.shape)
+    }
+
+    /// The finished card to share, 1080 x 1920 pixels with see-through corners.
+    @MainActor static func picture(of data: ShareCardData) -> UIImage? {
+        let renderer = ImageRenderer(content: ShareCardView(data: data))
+        renderer.scale = 3
+        return renderer.uiImage
     }
 
     private var heading: some View {
@@ -81,6 +89,9 @@ struct ShareCardView: View {
                 .multilineTextAlignment(.center)
                 .foregroundStyle(dark ? .white : Theme.ink)
                 .lineSpacing(1)
+                // Always the two lines it was written in: longer languages get slightly smaller letters.
+                .lineLimit(2)
+                .minimumScaleFactor(0.75)
                 .padding(.horizontal, 24)
         }
         .padding(.top, 28)
@@ -115,9 +126,11 @@ struct ShareCardView: View {
     }
 
     /// The original cream card: big cheering friend, stats, streak, then the activity icons.
+    /// The texts get their full height first and the friend takes the rest, so no text is ever cut off.
     private var plainLayout: some View {
         VStack(spacing: 0) {
             heading
+                .layoutPriority(1)
 
             ZStack(alignment: .bottom) {
                 confetti
@@ -125,10 +138,11 @@ struct ShareCardView: View {
                     .fill(Theme.ink.opacity(0.08))
                     .frame(width: 150, height: 20)
                 CheeringPipView(segments: data.segments, friend: data.friend)
-                    .frame(height: 300)
+                    .frame(maxHeight: 300)
                     .padding(.bottom, 8)
             }
-            .frame(height: 318)
+            .frame(maxHeight: 318)
+            .layoutPriority(-1)
 
             HStack(spacing: 12) {
                 Image(data.friend.sittingAsset)
@@ -161,6 +175,7 @@ struct ShareCardView: View {
             }
 
             Spacer(minLength: 0)
+                .layoutPriority(-2)
             activityIcons
             footer.padding(.top, 14)
         }
@@ -286,9 +301,15 @@ struct ShareStoryView: View {
             } else {
                 LinearGradient(colors: [Theme.gold, Theme.savannaBottom], startPoint: .top, endPoint: .bottom)
             }
+            // The shadow comes from a plain shape behind the card. On the card itself, every single
+            // drawing in it would cast its own in the finished picture.
+            ShareCardView.shape
+                .inset(by: 1)
+                .fill(Theme.shadow)
+                .shadow(color: Theme.shadow.opacity(0.35), radius: 14, y: 8)
+                .scaleEffect(0.8)
             ShareCardView(data: data)
                 .scaleEffect(0.8)
-                .shadow(color: Theme.shadow.opacity(0.35), radius: 14, y: 8)
         }
         .frame(width: ShareCardView.size.width, height: ShareCardView.size.height)
         .clipped()
@@ -383,7 +404,6 @@ struct GoalCelebrationView: View {
     /// true the first time the goal is hit today: the cheer plays before the card.
     var playCheer: Bool = false
     @Environment(\.dismiss) private var dismiss
-    /// The finished card, 1080 x 1920 pixels with see-through corners.
     @State private var picture: UIImage?
     @State private var cheering = false
     @State private var showTiles = Demo.shot == "polishShare" || Demo.shot == "shareFree"
@@ -445,7 +465,7 @@ struct GoalCelebrationView: View {
         .padding(.top, 24)
         .padding(.bottom, 12)
         .background(Theme.background.ignoresSafeArea())
-        .task { render() }
+        .task { picture = ShareCardView.picture(of: data) }
         .sheet(isPresented: $showMessage) {
             if let png = picture?.pngData() {
                 MessageComposer(picture: png) { showMessage = false }
@@ -495,29 +515,33 @@ struct GoalCelebrationView: View {
             showShareList = true
         }
     }
-
-    @MainActor private func render() {
-        let renderer = ImageRenderer(content: ShareCardView(data: data))
-        renderer.scale = 3
-        picture = renderer.uiImage
-    }
 }
 
-/// Picture for the build robot ("-shot polishStory"): the story just as Instagram and Facebook get it,
-/// for the plain card and for one with a habitat.
+/// Picture for the build robot ("-shot polishStory"): the finished pictures just as others get them, for
+/// the plain card and for one with a habitat. On top the stories, below them the cards for Messages.
 struct StoryShot: View {
-    @State private var pictures: [UIImage] = []
+    @State private var stories: [UIImage] = []
+    @State private var cards: [UIImage] = []
 
     var body: some View {
-        HStack(spacing: 8) {
-            ForEach(pictures, id: \.self) { Image(uiImage: $0).resizable().scaledToFit() }
+        VStack(spacing: 8) {
+            row(stories)
+            row(cards)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.black)
+        .background(.gray)
         .task {
             var plain = ShareCardData.sample
             plain.habitat = nil
-            pictures = [plain, .sample].compactMap { ShareStoryView.picture(of: $0).flatMap(UIImage.init(data:)) }
+            let days = [plain, ShareCardData.sample]
+            stories = days.compactMap { ShareStoryView.picture(of: $0).flatMap(UIImage.init(data:)) }
+            cards = days.compactMap { ShareCardView.picture(of: $0) }
+        }
+    }
+
+    private func row(_ pictures: [UIImage]) -> some View {
+        HStack(spacing: 8) {
+            ForEach(pictures, id: \.self) { Image(uiImage: $0).resizable().scaledToFit() }
         }
     }
 }

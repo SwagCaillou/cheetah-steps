@@ -129,7 +129,7 @@ jobs:
               # A few screens in each language, to check the translations fit.
               if [ "${{ matrix.set }}" = languages-1 ]; then LANGS="es fr de"; else LANGS="pt-BR ja zh-Hans"; fi
               for lang in $LANGS; do
-                for screen in firstSteps health benefits paywall paywallFeatures homePremium settings polishHome polishAdd polishCalendar polishShare sale saleFull; do
+                for screen in firstSteps health benefits paywall paywallFeatures homePremium settings polishHome polishAdd polishCalendar polishShare shareFree sale saleFull; do
                   shoot "$screen" "$lang" "$lang-$screen"
                 done
               done
