@@ -33,6 +33,7 @@ struct SettingsView: View {
     @State private var showShare = false
     @State private var showInviteCode = false
     @State private var showUnits = false
+    @State private var showDeal = false
     @State private var restoreNote: String?
 
     private var unit: DistanceUnit { DistanceUnit(rawValue: unitRaw) ?? .miles }
@@ -471,9 +472,22 @@ struct SettingsView: View {
                 .foregroundStyle(Theme.sprint)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 12)
+                divider
+                VStack(alignment: .leading, spacing: 4) {
+                    Button { showDeal = true } label: { Text(verbatim: "Show Pip's deal now") }
+                        .font(.rounded(14, .bold))
+                        .foregroundStyle(Theme.sprint)
+                    let next = SaleOffer.nextDate.formatted(date: .abbreviated, time: .omitted)
+                    Text(verbatim: "Free members get this popup every 3 to 5 days. Next one: from \(next).")
+                        .font(.rounded(11, .semibold))
+                        .foregroundStyle(Theme.ink.opacity(0.45))
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 12)
             }
         }
         .onChange(of: premiumOverride) { _, _ in store.apply() }
+        .sheet(isPresented: $showDeal) { SaleOfferView() }
     }
 
     /// Opens the App Store's review page. Until the app's App Store number is filled in,

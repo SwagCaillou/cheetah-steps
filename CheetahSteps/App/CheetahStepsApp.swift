@@ -20,6 +20,8 @@ struct CheetahStepsApp: App {
             ZStack {
                 if Demo.shot.hasPrefix("widgets") {
                     WidgetGalleryView(shot: Demo.shot)
+                } else if Demo.shot == "polishStory" {
+                    StoryShot()
                 } else if hasOnboarded {
                     HomeView()
                         .transition(.opacity.combined(with: .scale(scale: 1.04)))
@@ -68,7 +70,7 @@ enum Demo {
         d.set(!onboardingShots.contains(shot), forKey: Keys.hasOnboarded)
         let premiumShots = ["homePremium", "settingsPremium"]
         d.set(premiumShots.contains(shot) || isStore || isPolish ? "premium" : "free", forKey: Keys.premiumOverride)
-        d.set(8000, forKey: Keys.dailyGoal)
+        d.set(shot == "shareFree" ? 3000 : 8000, forKey: Keys.dailyGoal)   // 3000: the free walk reaches the goal
         d.set(true, forKey: Keys.terryUnlocked)
         d.set(true, forKey: Keys.terrySeen)
         d.set(Friend.pip.rawValue, forKey: Keys.selectedFriend)
@@ -122,7 +124,8 @@ enum Demo {
         add(.walking, 35, daysAgo: 0)
         add(.running, 1.2, daysAgo: 0)
         add(.cycling, 10, daysAgo: 0)
-        if shot == "storeShare" || shot == "storeTerry" || shot == "polishGoal" { add(.dancing, 20, daysAgo: 0) }
+        if ["storeShare", "storeTerry", "polishGoal", "polishShare"].contains(shot) { add(.dancing, 20, daysAgo: 0) }
+        if shot == "polishShare" { add(.swimming, 10, daysAgo: 0) }   // all five, the fullest share card
         // The weeks before: goal reached most days, with a couple of short days.
         let mins: [Double] = [62, 88, 75, 95, 84, 82, 90, 70, 86, 78, 92, 66, 84, 79, 88, 35, 80, 91, 73, 85, 87, 94, 60, 83, 90]
         for (i, m) in mins.enumerated() {
@@ -184,6 +187,8 @@ enum Keys {
     static let askedForReview = "askedForReview"
     /// The "Unlock the Jungle" invite popup has been shown on its own (once, after a couple of goal days).
     static let askedForInvite = "askedForInvite"
+    /// When Pip's deal may pop up next for free members (seconds since 1970). See SaleOffer.
+    static let nextDealAt = "nextDealAt"
     /// Your own invite code (PIP-XXXX), and whether a friend joined with it (unlocks the Jungle).
     static let inviteCode = "inviteCode"
     static let friendJoined = "friendJoined"

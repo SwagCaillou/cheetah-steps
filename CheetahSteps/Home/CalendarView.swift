@@ -36,7 +36,8 @@ struct StreakSun: View {
                 Text("\(streak)")
                     .font(.rounded(50, .black))
                     .contentTransition(.numericText(value: Double(streak)))
-                Text("day streak")
+                // "1 day", but "2 days": many languages need a different word for one.
+                Text(streak == 1 ? String(localized: "streak.one", defaultValue: "day streak") : String(localized: "day streak"))
                     .font(.rounded(13, .heavy))
             }
             .foregroundStyle(Theme.ink)

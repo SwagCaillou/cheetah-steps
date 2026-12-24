@@ -55,6 +55,8 @@ struct OnboardingFlow: View {
         } else {
             // The activity logged on the way here was practice: only later ones unlock the Pond.
             UserDefaults.standard.set(Date.now.timeIntervalSince1970, forKey: Keys.onboardedAt)
+            // They have just seen the paywall: Pip's deal comes a few days from now.
+            SaleOffer.scheduleNext()
             hasOnboarded = true
         }
     }
