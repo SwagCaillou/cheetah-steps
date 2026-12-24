@@ -222,7 +222,157 @@ struct HomeView: View {
 
     // MARK: Body
 
+    // Put together in four steps, because Swift can't handle one very long list: what you see, the pages
+    // and popups that open on top of it, what can unlock something, and everything else.
+
     var body: some View {
+        pageWithUnlocks
+            .task {
+                dropPremiumPicksIfFree()
+                if Demo.isOn {
+                    if Demo.shot == "terryFree" { currentReveal = .friend(.terry) }
+                    return
+                }
+                await ReminderScheduler.refreshIfEnabled()
+                await health.refresh()
+                motion.start()
+                showConfetti = goalReached
+                ProgressLog.recordFriend(friend)
+                celebrateIfNeeded()
+                checkUnlocks()
+                saveWatchEntries()
+                saveWidgetAdds()
+                watchSync.send(watchSnapshot)
+                updateWidgets(widgetData)
+                // The app was closed before the rating popup got its turn after the Pond: now it does.
+                if !askedForReview, revealQueue.isEmpty, unlockedHabitats.contains(Habitat.pond.rawValue) {
+                    ratingDue = true
+                    showNextPopup(after: 2.5)
+                }
+                offerDealSoon()
+                await checkFriendInvite()
+            }
+            .onChange(of: isPremium) { _, _ in dropPremiumPicksIfFree() }
+            .animation(.easeInOut(duration: 0.5), value: habitatRaw)
+            .onChange(of: scenePhase) { _, phase in
+                guard !Demo.isOn else { return }
+                if phase == .active {
+                    saveWidgetAdds()
+                    Task {
+                        await health.refresh()
+                        offerDealSoon()
+                        await checkFriendInvite()
+                    }
+                    motion.start()
+                } else {
+                    motion.pauseSensor()
+                    if phase == .background {
+                        askedThisVisit = false
+                        popupThisVisit = false
+                    }
+                }
+            }
+            .onChange(of: watchSnapshot) { _, snapshot in watchSync.send(snapshot) }
+            .onChange(of: widgetData) { _, data in updateWidgets(data) }
+            .onOpenURL { url in openWidgetLink(url) }
+            .onChange(of: watchSync.incoming) { _, _ in saveWatchEntries() }
+            .onChange(of: motion.isRunning) { _, running in
+                if running { Haptics.tap() }
+            }
+    }
+
+    /// Everything that can unlock a friend or a habitat, or reach the day's goal.
+    private var pageWithUnlocks: some View {
+        pageWithPopups
+            .onChange(of: friendJoined) { _, _ in checkUnlocks() }
+            .onChange(of: testStage) { _, _ in checkUnlocks() }
+            .onChange(of: friendRaw) { _, _ in
+                ProgressLog.recordFriend(friend)
+                checkUnlocks()
+            }
+            .onChange(of: goalReached) { _, reached in
+                withAnimation(.easeInOut(duration: 0.6)) { showConfetti = reached }
+                if reached {
+                    Haptics.success()
+                    celebrateIfNeeded()
+                    checkUnlocks()
+                }
+            }
+            .onChange(of: totalSteps) { _, _ in checkUnlocks() }
+    }
+
+    /// The pages and popups on top of the home screen. When one closes, the next popup gets its turn.
+    private var pageWithPopups: some View {
+        page
+            .fullScreenCover(isPresented: $showAdd) {
+                AddActivityView(kind: selectedKind, unit: unit, alreadyAdded: manualStepsToday) { entry in
+                    log(entry)
+                }
+            }
+            .fullScreenCover(isPresented: $showSettings) {
+                SettingsView()
+            }
+            .paywallCover(isPresented: $showPaywall, deal: Demo.shot == "saleFull")
+            .sheet(item: $currentReveal, onDismiss: {
+                // The rating popup comes about 2 seconds after the Pond celebration closes, whether it
+                // was closed with a button or swiped away.
+                if lastReveal == .habitat(.pond), !askedForReview, !Demo.isOn { ratingDue = true }
+                lastReveal = nil
+                showNextPopup(after: ratingDue && revealQueue.isEmpty ? 2 : 0.6)
+            }) { reveal in
+                switch reveal {
+                case .friend(let newFriend):
+                    FriendUnlockView(friend: newFriend) { switchNow in
+                        if switchNow { friendRaw = newFriend.rawValue }
+                        currentReveal = nil
+                    }
+                case .habitat(let newHabitat):
+                    HabitatUnlockView(habitat: newHabitat) { useNow in
+                        if useNow { withAnimation(.easeInOut(duration: 0.5)) { habitatRaw = newHabitat.rawValue } }
+                        currentReveal = nil
+                    }
+                }
+            }
+            .sheet(isPresented: $showShareCard) {
+                GoalCelebrationView(data: shareCardData, playCheer: cheerOnOpen)
+                    .onDisappear { cheerOnOpen = false }
+                    .presentationDetents([.large])
+            }
+            .sheet(isPresented: $showRatingPrompt, onDismiss: {
+                showNextPopup(after: 0.6)
+            }) {
+                RatingPromptView()
+                    .presentationDetents([.height(560)])
+                    .presentationCornerRadius(34)
+            }
+            .inviteJunglePrompt(isPresented: $showInvitePrompt) {
+                showNextPopup(after: 0.6)
+            }
+            .sheet(isPresented: $showDeal, onDismiss: {
+                showNextPopup(after: 0.6)
+            }) {
+                SaleOfferView()
+            }
+            .onChange(of: showSettings) { _, open in
+                if !open { showNextPopup(after: 0.6) }
+            }
+            .onChange(of: showAdd) { _, open in
+                // After Pip's little run, and after anything the new activity unlocked.
+                if !open { showNextPopup(after: 4) }
+            }
+            .onChange(of: showPaywall) { _, open in
+                if open {
+                    popupThisVisit = true   // Pip's deal doesn't chase someone who has just closed the paywall.
+                } else {
+                    showNextPopup(after: 0.6)
+                }
+            }
+            .onChange(of: showShareCard) { _, shown in
+                if !shown { showNextPopup(after: 0.6) }
+            }
+    }
+
+    private var page: some View {
         ZStack {
             Theme.background.ignoresSafeArea()
             if let habitat {
@@ -271,141 +421,6 @@ struct HomeView: View {
                     .transition(.move(edge: .trailing))
                     .zIndex(2)
             }
-
-        }
-        .fullScreenCover(isPresented: $showAdd) {
-            AddActivityView(kind: selectedKind, unit: unit, alreadyAdded: manualStepsToday) { entry in
-                log(entry)
-            }
-        }
-        .fullScreenCover(isPresented: $showSettings) {
-            SettingsView()
-        }
-        .paywallCover(isPresented: $showPaywall, deal: Demo.shot == "saleFull")
-        .sheet(item: $currentReveal, onDismiss: {
-            // The rating popup comes about 2 seconds after the Pond celebration closes, whether it
-            // was closed with a button or swiped away.
-            if lastReveal == .habitat(.pond), !askedForReview, !Demo.isOn { ratingDue = true }
-            lastReveal = nil
-            let wait = ratingDue && revealQueue.isEmpty ? 2.0 : 0.6
-            DispatchQueue.main.asyncAfter(deadline: .now() + wait) { presentUnlockIfReady() }
-        }) { reveal in
-            switch reveal {
-            case .friend(let newFriend):
-                FriendUnlockView(friend: newFriend) { switchNow in
-                    if switchNow { friendRaw = newFriend.rawValue }
-                    currentReveal = nil
-                }
-            case .habitat(let newHabitat):
-                HabitatUnlockView(habitat: newHabitat) { useNow in
-                    if useNow { withAnimation(.easeInOut(duration: 0.5)) { habitatRaw = newHabitat.rawValue } }
-                    currentReveal = nil
-                }
-            }
-        }
-        .sheet(isPresented: $showShareCard) {
-            GoalCelebrationView(data: shareCardData, playCheer: cheerOnOpen)
-                .onDisappear { cheerOnOpen = false }
-                .presentationDetents([.large])
-        }
-        .task {
-            dropPremiumPicksIfFree()
-            if Demo.isOn {
-                if Demo.shot == "terryFree" { currentReveal = .friend(.terry) }
-                return
-            }
-            await ReminderScheduler.refreshIfEnabled()
-            await health.refresh()
-            motion.start()
-            showConfetti = goalReached
-            ProgressLog.recordFriend(friend)
-            celebrateIfNeeded()
-            checkUnlocks()
-            saveWatchEntries()
-            saveWidgetAdds()
-            watchSync.send(watchSnapshot)
-            updateWidgets(widgetData)
-            // The app was closed before the rating popup got its turn after the Pond: now it does.
-            if !askedForReview, revealQueue.isEmpty, unlockedHabitats.contains(Habitat.pond.rawValue) {
-                ratingDue = true
-                DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { presentUnlockIfReady() }
-            }
-            offerDealSoon()
-            await checkFriendInvite()
-        }
-        .sheet(isPresented: $showRatingPrompt, onDismiss: {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
-        }) {
-            RatingPromptView()
-                .presentationDetents([.height(560)])
-                .presentationCornerRadius(34)
-        }
-        .inviteJunglePrompt(isPresented: $showInvitePrompt) {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
-        }
-        .sheet(isPresented: $showDeal, onDismiss: {
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
-        }) {
-            SaleOfferView()
-        }
-        .onChange(of: friendJoined) { _, _ in checkUnlocks() }
-        .onChange(of: testStage) { _, _ in checkUnlocks() }
-        .onChange(of: isPremium) { _, _ in dropPremiumPicksIfFree() }
-        .onChange(of: showSettings) { _, open in
-            if !open { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() } }
-        }
-        .onChange(of: showAdd) { _, open in
-            // After Pip's little run, and after anything the new activity unlocked.
-            if !open { DispatchQueue.main.asyncAfter(deadline: .now() + 4) { presentUnlockIfReady() } }
-        }
-        .onChange(of: showPaywall) { _, open in
-            if open {
-                popupThisVisit = true   // Pip's deal doesn't chase someone who has just closed the paywall.
-            } else {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() }
-            }
-        }
-        .onChange(of: friendRaw) { _, _ in
-            ProgressLog.recordFriend(friend)
-            checkUnlocks()
-        }
-        .animation(.easeInOut(duration: 0.5), value: habitatRaw)
-        .onChange(of: scenePhase) { _, phase in
-            guard !Demo.isOn else { return }
-            if phase == .active {
-                saveWidgetAdds()
-                Task {
-                    await health.refresh()
-                    offerDealSoon()
-                    await checkFriendInvite()
-                }
-                motion.start()
-            } else {
-                motion.pauseSensor()
-                if phase == .background {
-                    askedThisVisit = false
-                    popupThisVisit = false
-                }
-            }
-        }
-        .onChange(of: goalReached) { _, reached in
-            withAnimation(.easeInOut(duration: 0.6)) { showConfetti = reached }
-            if reached {
-                Haptics.success()
-                celebrateIfNeeded()
-                checkUnlocks()
-            }
-        }
-        .onChange(of: showShareCard) { _, shown in
-            if !shown { DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { presentUnlockIfReady() } }
-        }
-        .onChange(of: totalSteps) { _, _ in checkUnlocks() }
-        .onChange(of: watchSnapshot) { _, snapshot in watchSync.send(snapshot) }
-        .onChange(of: widgetData) { _, data in updateWidgets(data) }
-        .onOpenURL { url in openWidgetLink(url) }
-        .onChange(of: watchSync.incoming) { _, _ in saveWatchEntries() }
-        .onChange(of: motion.isRunning) { _, running in
-            if running { Haptics.tap() }
         }
     }
 
@@ -440,7 +455,7 @@ struct HomeView: View {
     private func closeFriends() {
         Haptics.soft()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.88)) { showFriends = false }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { presentUnlockIfReady() }
+        showNextPopup(after: 0.7)
     }
 
     // MARK: Unlocking friends and habitats
@@ -486,7 +501,7 @@ struct HomeView: View {
         if !newOnes.isEmpty {
             unlockedHabitatsRaw = Habitat.allCases.map(\.rawValue).filter(unlocked.contains).joined(separator: ",")
             revealQueue.append(contentsOf: newOnes)
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) { presentUnlockIfReady() }
+            showNextPopup(after: 2.0)
         }
         // Once, after the second goal day: invite a friend to unlock the Jungle. The rating popup goes
         // first, unless the Pond is still locked and it has nothing to follow. Never both in one visit.
@@ -494,7 +509,7 @@ struct HomeView: View {
         if !Demo.isOn, !askedForInvite, !inviteDue, ratingHadItsTurn, !askedThisVisit,
            !stats.friendJoined, stats.goalDays >= 2 {
             inviteDue = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) { presentUnlockIfReady() }
+            showNextPopup(after: 2.5)
         }
     }
 
@@ -514,6 +529,11 @@ struct HomeView: View {
             try? await Task.sleep(for: .seconds(3))
             presentUnlockIfReady()
         }
+    }
+
+    /// Gives the next waiting popup its turn, a moment from now.
+    private func showNextPopup(after seconds: Double) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + seconds) { presentUnlockIfReady() }
     }
 
     /// Shows the next unlock once the share card, calendar, friends screen and settings are out of the way.
@@ -551,7 +571,7 @@ struct HomeView: View {
     private func closeCalendar() {
         Haptics.soft()
         withAnimation(.spring(response: 0.45, dampingFraction: 0.88)) { showCalendar = false }
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { presentUnlockIfReady() }
+        showNextPopup(after: 0.7)
     }
 
     private var topBar: some View {
