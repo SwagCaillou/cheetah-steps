@@ -1,7 +1,8 @@
 # Builds the iPhone app for the Simulator and takes pictures of chosen screens (paywall, settings,
 # free-member home and so on), so new screens can be checked without an iPhone.
 # Run it by hand: Actions tab, "iPhone screenshots", "Run workflow", then pick the branch.
-# Pictures are pushed to the "iphone-screenshots" branch and saved on the run's page.
+# Each Mac puts its pictures on the "iphone-screenshots" branch as soon as it's done, and they are also
+# saved on the run's page. The taken-... files on that branch say which version of the app they show.
 name: iPhone screenshots
 
 on:
@@ -16,6 +17,11 @@ on:
         description: "Only these screens, with spaces in between (for example: homeFree polishHome). Leave empty for all of them, which can take over an hour on an Intel Mac."
         type: string
         default: ""
+      group:
+        description: "Only one of the four groups: English, the other languages (in two halves), or the small iPhone."
+        type: choice
+        options: [all, english, languages-1, languages-2, small-iphone]
+        default: all
 
 permissions:
   contents: write
@@ -29,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [english, languages-1, languages-2, small-iphone]
+        set: ${{ fromJSON(inputs.group == 'all' && '["english","languages-1","languages-2","small-iphone"]' || format('["{0}"]', inputs.group)) }}
     env:
       # Seconds a screen gets to settle before its picture: the Simulator is slower on an Intel Mac.
       WAIT: ${{ inputs.mac == 'macos-26-intel' && 14 || 8 }}
@@ -44,6 +50,8 @@ jobs:
           xcodebuild -version
 
       - name: Build iPhone app for Simulator
+        # Normally 7 to 12 minutes. A Mac that needs longer than this has frozen: run it again.
+        timeout-minutes: 30
         run: |
           set -o pipefail
           xcodebuild build \
@@ -55,6 +63,7 @@ jobs:
           grep -q "BUILD SUCCEEDED" iphone-build.log
 
       - name: Start an iPhone Simulator
+        timeout-minutes: 20
         run: |
           RUNTIME=$(xcrun simctl list runtimes -j | python3 -c "import json,sys; r=[x for x in json.load(sys.stdin)['runtimes'] if x['platform']=='iOS' and x['isAvailable']]; print(r[-1]['identifier'])")
           if [ "${{ matrix.set }}" = small-iphone ]; then
@@ -79,16 +88,19 @@ jobs:
           # The app leaves this file behind once its first screen is up (see Demo.markReady).
           # Opening the app can take half a minute on a busy Mac.
           READY="$(xcrun simctl get_app_container "$UDID" com.shahpour.cheetahsteps data)/tmp/shot-ready"
+          # The Simulator sometimes stops answering. Then give up on that step after 2 minutes, so the
+          # other pictures are still taken.
+          sim() { perl -e 'alarm 120; exec @ARGV' xcrun simctl "$@" || echo "::warning::simctl $1 didn't work"; }
           # shoot <screen> <language> <picture name>
           shoot() {
             if [ -n "$ONLY" ] && [[ " $ONLY " != *" $1 "* ]]; then return 0; fi
             xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps 2>/dev/null || true
             rm -f "$READY"
-            xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -shot "$1" -AppleLanguages "($2)"
+            sim launch "$UDID" com.shahpour.cheetahsteps -shot "$1" -AppleLanguages "($2)"
             for _ in $(seq 90); do [ -e "$READY" ] && break; sleep 1; done
             [ -e "$READY" ] || echo "::warning::$3: the app was not up after 90 seconds"
             sleep "$WAIT"
-            xcrun simctl io "$UDID" screenshot "shots/$3.png"
+            sim io "$UDID" screenshot "shots/$3.png"
           }
           # live <picture name> <when Pip's next deal is due, in seconds since 1970>
           # Opens the app the normal way, as a free member who finished onboarding, to check that the
@@ -96,10 +108,10 @@ jobs:
           live() {
             if [ -n "$ONLY" ] && [[ " $ONLY " != *" $1 "* ]]; then return 0; fi
             ONLY="" shoot homeFree en "$1"
-            xcrun simctl terminate "$UDID" com.shahpour.cheetahsteps
-            xcrun simctl launch "$UDID" com.shahpour.cheetahsteps -nextDealAt "$2" -AppleLanguages "(en)"
+            sim terminate "$UDID" com.shahpour.cheetahsteps
+            sim launch "$UDID" com.shahpour.cheetahsteps -nextDealAt "$2" -AppleLanguages "(en)"
             sleep $((WAIT + 30))
-            xcrun simctl io "$UDID" screenshot "shots/$1.png"
+            sim io "$UDID" screenshot "shots/$1.png"
           }
           case "${{ matrix.set }}" in
             english)
@@ -138,24 +150,25 @@ jobs:
           name: iphone-pictures-${{ matrix.set }}
           path: shots/*.png
 
-  publish:
-    name: Publish pictures
-    needs: pictures
-    # Also when one of the three Macs had a problem: the other pictures are still useful.
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: iphone-pictures-*
-          merge-multiple: true
-          path: pictures
-      - name: Publish pictures to the iphone-screenshots branch
+      - name: Put the pictures on the iphone-screenshots branch
+        if: ${{ !cancelled() }}
         run: |
-          cd pictures
-          git init -q -b iphone-screenshots
-          git config user.name "github-actions"
-          git config user.email "github-actions@users.noreply.github.com"
-          git add -A
-          git commit -q -m "iPhone screenshots for ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" iphone-screenshots
+          ls shots/*.png
+          for try in $(seq 8); do
+            rm -rf branch
+            git clone -q --depth 1 -b iphone-screenshots "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" branch
+            cp shots/*.png branch/
+            echo "${GITHUB_SHA::7} on $(date -u '+%Y-%m-%d at %H:%M UTC')" > "branch/taken-${{ matrix.set }}.txt"
+            cd branch
+            OLD=$(git rev-parse HEAD)
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git add -A
+            # One commit that is replaced each time, so old pictures don't pile up in the repository.
+            git commit -q --amend -m "iPhone screenshots, last from ${GITHUB_SHA::7} (${{ matrix.set }})"
+            # Another Mac may have added its pictures in the meantime: then start again from those.
+            git push -q --force-with-lease=iphone-screenshots:"$OLD" origin HEAD:iphone-screenshots && exit 0
+            cd ..
+            sleep $((RANDOM % 15 + 5))
+          done
+          exit 1
